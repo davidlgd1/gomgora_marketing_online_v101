@@ -1,0 +1,380 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/common/Breadcrumbs.astro';
+import SectionHeading from '@components/ui/SectionHeading.astro';
+import CtaFinal from '@components/sections/CtaFinal.astro';
+import { homeMethod } from '@data/home';
+import { services } from '@data/services';
+import { siteConfig } from '@config/site';
+
+const title = 'Método Gomgora: entender, priorizar, construir y mejorar';
+const description =
+  'El método de Gomgora para proyectos de marketing digital: cinco pasos que aplicamos a cada cliente, desde el diagnóstico inicial hasta la optimización basada en datos reales.';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${siteConfig.url}/` },
+    { '@type': 'ListItem', position: 2, name: 'Método', item: `${siteConfig.url}/metodo/` },
+  ],
+};
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  pageType="method"
+  jsonLd={jsonLd}
+>
+  <section class="method-hero section-spacing">
+    <div class="container-main">
+      <Breadcrumbs items={[{ label: 'Inicio', href: '/' }, { label: 'Método' }]} />
+      <div class="method-hero-content">
+        <p class="eyebrow">Método Gomgora</p>
+        <h1 class="method-hero-title">
+          Una forma de trabajar <span class="text-serif">aplicable</span> a cualquier proyecto.
+        </h1>
+        <p class="method-hero-desc">
+          Cinco pasos que repetimos en cada proyecto porque funcionan. Diagnóstico, prioridad, producción, activación y aprendizaje. Sin pasos de relleno y sin procesos rígidos que no se adapten al negocio.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="method-steps section-spacing" aria-labelledby="steps-title">
+    <div class="container-main">
+      <SectionHeading
+        eyebrow="Los cinco pasos"
+        title="Entender, priorizar, construir y mejorar."
+        serifAccent="priorizar"
+        as="h2"
+        description="El método no garantiza resultados que no podemos medir. Pero garantiza que cada decisión parte de información verificada y termina en un entregable revisable."
+      />
+      <ol class="method-list-full">
+        {homeMethod.map((step, index) => (
+          <li class="method-step-full">
+            <div class="method-step-head">
+              <span class="method-step-number">{step.number}</span>
+              <h2 class="method-step-title">{step.title}</h2>
+            </div>
+            <p class="method-step-desc">{step.description}</p>
+            {index === 0 && (
+              <p class="method-step-note">Si esta conversación no encaja, lo diremos antes de avanzar.</p>
+            )}
+            {index === 3 && (
+              <p class="method-step-note">La medición se configura cuando forma parte del alcance acordado.</p>
+            )}
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="method-tools section-spacing" aria-labelledby="tools-title">
+    <div class="container-main">
+      <SectionHeading
+        eyebrow="Tecnología al servicio del negocio"
+        title="Menos es más, especialmente en producción."
+        serifAccent="menos es más"
+        as="h2"
+        description="Una web comercial no necesita acumular herramientas para parecer avanzada. Necesita cargar rápido, funcionar correctamente y reducir riesgos innecesarios."
+      />
+      <div class="tools-grid">
+        <article class="tool-card">
+          <h3>Webs corporativas: Astro + TypeScript</h3>
+          <p>Priorizamos arquitecturas estáticas con HTML, CSS y JavaScript mínimo. Resultado: sitios rápidos, accesibles y fáciles de mantener.</p>
+        </article>
+        <article class="tool-card">
+          <h3>Ecommerce: WooCommerce cuando toca</h3>
+          <p>Una tienda necesita funciones operativas que una web corporativa no requiere. WooCommerce se utiliza porque responde a esa necesidad concreta, no por preferencia.</p>
+        </article>
+        <article class="tool-card">
+          <h3>Sin backend innecesario</h3>
+          <p>Evitamos bases de datos, paneles, plugins y dependencias cuando no aportan una función necesaria. La superficie de ataque se reduce y la mantenibilidad mejora.</p>
+        </article>
+        <article class="tool-card">
+          <h3>Despliegue reproducible</h3>
+          <p>Docker y pipelines de build deterministas para que cada cambio pueda revisarse, validarse y revertirse sin sorpresas.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="method-scope section-spacing" aria-labelledby="scope-title">
+    <div class="container-main method-scope-inner">
+      <SectionHeading
+        eyebrow="Lo que no hacemos"
+        title="Las líneas rojas también son parte del método."
+        serifAccent="rojas"
+        as="h2"
+        description="Tan importante es definir lo que Gomgora hace como aclarar lo que no promete. Esta es la parte del método que aparece en cada propuesta."
+      />
+      <ul class="scope-list">
+        <li>No compramos reseñas ni seguidores.</li>
+        <li>No fabricamos testimonios con actores o avatares.</li>
+        <li>No garantizamos primeras posiciones, contactos o ventas.</li>
+        <li>No incluimos urgencia o escasez ficticia en mensajes.</li>
+        <li>No añadimos palabras clave al nombre comercial de forma artificial.</li>
+        <li>No publicamos como clientes reales a quienes no lo son.</li>
+        <li>No gestionamos campañas de pago desde un servicio que no las incluye.</li>
+        <li>No sustituimos al equipo del cliente en la atención a la comunidad.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="method-services section-spacing" aria-labelledby="method-services-title">
+    <div class="container-main">
+      <SectionHeading
+        eyebrow="Las cinco soluciones que aplican el método"
+        title="Un mismo proceso, cinco puntos de partida."
+        serifAccent="cinco puntos"
+        as="h2"
+        description="El método es transversal. Cada solución Gomgora lo aplica desde su propio alcance, manteniendo la coherencia entre diagnóstico, propuesta y entrega."
+      />
+      <div class="method-services-grid">
+        {Object.values(services).map((service) => (
+          <a href={service.href} class="method-service-card" style={`--sc:${service.colorHex}`}>
+            <span class="method-service-dot" aria-hidden="true"></span>
+            <div>
+              <h3 class="method-service-name">{service.name}</h3>
+              <p class="method-service-descriptor">{service.descriptor}</p>
+            </div>
+            <span class="method-service-cta">Ver alcance</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaFinal
+    title="El primer paso siempre es una conversación."
+    description="Cuéntanos en qué punto se encuentra tu negocio. Te ayudaremos a identificar la siguiente prioridad sin compromiso."
+    ctaPrimary={{ label: 'Solicitar diagnóstico', href: '/contacto/' }}
+    ctaSecondary={{ label: 'Ver soluciones', href: '/soluciones/' }}
+  />
+</BaseLayout>
+
+<style>
+  .method-hero {
+    padding-block: clamp(3rem, 5vw, 4.5rem);
+  }
+
+  .method-hero-content {
+    margin-top: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    max-width: 880px;
+  }
+
+  .method-hero-title {
+    font-size: clamp(2.6rem, 6vw, 5rem);
+    line-height: 0.98;
+    margin: 0;
+  }
+
+  .method-hero-desc {
+    font-size: clamp(1.1rem, 1.4vw, 1.3rem);
+    line-height: 1.55;
+    color: var(--color-gray-medium);
+    max-width: 60ch;
+  }
+
+  .method-list-full {
+    list-style: none;
+    margin: 3rem 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .method-step-full {
+    padding: 2rem;
+    background: var(--color-white);
+    border-radius: var(--radius-large);
+    border: 1px solid rgba(17, 17, 17, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .method-step-head {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+  }
+
+  .method-step-number {
+    font-family: var(--font-editorial);
+    font-size: clamp(2.4rem, 4vw, 3.2rem);
+    color: var(--color-primary);
+    line-height: 1;
+  }
+
+  .method-step-title {
+    font-size: 1.4rem;
+    margin: 0;
+  }
+
+  .method-step-desc {
+    color: var(--color-gray-medium);
+    line-height: 1.55;
+    margin: 0;
+  }
+
+  .method-step-note {
+    font-size: 0.9rem;
+    color: var(--color-primary);
+    background: color-mix(in srgb, var(--color-primary) 8%, transparent);
+    padding: 0.65rem 0.9rem;
+    border-radius: var(--radius-medium);
+    margin: 0;
+  }
+
+  @media (min-width: 900px) {
+    .method-list-full {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1100px) {
+    .method-list-full {
+      grid-template-columns: repeat(5, 1fr);
+    }
+  }
+
+  .method-tools {
+    background: var(--color-white);
+  }
+
+  .tools-grid {
+    margin-top: 2.5rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .tool-card {
+    padding: 1.5rem;
+    background: var(--color-off-white);
+    border-radius: var(--radius-large);
+    border: 1px solid rgba(17, 17, 17, 0.06);
+  }
+
+  .tool-card h3 {
+    font-size: 1.15rem;
+    margin: 0 0 0.5rem;
+  }
+
+  .tool-card p {
+    color: var(--color-gray-medium);
+    line-height: 1.55;
+    margin: 0;
+    font-size: 0.95rem;
+  }
+
+  @media (min-width: 800px) {
+    .tools-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .method-scope {
+    background: var(--color-black);
+    color: var(--color-off-white);
+  }
+
+  .method-scope-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .scope-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+  }
+
+  .scope-list li {
+    padding: 0.85rem 1.1rem;
+    border-left: 3px solid var(--color-lime);
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 0 var(--radius-medium) var(--radius-medium) 0;
+    color: rgba(255, 255, 255, 0.88);
+    line-height: 1.45;
+  }
+
+  @media (min-width: 700px) {
+    .scope-list {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .method-services-grid {
+    margin-top: 2.5rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .method-service-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.25rem 1.5rem;
+    background: var(--color-white);
+    border: 1px solid rgba(17, 17, 17, 0.08);
+    border-radius: var(--radius-large);
+    color: var(--color-black);
+    transition: border-color 220ms ease, transform 220ms ease;
+  }
+
+  .method-service-card:hover {
+    border-color: var(--sc);
+    transform: translateY(-2px);
+  }
+
+  .method-service-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--sc);
+    flex-shrink: 0;
+  }
+
+  .method-service-name {
+    font-size: 1.05rem;
+    margin: 0;
+  }
+
+  .method-service-descriptor {
+    font-size: 0.85rem;
+    color: var(--color-gray-medium);
+    margin: 0.15rem 0 0;
+  }
+
+  .method-service-cta {
+    margin-left: auto;
+    color: var(--sc);
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  @media (min-width: 800px) {
+    .method-services-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1100px) {
+    .method-services-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

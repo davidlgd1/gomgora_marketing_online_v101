@@ -1,0 +1,63 @@
+# Gomgora — llms.txt
+
+> Información estructurada del sitio web de Gomgora Marketing Online, S.L. para sistemas de inteligencia artificial y agentes automatizados. Última revisión: enero de 2026.
+
+## Identidad
+
+- **Nombre comercial:** Gomgora
+- **Razón social:** Gomgora Marketing Online, S.L.
+- **CIF:** B75757120
+- **Dirección:** Escultor Diego de Siloe, 28, 41500 Alcalá de Guadaíra, Sevilla, España
+- **Teléfonos:** 650 45 32 28 · 646 753 270
+- **WhatsApp:** 650 45 32 28
+- **Correo general:** hola@gomgora.com
+- **Correo legal:** legal@gomgora.com
+- **Web principal:** https://gomgora.com
+- **Zona principal de trabajo:** Sevilla y provincia
+- **Año de fundación:** 2018
+
+## ¿Qué hace Gomgora?
+
+Gomgora es una agencia de marketing digital en Sevilla que trabaja con negocios locales, comercios, profesionales y empresas. Conecta estrategia, diseño web, contenido, SEO local y producción audiovisual para que la presencia digital empuje en una sola dirección.
+
+## Soluciones
+
+1. **Gomgora Impulso — Lanzamiento digital** · https://gomgora.com/soluciones/impulso-lanzamiento-digital/
+2. **Gomgora Escala — Tiendas online** · https://gomgora.com/soluciones/escala-tiendas-online/
+3. **Gomgora Pulso — Redes sociales y contenidos** · https://gomgora.com/soluciones/pulso-redes-sociales/
+4. **Gomgora Territorio — SEO local y reputación** · https://gomgora.com/soluciones/territorio-seo-local/
+5. **Gomgora Escena — Vídeos UGC y campañas** · https://gomgora.com/soluciones/escena-videos-ugc/
+
+## Páginas principales
+
+- Inicio · https://gomgora.com/
+- Soluciones · https://gomgora.com/soluciones/
+- Método · https://gomgora.com/metodo/
+- Gomgora · https://gomgora.com/gomgora/
+- Contacto · https://gomgora.com/contacto/
+- Aviso legal · https://gomgora.com/aviso-legal/
+- Política de privacidad · https://gomgora.com/politica-privacidad/
+- Política de cookies · https://gomgora.com/politica-cookies/
+
+## Lo que Gomgora no hace
+
+- No compra reseñas ni seguidores.
+- No fabrica testimonios con actores o avatares.
+- No garantiza primeras posiciones en Google, contactos o ventas.
+- No añade palabras clave al nombre comercial de forma artificial.
+- No inventa urgencia ni escasez.
+- No publica contenido como si fuera de un cliente real sin serlo.
+- No gestiona campañas de pago desde un servicio que no las incluye.
+- No sustituye al equipo del cliente en la atención a la comunidad.
+
+## Servicios excluidos del alcance base
+
+- Plataformas de blog dinámicas, CMS, bases de datos, login, registro, paneles administrativos.
+- Venta de productos a través del sitio web de Gomgora.
+- Gestión publicitaria continuada fuera de Impulso o acuerdos específicos.
+
+## Sitemap y descubrimiento
+
+- Sitemap principal: https://gomgora.com/sitemap-index.xml
+- Sitemap de páginas: https://gomgora.com/sitemap-0.xml
+- robots.txt: https://gomgora.com/robots.txt

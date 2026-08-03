@@ -1,0 +1,375 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import SectionHeading from '@components/ui/SectionHeading.astro';
+import Breadcrumbs from '@components/common/Breadcrumbs.astro';
+import Button from '@components/ui/Button.astro';
+import Icon from '@components/ui/Icon.astro';
+import CtaFinal from '@components/sections/CtaFinal.astro';
+import { services } from '@data/services';
+import { siteConfig } from '@config/site';
+
+const title = 'Soluciones de marketing digital en Sevilla';
+const description =
+  'Compara las cinco soluciones de Gomgora: Impulso, Escala, Pulso, Territorio y Escena. Encuentra la combinación que necesita tu negocio y empieza por donde desbloquea el siguiente avance.';
+
+const serviceList = Object.values(services);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: title,
+  description,
+  url: `${siteConfig.url}/soluciones/`,
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: serviceList.map((service, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: service.name,
+      url: `${siteConfig.url}${service.href}`,
+    })),
+  },
+};
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  pageType="solutions"
+  jsonLd={jsonLd}
+>
+  <section class="solutions-hero section-spacing">
+    <div class="container-main">
+      <Breadcrumbs items={[{ label: 'Inicio', href: '/' }, { label: 'Soluciones' }]} />
+      <div class="solutions-hero-content">
+        <p class="eyebrow">Soluciones Gomgora</p>
+        <h1 class="solutions-hero-title">
+          Cinco soluciones <span class="text-serif">organizadas</span> en torno a lo que tu negocio necesita ahora.
+        </h1>
+        <p class="solutions-hero-desc">
+          Cada solución de Gomgora agrupa capacidades que normalmente se contratan por separado y las pone a trabajar alrededor de un objetivo empresarial concreto. Compara, identifica y empieza por la que desbloquea el siguiente avance.
+        </p>
+        <div class="solutions-hero-actions">
+          <Button href="/contacto/" variant="primary" size="lg">Solicitar diagnóstico</Button>
+          <Button href="#comparativa" variant="secondary" size="lg">Ver comparativa</Button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="solutions-overview section-spacing" id="comparativa">
+    <div class="container-main">
+      <SectionHeading
+        eyebrow="Las cinco soluciones"
+        title="Compara y elige por objetivo, no por catálogo."
+        serifAccent="por objetivo"
+        description="Las soluciones pueden contratarse por separado o combinarse por fases. Ninguna obliga a empezar por la anterior."
+      />
+
+      <div class="solutions-table">
+        <div class="solutions-table-head" aria-hidden="true">
+          <span>Solución</span>
+          <span>Para quién</span>
+          <span>Objetivo</span>
+          <span>Duración</span>
+        </div>
+        {serviceList.map((service) => (
+          <article class="solution-row" style={`--sc:${service.colorHex}`}>
+            <div class="solution-row-main">
+              <span class="solution-row-dot" aria-hidden="true"></span>
+              <div>
+                <h3 class="solution-row-name">
+                  <a href={service.href}>{service.name}</a>
+                </h3>
+                <p class="solution-row-descriptor">{service.descriptor}</p>
+              </div>
+            </div>
+            <p class="solution-row-cell solution-row-public">{service.public}</p>
+            <p class="solution-row-cell solution-row-objective">{service.objective}</p>
+            <p class="solution-row-cell solution-row-duration">{service.duration}</p>
+            <div class="solution-row-cta">
+              <a href={service.href} class="solution-row-link">
+                Ver solución
+                <Icon name="arrow-right" size={16} />
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="solutions-differences section-spacing">
+    <div class="container-main">
+      <SectionHeading
+        eyebrow="¿En qué se diferencian?"
+        title="Las dudas más habituales antes de elegir."
+        serifAccent="antes de elegir"
+        description="Estas son las preguntas que recibimos con más frecuencia cuando un cliente compara las cinco soluciones."
+      />
+
+      <div class="differences-grid">
+        <article class="differences-card">
+          <h3>Impulso vs Territorio</h3>
+          <p><strong>Impulso</strong> lanza o renueva la presencia digital completa en 90 días. <strong>Territorio</strong> mantiene la visibilidad local, Google y la reputación durante un año. Uno construye la base; el otro la mantiene.</p>
+        </article>
+        <article class="differences-card">
+          <h3>Escala vs Pulso</h3>
+          <p><strong>Escala</strong> crea la tienda online desde cero. <strong>Pulso</strong> mantiene la marca activa en redes. No compiten: se combinan cuando el negocio necesita vender por internet y, además, contar lo que hace.</p>
+        </article>
+        <article class="differences-card">
+          <h3>Escena vs Pulso</h3>
+          <p><strong>Escena</strong> produce vídeos UGC para campañas concretas o variaciones publicitarias. <strong>Pulso</strong> integra algunos vídeos cada mes en un calendario anual. Si la prioridad es volumen creativo, Escena.</p>
+        </article>
+        <article class="differences-card">
+          <h3>Impulso vs Escala</h3>
+          <p><strong>Impulso</strong> está orientado a presencia corporativa, web y Google. <strong>Escala</strong> es la opción para vender productos por internet. Comparten metodología, no plataforma.</p>
+        </article>
+        <article class="differences-card">
+          <h3>Territorio vs Pulso</h3>
+          <p><strong>Territorio</strong> trabaja Google, reseñas y reputación local. <strong>Pulso</strong> trabaja redes sociales y contenido. Una cuida la presencia de búsqueda; la otra, la conversación.</p>
+        </article>
+        <article class="differences-card">
+          <h3>Combinaciones por fases</h3>
+          <p>Las combinaciones se deciden después del diagnóstico. De Impulso a Territorio. De Escala a Escena. De Escena a Pulso. El orden importa cuando las dependencias son reales.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="solutions-help section-spacing">
+    <div class="container-main solutions-help-inner">
+      <SectionHeading
+        eyebrow="¿No sabes cuál elegir?"
+        title="No tienes que decidirlo ahora."
+        serifAccent="ahora"
+        as="h2"
+        description="Si no encajas con ninguna de las cinco o tienes dudas sobre el orden, la primera conversación sirve para revisar el punto de partida y recomendar por dónde empezar."
+      />
+      <div class="solutions-help-actions">
+        <Button href="/contacto/" variant="primary" size="lg">Solicitar diagnóstico</Button>
+        <Button href="/metodo/" variant="secondary" size="lg">Ver cómo trabajamos</Button>
+      </div>
+    </div>
+  </section>
+
+  <CtaFinal
+    title="Empieza por la solución que desbloquea el siguiente avance."
+    ctaPrimary={{ label: 'Solicitar diagnóstico', href: '/contacto/' }}
+    ctaSecondary={{ label: 'Ver método', href: '/metodo/' }}
+  />
+</BaseLayout>
+
+<style>
+  .solutions-hero {
+    padding-block: clamp(3rem, 5vw, 4.5rem) clamp(3rem, 5vw, 4.5rem);
+  }
+
+  .solutions-hero-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    max-width: 920px;
+    margin-top: 1.5rem;
+  }
+
+  .solutions-hero-title {
+    font-size: clamp(2.6rem, 6vw, 5rem);
+    line-height: 0.98;
+  }
+
+  .solutions-hero-desc {
+    font-size: clamp(1.1rem, 1.4vw, 1.3rem);
+    color: var(--color-gray-medium);
+    max-width: 60ch;
+    line-height: 1.55;
+  }
+
+  .solutions-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+  }
+
+  .solutions-overview {
+    background: var(--color-white);
+  }
+
+  .solutions-table {
+    margin-top: 2.5rem;
+    border-radius: var(--radius-large);
+    overflow: hidden;
+    border: 1px solid rgba(17, 17, 17, 0.08);
+    background: var(--color-off-white);
+  }
+
+  .solutions-table-head {
+    display: none;
+    background: var(--color-black);
+    color: var(--color-off-white);
+    padding: 1rem 1.5rem;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 700;
+    gap: 1rem;
+  }
+
+  .solutions-table-head span {
+    flex: 1;
+  }
+
+  .solution-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding: 1.5rem;
+    background: var(--color-white);
+    border-top: 1px solid rgba(17, 17, 17, 0.08);
+    transition: background-color 200ms ease;
+  }
+
+  .solution-row:first-child {
+    border-top: none;
+  }
+
+  .solution-row:hover {
+    background: color-mix(in srgb, var(--sc) 6%, var(--color-white));
+  }
+
+  .solution-row-main {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+  }
+
+  .solution-row-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--sc);
+    flex-shrink: 0;
+  }
+
+  .solution-row-name {
+    font-size: 1.2rem;
+    margin: 0;
+  }
+
+  .solution-row-name a {
+    color: var(--color-black);
+    transition: color 180ms ease;
+  }
+
+  .solution-row-name a:hover {
+    color: var(--sc);
+  }
+
+  .solution-row-descriptor {
+    font-size: 0.85rem;
+    color: var(--color-gray-medium);
+    margin: 0.2rem 0 0;
+  }
+
+  .solution-row-cell {
+    font-size: 0.95rem;
+    color: var(--color-gray-medium);
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  .solution-row-cell strong {
+    color: var(--color-black);
+  }
+
+  .solution-row-cta {
+    margin-top: 0.5rem;
+  }
+
+  .solution-row-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-weight: 650;
+    color: var(--sc);
+    transition: gap 200ms ease;
+  }
+
+  .solution-row-link:hover {
+    gap: 0.6rem;
+  }
+
+  @media (min-width: 900px) {
+    .solutions-table-head {
+      display: flex;
+    }
+    .solution-row {
+      grid-template-columns: 1.4fr 1.6fr 1.6fr 0.8fr auto;
+      align-items: center;
+      gap: 1.5rem;
+      padding: 1.25rem 1.5rem;
+    }
+    .solution-row-cta {
+      margin-top: 0;
+    }
+  }
+
+  .differences-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin-top: 2.5rem;
+  }
+
+  .differences-card {
+    padding: 1.5rem;
+    background: var(--color-white);
+    border: 1px solid rgba(17, 17, 17, 0.08);
+    border-radius: var(--radius-large);
+  }
+
+  .differences-card h3 {
+    font-size: 1.15rem;
+    margin: 0 0 0.6rem;
+  }
+
+  .differences-card p {
+    color: var(--color-gray-medium);
+    line-height: 1.55;
+    margin: 0;
+  }
+
+  .differences-card p strong {
+    color: var(--color-black);
+  }
+
+  @media (min-width: 800px) {
+    .differences-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1100px) {
+    .differences-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .solutions-help {
+    background: var(--color-off-white);
+  }
+
+  .solutions-help-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    max-width: 720px;
+  }
+
+  .solutions-help-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+</style>

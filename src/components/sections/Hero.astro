@@ -1,0 +1,415 @@
+---
+import Badge from '@components/ui/Badge.astro';
+import Button from '@components/ui/Button.astro';
+import { services } from '@data/services';
+import Icon from '@components/ui/Icon.astro';
+
+interface Props {
+  eyebrow?: string;
+  title: string;
+  serifAccent?: string;
+  description: string;
+  ctaPrimary?: { label: string; href: string };
+  ctaSecondary?: { label: string; href: string };
+  microcopy?: string;
+  tone?: 'light' | 'dark';
+}
+
+const {
+  eyebrow = 'Agencia de marketing digital en Sevilla',
+  title,
+  serifAccent,
+  description,
+  ctaPrimary = { label: 'Solicitar diagnóstico', href: '/contacto/' },
+  ctaSecondary = { label: 'Descubrir las soluciones', href: '/soluciones/' },
+  microcopy,
+  tone = 'light',
+} = Astro.props;
+const servicesList = Object.values(services);
+---
+
+<section class={`hero hero-${tone}`} aria-labelledby="hero-title">
+  <div class="hero-bg" aria-hidden="true">
+    <div class="hero-gradient"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-blob hero-blob-1"></div>
+    <div class="hero-blob hero-blob-2"></div>
+  </div>
+
+  <div class="container-main hero-inner">
+    <div class="hero-content">
+      <Badge label={eyebrow} color="primary" variant="soft" />
+      <h1 id="hero-title" class="hero-title">
+        {serifAccent ? (
+          <>
+            {title.split(serifAccent)[0]}
+            <span class="text-serif">{serifAccent}</span>
+            {title.split(serifAccent)[1] ?? ''}
+          </>
+        ) : title}
+      </h1>
+      <p class="hero-description">{description}</p>
+      <div class="hero-cta">
+        <Button href={ctaPrimary.href} variant="primary" size="lg">
+          {ctaPrimary.label}
+          <span slot="icon"><Icon name="arrow-right" size={18} /></span>
+        </Button>
+        <Button href={ctaSecondary.href} variant="secondary" size="lg">
+          {ctaSecondary.label}
+        </Button>
+      </div>
+      {microcopy && <p class="hero-microcopy">{microcopy}</p>}
+    </div>
+
+    <div class="hero-visual" aria-hidden="true">
+      <div class="hero-mockup hero-mockup-main">
+        <div class="hero-mockup-bar"></div>
+        <div class="hero-mockup-title">Gomgora</div>
+        <div class="hero-mockup-row"></div>
+        <div class="hero-mockup-row short"></div>
+        <div class="hero-mockup-tags">
+          <span>Estrategia</span>
+          <span>Web</span>
+          <span>Local</span>
+        </div>
+      </div>
+      <div class="hero-mockup hero-mockup-side">
+        <div class="hero-mockup-side-head">
+          <span class="hero-dot"></span>
+          <span>Perfil de Google</span>
+        </div>
+        <div class="hero-mockup-side-row"></div>
+        <div class="hero-mockup-side-row short"></div>
+        <div class="hero-mockup-rating">
+          <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+        </div>
+      </div>
+      <div class="hero-mockup hero-mockup-bottom">
+        <div class="hero-mockup-side-head">
+          <span class="hero-dot hero-dot-coral"></span>
+          <span>Redes</span>
+        </div>
+        <div class="hero-mockup-bars">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+      <div class="hero-services" role="presentation">
+        {servicesList.map((service) => (
+          <span class="hero-service-pill" style={`--c:${service.colorHex}`}>
+            <span class="hero-service-dot"></span>
+            {service.shortName}
+          </span>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding-block: clamp(3.5rem, 6vw, 5.5rem) clamp(3rem, 5vw, 4.5rem);
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .hero-gradient {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 18% 22%, rgba(108, 77, 255, 0.20), transparent 38%),
+      radial-gradient(circle at 82% 30%, rgba(49, 120, 255, 0.16), transparent 42%),
+      radial-gradient(circle at 70% 80%, rgba(200, 255, 77, 0.10), transparent 50%);
+  }
+
+  .hero-dark .hero-gradient {
+    background:
+      radial-gradient(circle at 18% 22%, rgba(108, 77, 255, 0.40), transparent 38%),
+      radial-gradient(circle at 82% 30%, rgba(49, 120, 255, 0.30), transparent 42%),
+      var(--color-black);
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(17, 17, 17, 0.05) 1px, transparent 1px);
+    background-size: clamp(40px, 6vw, 80px) 100%;
+    mask-image: linear-gradient(to bottom, black 30%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, black 30%, transparent 100%);
+  }
+
+  .hero-dark .hero-grid {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  }
+
+  .hero-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.4;
+  }
+
+  .hero-blob-1 {
+    width: 300px;
+    height: 300px;
+    background: var(--color-primary);
+    top: -100px;
+    right: -50px;
+  }
+
+  .hero-blob-2 {
+    width: 260px;
+    height: 260px;
+    background: var(--color-escena);
+    bottom: -80px;
+    left: 5%;
+    opacity: 0.25;
+  }
+
+  .hero-inner {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    align-items: center;
+  }
+
+  .hero-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    max-width: 640px;
+  }
+
+  .hero-title {
+    margin: 0;
+    font-size: clamp(2.4rem, 5.4vw, 4.5rem);
+    line-height: 1.02;
+    letter-spacing: -0.04em;
+  }
+
+  .hero-description {
+    font-size: clamp(1.05rem, 1.2vw, 1.2rem);
+    line-height: 1.5;
+    color: color-mix(in srgb, currentColor 80%, transparent);
+    max-width: 50ch;
+  }
+
+  .hero-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+  }
+
+  .hero-microcopy {
+    font-size: 0.85rem;
+    color: var(--color-gray-medium);
+    margin-top: 0.5rem;
+    max-width: 50ch;
+  }
+
+  .hero-dark .hero-microcopy {
+    color: rgba(255, 255, 255, 0.6);
+  }
+
+  .hero-visual {
+    position: relative;
+    min-height: 280px;
+    aspect-ratio: 4 / 3;
+  }
+
+  .hero-mockup {
+    position: absolute;
+    background: var(--color-white);
+    border-radius: var(--radius-large);
+    box-shadow:
+      0 24px 60px rgba(17, 17, 17, 0.14),
+      0 4px 16px rgba(17, 17, 17, 0.05);
+    padding: 1.1rem;
+    border: 1px solid rgba(17, 17, 17, 0.06);
+  }
+
+  .hero-dark .hero-mockup {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(8px);
+  }
+
+  .hero-mockup-main {
+    inset: 6% 12% 26% 4%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .hero-mockup-bar {
+    width: 32%;
+    height: 6px;
+    border-radius: var(--radius-pill);
+    background: var(--color-primary);
+  }
+
+  .hero-mockup-title {
+    font-size: clamp(1.2rem, 2vw, 1.7rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .hero-mockup-row {
+    width: 90%;
+    height: 6px;
+    background: rgba(17, 17, 17, 0.12);
+    border-radius: var(--radius-pill);
+  }
+
+  .hero-mockup-row.short {
+    width: 60%;
+  }
+
+  .hero-dark .hero-mockup-row {
+    background: rgba(255, 255, 255, 0.18);
+  }
+
+  .hero-mockup-tags {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+    margin-top: auto;
+  }
+
+  .hero-mockup-tags span {
+    padding: 0.3rem 0.6rem;
+    border-radius: var(--radius-pill);
+    background: rgba(108, 77, 255, 0.12);
+    color: var(--color-primary);
+    font-size: 0.7rem;
+    font-weight: 600;
+  }
+
+  .hero-dark .hero-mockup-tags span {
+    background: rgba(108, 77, 255, 0.25);
+  }
+
+  .hero-mockup-side {
+    inset: 8% 4% 50% 60%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .hero-mockup-side-head {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  .hero-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--color-territorio);
+  }
+
+  .hero-dot-coral {
+    background: var(--color-pulso);
+  }
+
+  .hero-mockup-side-row {
+    height: 6px;
+    width: 100%;
+    background: rgba(17, 17, 17, 0.12);
+    border-radius: var(--radius-pill);
+  }
+
+  .hero-mockup-side-row.short {
+    width: 60%;
+  }
+
+  .hero-dark .hero-mockup-side-row {
+    background: rgba(255, 255, 255, 0.18);
+  }
+
+  .hero-mockup-rating {
+    color: var(--color-escena);
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    margin-top: 0.2rem;
+  }
+
+  .hero-mockup-bottom {
+    inset: auto 22% 0 18%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .hero-mockup-bars {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.4rem;
+    height: 30px;
+    align-items: end;
+  }
+
+  .hero-mockup-bars span {
+    background: var(--color-pulso);
+    border-radius: 4px;
+  }
+
+  .hero-mockup-bars span:nth-child(1) { height: 40%; }
+  .hero-mockup-bars span:nth-child(2) { height: 70%; }
+  .hero-mockup-bars span:nth-child(3) { height: 55%; }
+
+  .hero-services {
+    position: absolute;
+    bottom: -1.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.4rem;
+    background: var(--color-white);
+    padding: 0.7rem 1rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid rgba(17, 17, 17, 0.08);
+    box-shadow: 0 8px 24px rgba(17, 17, 17, 0.08);
+  }
+
+  .hero-service-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  .hero-service-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--c);
+  }
+
+  @media (min-width: 768px) {
+    .hero-inner {
+      grid-template-columns: 1.2fr 1fr;
+      gap: 2.5rem;
+    }
+    .hero-services {
+      display: inline-flex;
+    }
+  }
+</style>

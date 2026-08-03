@@ -1,0 +1,311 @@
+---
+import { navigation } from '@data/navigation';
+import { services } from '@data/services';
+import { siteConfig } from '@config/site';
+import Icon from '@components/ui/Icon.astro';
+
+const year = new Date().getFullYear();
+const currentPath = Astro.url.pathname;
+---
+
+<footer class="site-footer">
+  <div class="container-main site-footer-inner">
+    <div class="site-footer-top">
+      <div class="site-footer-brand">
+        <a href="/" class="site-footer-logo" aria-label="Gomgora - Inicio">
+          <svg width="38" height="38" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="var(--color-off-white)"/>
+            <path d="M18 18 L18 46 M18 18 L36 18 C44 18 44 32 36 32 L18 32 M40 32 L48 46" stroke="var(--color-black)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Gomgora</span>
+        </a>
+        <p class="site-footer-tagline">
+          Estrategia, diseño web, contenido, SEO local y vídeos para que la presencia digital de tu negocio
+          <span class="text-serif">trabaje en una sola dirección</span>.
+        </p>
+        <ul class="site-footer-contact">
+          <li>
+            <a href={`tel:${siteConfig.phones[0].replace(/\s/g, '')}`}>
+              <Icon name="phone" size={16} />
+              <span>{siteConfig.phones[0]}</span>
+            </a>
+          </li>
+          <li>
+            <a href={`mailto:${siteConfig.email}`}>
+              <Icon name="mail" size={16} />
+              <span>{siteConfig.email}</span>
+            </a>
+          </li>
+          <li>
+            <span class="site-footer-address">
+              <Icon name="map-pin" size={16} />
+              <span>{siteConfig.address.city}, {siteConfig.address.province}</span>
+            </span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="site-footer-nav">
+        <div class="site-footer-col">
+          <p class="eyebrow">Soluciones</p>
+          <ul>
+            {Object.values(services).map((service) => (
+              <li>
+                <a
+                  href={service.href}
+                  class="site-footer-link"
+                  aria-current={currentPath === service.href ? 'page' : undefined}
+                >
+                  <span class="site-footer-link-name">{service.name}</span>
+                  <span class="site-footer-link-desc">{service.descriptor}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="site-footer-col">
+          <p class="eyebrow">Agencia</p>
+          <ul class="site-footer-list">
+            <li><a href="/metodo/" class="site-footer-text-link">Método</a></li>
+            <li><a href="/gomgora/" class="site-footer-text-link">Gomgora</a></li>
+            <li><a href="/recursos/" class="site-footer-text-link">Recursos</a></li>
+            <li><a href="/contacto/" class="site-footer-text-link">Contacto</a></li>
+          </ul>
+
+          <p class="eyebrow site-footer-eyebrow-secondary">Síguenos</p>
+          <ul class="site-footer-social">
+            {siteConfig.social.instagram && (
+              <li>
+                <a href={siteConfig.social.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram de Gomgora">
+                  <Icon name="instagram" size={18} />
+                  <span>Instagram</span>
+                </a>
+              </li>
+            )}
+            {siteConfig.social.linkedin && (
+              <li>
+                <a href={siteConfig.social.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn de Gomgora">
+                  <Icon name="linkedin" size={18} />
+                  <span>LinkedIn</span>
+                </a>
+              </li>
+            )}
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="site-footer-bottom">
+      <p class="site-footer-legal">
+        © {year} {siteConfig.legalName}. {siteConfig.address.street}, {siteConfig.address.postalCode} {siteConfig.address.city}, {siteConfig.address.province}.
+      </p>
+      <ul class="site-footer-legal-links">
+        {navigation.legal.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              aria-current={currentPath === item.href ? 'page' : undefined}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--color-black);
+    color: var(--color-off-white);
+    padding-block: clamp(4rem, 7vw, 6.5rem) 2rem;
+    margin-top: 0;
+  }
+
+  .site-footer-top {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .site-footer-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    max-width: 460px;
+  }
+
+  .site-footer-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--color-off-white);
+    letter-spacing: -0.02em;
+  }
+
+  .site-footer-tagline {
+    color: rgba(255, 255, 255, 0.78);
+    line-height: 1.55;
+  }
+
+  .site-footer-contact {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .site-footer-contact a,
+  .site-footer-address {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 0.9rem;
+    transition: color 180ms ease;
+  }
+
+  .site-footer-contact a:hover {
+    color: var(--color-off-white);
+  }
+
+  .site-footer-nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+
+  .site-footer-col .eyebrow {
+    color: rgba(255, 255, 255, 0.55);
+    margin-bottom: 0.85rem;
+  }
+
+  .site-footer-col ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .site-footer-link {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    padding-block: 0.35rem;
+    color: var(--color-off-white);
+    border-radius: var(--radius-small);
+  }
+
+  .site-footer-link:hover .site-footer-link-name {
+    color: var(--color-lime);
+  }
+
+  .site-footer-link[aria-current='page'] .site-footer-link-name {
+    color: var(--color-lime);
+  }
+
+  .site-footer-link-name {
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: color 180ms ease;
+  }
+
+  .site-footer-link-desc {
+    font-size: 0.78rem;
+    color: rgba(255, 255, 255, 0.55);
+  }
+
+  .site-footer-list a {
+    display: inline-block;
+    padding-block: 0.3rem;
+    color: var(--color-off-white);
+    font-size: 0.95rem;
+  }
+
+  .site-footer-list a:hover {
+    color: var(--color-lime);
+  }
+
+  .site-footer-eyebrow-secondary {
+    margin-top: 1.5rem;
+  }
+
+  .site-footer-social {
+    flex-direction: row !important;
+    flex-wrap: wrap;
+    gap: 0.6rem !important;
+  }
+
+  .site-footer-social a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.4rem 0.75rem;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: var(--radius-pill);
+    font-size: 0.85rem;
+    color: var(--color-off-white);
+    transition: background-color 180ms ease, border-color 180ms ease;
+  }
+
+  .site-footer-social a:hover {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.32);
+  }
+
+  .site-footer-bottom {
+    padding-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .site-footer-legal {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.55);
+  }
+
+  .site-footer-legal-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 1.5rem;
+  }
+
+  .site-footer-legal-links a {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  .site-footer-legal-links a:hover,
+  .site-footer-legal-links a[aria-current='page'] {
+    color: var(--color-off-white);
+  }
+
+  @media (min-width: 768px) {
+    .site-footer-top {
+      grid-template-columns: 1.2fr 2fr;
+      gap: 4rem;
+    }
+    .site-footer-nav {
+      grid-template-columns: 1.4fr 1fr;
+    }
+    .site-footer-bottom {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+</style>

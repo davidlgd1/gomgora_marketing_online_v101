@@ -1,0 +1,130 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/common/Breadcrumbs.astro';
+import Button from '@components/ui/Button.astro';
+import CtaFinal from '@components/sections/CtaFinal.astro';
+import Icon from '@components/ui/Icon.astro';
+import { siteConfig } from '@config/site';
+
+const title = 'Recursos y casos reales | Gomgora';
+const description =
+  'Recursos, guías y casos reales de Gomgora: marketing digital, web, SEO local, tiendas online y vídeos UGC para negocios locales y empresas.';
+
+const placeholderNotice =
+  'La sección de Recursos está reservada para publicar guías, casos reales autorizados y materiales verificados. Hasta contar con contenido aprobado, la ruta se mantiene como marcador y no se enlaza desde la navegación principal.';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${siteConfig.url}/` },
+    { '@type': 'ListItem', position: 2, name: 'Recursos', item: `${siteConfig.url}/recursos/` },
+  ],
+};
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  pageType="resources"
+  jsonLd={jsonLd}
+  noindex
+>
+  <section class="resources-hero section-spacing">
+    <div class="container-main">
+      <Breadcrumbs items={[{ label: 'Inicio', href: '/' }, { label: 'Recursos' }]} />
+      <div class="resources-hero-content">
+        <p class="eyebrow">Recursos Gomgora</p>
+        <h1 class="resources-hero-title">
+          Recursos útiles y casos reales <span class="text-serif">cuando los tengamos</span>.
+        </h1>
+        <p class="resources-hero-desc">
+          Esta sección está reservada para guías, casos verificados y materiales que aporten contexto a quien está decidiendo cómo trabajar su presencia digital. No se publica contenido de relleno ni testimonios sin autorización.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="resources-notice section-spacing">
+    <div class="container-main">
+      <div class="resources-notice-card">
+        <Icon name="sparkles" size={28} />
+        <div>
+          <h2>Próximamente</h2>
+          <p>{placeholderNotice}</p>
+        </div>
+        <div class="resources-notice-cta">
+          <Button href="/contacto/" variant="primary" size="md">Solicitar diagnóstico</Button>
+          <Button href="/soluciones/" variant="secondary" size="md">Ver soluciones</Button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaFinal
+    title="Mientras tanto, la primera conversación sigue abierta."
+    description="Si quieres avanzar con tu proyecto digital, podemos empezar por una revisión de tu punto de partida."
+    ctaPrimary={{ label: 'Solicitar diagnóstico', href: '/contacto/' }}
+    ctaSecondary={{ label: 'Ver método', href: '/metodo/' }}
+  />
+</BaseLayout>
+
+<style>
+  .resources-hero {
+    padding-block: clamp(3rem, 5vw, 4.5rem);
+  }
+
+  .resources-hero-content {
+    margin-top: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    max-width: 880px;
+  }
+
+  .resources-hero-title {
+    font-size: clamp(2.4rem, 5vw, 4.5rem);
+    line-height: 1;
+    margin: 0;
+  }
+
+  .resources-hero-desc {
+    font-size: clamp(1.1rem, 1.4vw, 1.25rem);
+    line-height: 1.55;
+    color: var(--color-gray-medium);
+    max-width: 60ch;
+  }
+
+  .resources-notice-card {
+    padding: 2.5rem 2rem;
+    background: var(--color-white);
+    border: 1px solid rgba(17, 17, 17, 0.08);
+    border-radius: var(--radius-large);
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .resources-notice-card svg {
+    color: var(--color-primary);
+  }
+
+  .resources-notice-card h2 {
+    font-size: 1.6rem;
+    margin: 0;
+  }
+
+  .resources-notice-card p {
+    color: var(--color-gray-medium);
+    line-height: 1.6;
+    margin: 0;
+    max-width: 60ch;
+  }
+
+  .resources-notice-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+  }
+</style>

@@ -1,0 +1,74 @@
+---
+interface Props {
+  eyebrow?: string;
+  title: string;
+  serifAccent?: string;
+  description?: string;
+  align?: 'left' | 'center';
+  tone?: 'light' | 'dark';
+  as?: 'h1' | 'h2' | 'h3';
+  class?: string;
+}
+
+const props = Astro.props as Props;
+const {
+  eyebrow,
+  title,
+  serifAccent,
+  description,
+  align = 'left',
+  tone = 'light',
+  as: Heading = 'h2',
+  class: className = '',
+} = props;
+---
+
+<header class={`section-heading section-heading-${align} section-heading-${tone} ${className}`}>
+  {eyebrow && <p class="eyebrow section-heading-eyebrow">{eyebrow}</p>}
+  <Heading class="section-heading-title">
+    {serifAccent ? (
+      <>
+        {title.split(serifAccent)[0]}
+        <span class="text-serif">{serifAccent}</span>
+        {title.split(serifAccent)[1] ?? ''}
+      </>
+    ) : title}
+  </Heading>
+  {description && <p class="section-heading-description">{description}</p>}
+  <slot name="actions" />
+</header>
+
+<style>
+  .section-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    max-width: 880px;
+  }
+
+  .section-heading-center {
+    text-align: center;
+    align-items: center;
+    margin-inline: auto;
+  }
+
+  .section-heading-eyebrow {
+    color: currentColor;
+    opacity: 0.7;
+  }
+
+  .section-heading-title {
+    margin: 0;
+  }
+
+  .section-heading-description {
+    font-size: clamp(1.05rem, 1.3vw, 1.2rem);
+    line-height: 1.6;
+    color: color-mix(in srgb, currentColor 80%, transparent);
+    max-width: 60ch;
+  }
+
+  .section-heading-dark .section-heading-description {
+    color: rgba(255, 255, 255, 0.78);
+  }
+</style>

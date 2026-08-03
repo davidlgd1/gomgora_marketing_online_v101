@@ -1,0 +1,103 @@
+---
+import SectionHeading from '@components/ui/SectionHeading.astro';
+import Button from '@components/ui/Button.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  ctaPrimary?: { label: string; href: string };
+  ctaSecondary?: { label: string; href: string };
+  microcopy?: string;
+  tone?: 'light' | 'dark';
+  align?: 'left' | 'center';
+}
+
+const {
+  title,
+  description,
+  ctaPrimary,
+  ctaSecondary,
+  microcopy,
+  tone = 'dark',
+  align = 'left',
+} = Astro.props;
+---
+
+<section class={`cta-final cta-${tone} cta-${align}`}>
+  <div class="container-main cta-inner">
+    <div class="cta-content">
+      <SectionHeading title={title} description={description} tone={tone} />
+      {microcopy && <p class="cta-microcopy">{microcopy}</p>}
+    </div>
+    {(ctaPrimary || ctaSecondary) && (
+      <div class="cta-actions">
+        {ctaPrimary && (
+          <Button href={ctaPrimary.href} variant={tone === 'dark' ? 'dark' : 'primary'} size="lg">
+            {ctaPrimary.label}
+          </Button>
+        )}
+        {ctaSecondary && (
+          <Button href={ctaSecondary.href} variant={tone === 'dark' ? 'secondary' : 'secondary'} size="lg">
+            {ctaSecondary.label}
+          </Button>
+        )}
+      </div>
+    )}
+  </div>
+</section>
+
+<style>
+  .cta-final {
+    padding-block: clamp(4rem, 7vw, 6.5rem);
+  }
+
+  .cta-dark {
+    background: var(--color-black);
+    color: var(--color-off-white);
+  }
+
+  .cta-light {
+    background: var(--color-off-white);
+    color: var(--color-black);
+  }
+
+  .cta-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    align-items: flex-start;
+  }
+
+  .cta-center {
+    text-align: center;
+  }
+
+  .cta-center .cta-inner {
+    align-items: center;
+  }
+
+  .cta-content {
+    max-width: 760px;
+  }
+
+  .cta-microcopy {
+    margin-top: 1rem;
+    font-size: 0.95rem;
+    color: color-mix(in srgb, currentColor 70%, transparent);
+  }
+
+  .cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  @media (min-width: 900px) {
+    .cta-inner {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 3rem;
+    }
+  }
+</style>

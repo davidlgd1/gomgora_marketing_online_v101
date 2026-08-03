@@ -1,0 +1,137 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/common/Breadcrumbs.astro';
+import { siteConfig } from '@config/site';
+
+const title = 'Política de privacidad | Gomgora';
+const description = 'Política de privacidad y tratamiento de datos personales de Gomgora Marketing Online, S.L.';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${siteConfig.url}/` },
+    { '@type': 'ListItem', position: 2, name: 'Política de privacidad', item: `${siteConfig.url}/politica-privacidad/` },
+  ],
+};
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  pageType="legal"
+  jsonLd={jsonLd}
+>
+  <section class="legal section-spacing">
+    <div class="container-main legal-inner">
+      <Breadcrumbs items={[{ label: 'Inicio', href: '/' }, { label: 'Política de privacidad' }]} />
+      <header class="legal-header">
+        <p class="eyebrow">Política de privacidad</p>
+        <h1>Política de privacidad</h1>
+        <p class="legal-updated">Última revisión: enero de 2026</p>
+      </header>
+
+      <div class="legal-content">
+        <h2>1. Responsable del tratamiento</h2>
+        <ul>
+          <li><strong>Responsable:</strong> {siteConfig.legalName}</li>
+          <li><strong>CIF:</strong> {siteConfig.taxId}</li>
+          <li><strong>Dirección:</strong> {siteConfig.address.street}, {siteConfig.address.postalCode} {siteConfig.address.city}, {siteConfig.address.province}</li>
+          <li><strong>Correo de contacto:</strong> {siteConfig.legalEmail}</li>
+        </ul>
+
+        <h2>2. Finalidad del tratamiento</h2>
+        <p>{siteConfig.legalName} trata los datos personales facilitados a través de este sitio web con las siguientes finalidades:</p>
+        <ul>
+          <li>Gestionar las solicitudes de información o presupuesto enviadas a través del formulario de contacto.</li>
+          <li>Atender consultas, comunicaciones o peticiones realizadas por el usuario.</li>
+          <li>Mantener la relación comercial y contractual cuando proceda.</li>
+          <li>Enviar comunicaciones comerciales cuando el usuario lo haya autorizado expresamente.</li>
+        </ul>
+
+        <h2>3. Base legitimadora</h2>
+        <p>La base legal para el tratamiento de los datos es el consentimiento del interesado, la ejecución de un contrato o la atención de solicitudes de información, según el caso.</p>
+
+        <h2>4. Destinatarios y cesiones</h2>
+        <p>No se ceden datos personales a terceros, salvo en los casos previstos por la ley o cuando sea necesario para la ejecución del servicio contratado y previa información al interesado.</p>
+        <p>Pueden realizarse encargos de tratamiento a proveedores que prestan servicios de alojamiento, correo electrónico o gestión, todos ellos con garantías de cumplimiento del RGPD.</p>
+
+        <h2>5. Conservación de los datos</h2>
+        <p>Los datos personales se conservarán mientras se mantenga la relación contractual o el usuario no solicite su supresión. Una vez finalizada dicha relación, los datos se bloquearán durante el plazo legalmente exigido antes de su supresión definitiva.</p>
+
+        <h2>6. Derechos de los usuarios</h2>
+        <p>El usuario puede ejercer en cualquier momento los derechos de acceso, rectificación, supresión, oposición, limitación del tratamiento y portabilidad de sus datos, dirigiéndose a {siteConfig.legalEmail} y adjuntando copia de un documento de identidad.</p>
+        <p>Asimismo, el usuario tiene derecho a presentar una reclamación ante la Agencia Española de Protección de Datos si considera que sus derechos no han sido atendidos.</p>
+
+        <h2>7. Seguridad de los datos</h2>
+        <p>{siteConfig.legalName} aplica las medidas técnicas y organizativas necesarias para garantizar la seguridad de los datos personales y evitar su alteración, pérdida, tratamiento o acceso no autorizado.</p>
+
+        <h2>8. Menores de edad</h2>
+        <p>El sitio web no está dirigido a menores de edad. En caso de que un menor facilite datos personales, se solicita al representante legal que se ponga en contacto con {siteConfig.legalName} para proceder a su supresión.</p>
+
+        <h2>9. Cambios en la política de privacidad</h2>
+        <p>{siteConfig.legalName} se reserva el derecho de modificar la presente política para adaptarla a novedades legislativas o jurisprudenciales. En ese caso, se anunciará el cambio en esta misma página.</p>
+
+        <p class="legal-note">
+          Este texto tiene carácter informativo. Se recomienda su revisión por parte de un profesional jurídico para adaptarlo a la situación particular de la empresa.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .legal {
+    padding-block: clamp(3rem, 5vw, 4.5rem);
+  }
+
+  .legal-inner {
+    max-width: 760px;
+  }
+
+  .legal-header {
+    margin-block: 1.5rem 2.5rem;
+  }
+
+  .legal-header h1 {
+    font-size: clamp(2.4rem, 4vw, 3.5rem);
+    margin-block: 0.5rem 0;
+  }
+
+  .legal-updated {
+    font-size: 0.85rem;
+    color: var(--color-gray-medium);
+    margin: 0;
+  }
+
+  .legal-content h2 {
+    font-size: clamp(1.3rem, 2vw, 1.6rem);
+    margin: 2.5rem 0 0.75rem;
+  }
+
+  .legal-content p {
+    color: var(--color-gray-medium);
+    line-height: 1.65;
+    margin: 0 0 1rem;
+  }
+
+  .legal-content ul {
+    list-style: disc;
+    padding-left: 1.4rem;
+    color: var(--color-gray-medium);
+    line-height: 1.65;
+    margin: 0 0 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .legal-content strong {
+    color: var(--color-black);
+  }
+
+  .legal-note {
+    font-size: 0.85rem;
+    font-style: italic;
+  }
+</style>

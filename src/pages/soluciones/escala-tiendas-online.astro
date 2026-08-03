@@ -1,0 +1,90 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/common/Breadcrumbs.astro';
+import CtaFinal from '@components/sections/CtaFinal.astro';
+import Faq from '@components/common/Faq.astro';
+import ServicePage from '@components/sections/ServicePage.astro';
+import { services } from '@data/services';
+import { siteConfig } from '@config/site';
+
+const service = services.escala;
+const relatedServices = service.related.map((key) => services[key]);
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: service.name,
+    description: service.description,
+    serviceType: service.descriptor,
+    provider: {
+      '@type': 'Organization',
+      name: siteConfig.legalName,
+      url: siteConfig.url,
+    },
+    areaServed: { '@type': 'City', name: 'Sevilla' },
+    url: `${siteConfig.url}${service.href}`,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${siteConfig.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'Soluciones', item: `${siteConfig.url}/soluciones/` },
+      { '@type': 'ListItem', position: 3, name: service.name, item: `${siteConfig.url}${service.href}` },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: service.faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title={service.seo.title}
+  description={service.seo.description}
+  pageType="service"
+  jsonLd={jsonLd}
+>
+  <div class="container-main service-breadcrumbs">
+    <Breadcrumbs items={[
+      { label: 'Inicio', href: '/' },
+      { label: 'Soluciones', href: '/soluciones/' },
+      { label: service.name },
+    ]} />
+  </div>
+  <ServicePage
+    service={service}
+    relatedServices={relatedServices}
+    problemDescription="Crear una tienda online no es instalar WooCommerce, subir productos y activar una pasarela. Para que un ecommerce pueda avanzar necesita oferta clara, catálogo ordenado, fichas resolutivas y un sistema para medir lo que ocurre."
+    whatsIncluded={service.highlights}
+  />
+  <section class="section-spacing" id="faq">
+    <div class="container-main">
+      <h2 class="section-title-anchored">Preguntas frecuentes sobre {service.name}</h2>
+      <Faq items={service.faqs} id={`faq-${service.key}`} />
+    </div>
+  </section>
+  <CtaFinal
+    title="Convierte tu catálogo en un canal de venta preparado para avanzar."
+    description="Si ya tienes claro qué quieres vender y cómo vas a gestionar los pedidos, cuéntanos tu proyecto."
+    ctaPrimary={{ label: service.ctaPrimary, href: `/contacto/?solucion=${service.key}` }}
+    ctaSecondary={{ label: 'Hablar con Gomgora', href: '/contacto/' }}
+  />
+</BaseLayout>
+
+<style>
+  .service-breadcrumbs {
+    padding-block: 1.25rem 0;
+  }
+  .section-title-anchored {
+    font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+    margin: 0 0 1.5rem;
+  }
+</style>

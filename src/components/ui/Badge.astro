@@ -1,0 +1,85 @@
+---
+interface Props {
+  label: string;
+  color?: 'primary' | 'impulso' | 'escala' | 'pulso' | 'territorio' | 'escena' | 'lime' | 'coral' | 'blue' | 'black';
+  size?: 'sm' | 'md';
+  variant?: 'solid' | 'soft' | 'outline';
+  class?: string;
+}
+
+const { label, color = 'black', size = 'md', variant = 'soft', class: className = '' } = Astro.props;
+
+const colorVar: Record<string, string> = {
+  primary: 'var(--color-primary)',
+  impulso: 'var(--color-impulso)',
+  escala: 'var(--color-escala)',
+  pulso: 'var(--color-pulso)',
+  territorio: 'var(--color-territorio)',
+  escena: 'var(--color-escena)',
+  lime: 'var(--color-lime)',
+  coral: 'var(--color-coral)',
+  blue: 'var(--color-blue)',
+  black: 'var(--color-black)',
+};
+
+const colorValue = colorVar[color];
+const sizeClass = size === 'sm' ? 'badge-sm' : 'badge-md';
+---
+
+<span class={`badge ${sizeClass} ${variant} ${className}`} style={`--badge-color:${colorValue}`}>
+  <span class="badge-dot" aria-hidden="true"></span>
+  <span class="badge-label">{label}</span>
+</span>
+
+<style>
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: var(--radius-pill);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    line-height: 1;
+    border: 1px solid currentColor;
+  }
+
+  .badge-sm {
+    padding: 0.35rem 0.65rem;
+    font-size: 0.625rem;
+  }
+
+  .badge-md {
+    padding: 0.5rem 0.85rem;
+    font-size: 0.7rem;
+  }
+
+  .badge-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  .badge-label {
+    display: inline-block;
+  }
+
+  .solid {
+    background: var(--badge-color);
+    color: var(--color-white);
+    border-color: var(--badge-color);
+  }
+
+  .soft {
+    background: color-mix(in srgb, var(--badge-color) 12%, transparent);
+    color: var(--badge-color);
+    border-color: color-mix(in srgb, var(--badge-color) 30%, transparent);
+  }
+
+  .outline {
+    background: transparent;
+    color: var(--badge-color);
+    border-color: color-mix(in srgb, var(--badge-color) 40%, transparent);
+  }
+</style>

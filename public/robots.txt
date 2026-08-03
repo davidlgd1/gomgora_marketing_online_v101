@@ -1,0 +1,27 @@
+User-agent: *
+Allow: /
+
+# Bloquear rutas internas o de prueba si llegasen a existir
+Disallow: /api/
+Disallow: /*.json$
+
+# Permitir rastreadores de IA de forma independiente
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+Sitemap: https://gomgora.com/sitemap-index.xml

@@ -1,0 +1,80 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Hero from '@components/sections/Hero.astro';
+import HomeSections from '@components/sections/HomeSections.astro';
+import CtaFinal from '@components/sections/CtaFinal.astro';
+import { siteConfig } from '@config/site';
+import { services } from '@data/services';
+
+const description = siteConfig.description;
+
+const orgSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: siteConfig.legalName,
+  alternateName: siteConfig.name,
+  url: siteConfig.url,
+  logo: `${siteConfig.url}/favicon.svg`,
+  email: siteConfig.email,
+  telephone: siteConfig.phones[0],
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: siteConfig.address.street,
+    postalCode: siteConfig.address.postalCode,
+    addressLocality: siteConfig.address.city,
+    addressRegion: siteConfig.address.province,
+    addressCountry: 'ES',
+  },
+  sameAs: Object.values(siteConfig.social),
+};
+
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: siteConfig.name,
+  url: siteConfig.url,
+  inLanguage: siteConfig.locale,
+  publisher: {
+    '@type': 'Organization',
+    name: siteConfig.legalName,
+  },
+};
+
+const offerSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'OfferCatalog',
+  name: 'Soluciones Gomgora',
+  url: `${siteConfig.url}/soluciones/`,
+  itemListElement: Object.values(services).map((service) => ({
+    '@type': 'Offer',
+    itemOffered: {
+      '@type': 'Service',
+      name: service.name,
+      description: service.description,
+      url: `${siteConfig.url}${service.href}`,
+      serviceType: service.descriptor,
+    },
+  })),
+};
+---
+
+<BaseLayout
+  title={`${siteConfig.tagline} | ${siteConfig.name}`}
+  description={description}
+  pageType="home"
+  jsonLd={[orgSchema, websiteSchema, offerSchema]}
+>
+  <Hero
+    title="Tu negocio no necesita más marketing. Necesita que todo empuje en una misma dirección."
+    description="Lanzamos negocios, creamos tiendas online, mantenemos marcas activas, mejoramos su presencia en Google y producimos vídeos preparados para campañas."
+    microcopy="Cuéntanos en qué punto se encuentra tu negocio y te ayudaremos a identificar la siguiente prioridad."
+  />
+  <HomeSections />
+  <CtaFinal
+    title="¿Qué debería impulsar ahora tu negocio?"
+    description="No hace falta empezar por todo. Hace falta empezar por lo que desbloquea el siguiente avance."
+    ctaPrimary={{ label: 'Solicitar diagnóstico', href: '/contacto/' }}
+    ctaSecondary={{ label: 'Ver todas las soluciones', href: '/soluciones/' }}
+    microcopy="Primera conversación sin compromiso. Sevilla y provincia, también a distancia."
+  />
+</BaseLayout>

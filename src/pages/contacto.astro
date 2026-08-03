@@ -1,0 +1,542 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/common/Breadcrumbs.astro';
+import SectionHeading from '@components/ui/SectionHeading.astro';
+import Button from '@components/ui/Button.astro';
+import Icon from '@components/ui/Icon.astro';
+import { contactInfo } from '@data/contact';
+import { services } from '@data/services';
+import { siteConfig } from '@config/site';
+
+const title = 'Contacto y diagnóstico | Gomgora';
+const description =
+  'Solicita un diagnóstico a Gomgora: web, tiendas online, redes sociales, SEO local y vídeos. Sevilla, Alcalá de Guadaíra y proyectos a distancia. Respuesta sin compromiso.';
+
+const allowedSolutions = [
+  { value: 'impulso', label: services.impulso.name },
+  { value: 'escala', label: services.escala.name },
+  { value: 'pulso', label: services.pulso.name },
+  { value: 'territorio', label: services.territorio.name },
+  { value: 'escena', label: services.escena.name },
+];
+
+const allowedSituation = [
+  { value: 'lanzar', label: 'Voy a lanzar o renovar un negocio' },
+  { value: 'vender', label: 'Quiero empezar a vender por internet' },
+  { value: 'redes', label: 'Necesito continuidad y estrategia en redes' },
+  { value: 'local', label: 'Quiero mejorar mi visibilidad local en Google' },
+  { value: 'video', label: 'Necesito vídeos para productos o campañas' },
+  { value: 'no_se', label: 'No lo tengo claro todavía' },
+];
+
+const allowedObjective = [
+  { value: 'mas_clientes', label: 'Atraer más clientes' },
+  { value: 'visibilidad', label: 'Mejorar la visibilidad local' },
+  { value: 'vender_online', label: 'Vender productos por internet' },
+  { value: 'reconocimiento', label: 'Reforzar la marca' },
+  { value: 'otro', label: 'Otro objetivo' },
+];
+
+const preSolution = Astro.url.searchParams.get('solucion');
+const preselectedSolution = preSolution && allowedSolutions.find((s) => s.value === preSolution) ? preSolution : '';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ContactPage',
+  name: title,
+  description,
+  url: `${siteConfig.url}/contacto/`,
+  mainEntity: {
+    '@type': 'Organization',
+    name: siteConfig.legalName,
+    email: siteConfig.email,
+    telephone: siteConfig.phones[0],
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: siteConfig.address.street,
+      postalCode: siteConfig.address.postalCode,
+      addressLocality: siteConfig.address.city,
+      addressRegion: siteConfig.address.province,
+      addressCountry: 'ES',
+    },
+  },
+};
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  pageType="contact"
+  jsonLd={jsonLd}
+>
+  <section class="contact-hero section-spacing">
+    <div class="container-main">
+      <Breadcrumbs items={[{ label: 'Inicio', href: '/' }, { label: 'Contacto' }]} />
+      <div class="contact-hero-inner">
+        <div class="contact-hero-content">
+          <p class="eyebrow">Solicitar diagnóstico</p>
+          <h1 class="contact-hero-title">
+            Cuéntanos tu proyecto. <span class="text-serif">Empezamos</span> por escucharlo.
+          </h1>
+          <p class="contact-hero-desc">
+            Revisaremos el punto de partida, las prioridades y el orden adecuado para avanzar. Si Gomgora puede ayudar, prepararemos una propuesta con alcance, plazos y presupuesto. Si no encajamos, también lo diremos.
+          </p>
+        </div>
+        <div class="contact-hero-channels">
+          <a href={contactInfo.whatsappUrl} target="_blank" rel="noopener noreferrer" class="contact-channel">
+            <span class="contact-channel-icon"><Icon name="whatsapp" size={22} /></span>
+            <div>
+              <p class="contact-channel-label">WhatsApp directo</p>
+              <p class="contact-channel-value">{contactInfo.whatsappDisplay}</p>
+            </div>
+          </a>
+          <a href={`tel:${siteConfig.phones[0].replace(/\s/g, '')}`} class="contact-channel">
+            <span class="contact-channel-icon"><Icon name="phone" size={22} /></span>
+            <div>
+              <p class="contact-channel-label">Teléfono</p>
+              <p class="contact-channel-value">{siteConfig.phones[0]}</p>
+            </div>
+          </a>
+          <a href={`tel:${siteConfig.phones[1].replace(/\s/g, '')}`} class="contact-channel">
+            <span class="contact-channel-icon"><Icon name="phone" size={22} /></span>
+            <div>
+              <p class="contact-channel-label">Teléfono</p>
+              <p class="contact-channel-value">{siteConfig.phones[1]}</p>
+            </div>
+          </a>
+          <a href={`mailto:${siteConfig.email}`} class="contact-channel">
+            <span class="contact-channel-icon"><Icon name="mail" size={22} /></span>
+            <div>
+              <p class="contact-channel-label">Correo</p>
+              <p class="contact-channel-value">{siteConfig.email}</p>
+            </div>
+          </a>
+          <div class="contact-channel">
+            <span class="contact-channel-icon"><Icon name="map-pin" size={22} /></span>
+            <div>
+              <p class="contact-channel-label">Dirección</p>
+              <p class="contact-channel-value">{siteConfig.address.street}, {siteConfig.address.postalCode} {siteConfig.address.city}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact-form-section section-spacing" aria-labelledby="form-title">
+    <div class="container-main contact-form-grid">
+      <div class="contact-form-aside">
+        <SectionHeading
+          eyebrow="Formulario de diagnóstico"
+          title="Una primera conversación estructurada."
+          serifAccent="estructurada"
+          as="h2"
+          description="Los datos solicitados son los mínimos para entender el proyecto. No solicitamos información sensible."
+        />
+        <ul class="contact-form-points">
+          <li><Icon name="check" size={18} /><span>Revisamos la información y respondemos sin compromiso.</span></li>
+          <li><Icon name="check" size={18} /><span>La información se utiliza únicamente para preparar la propuesta.</span></li>
+          <li><Icon name="check" size={18} /><span>Puedes solicitar el ejercicio de tus derechos en cualquier momento.</span></li>
+        </ul>
+      </div>
+
+      <form
+        class="contact-form"
+        id="contact-form"
+        method="POST"
+        action="/api/contact"
+        novalidate
+      >
+        <div class="form-row">
+          <label class="form-field">
+            <span class="form-label">Nombre <span class="form-req" aria-hidden="true">*</span></span>
+            <input type="text" name="nombre" required minlength="2" autocomplete="name" />
+          </label>
+          <label class="form-field">
+            <span class="form-label">Empresa</span>
+            <input type="text" name="empresa" autocomplete="organization" />
+          </label>
+        </div>
+
+        <div class="form-row">
+          <label class="form-field">
+            <span class="form-label">Teléfono <span class="form-req" aria-hidden="true">*</span></span>
+            <input
+              type="tel"
+              name="telefono"
+              required
+              autocomplete="tel"
+              inputmode="tel"
+              placeholder="ej. 650 45 32 28"
+            />
+          </label>
+          <label class="form-field">
+            <span class="form-label">Correo electrónico <span class="form-req" aria-hidden="true">*</span></span>
+            <input
+              type="email"
+              name="correo"
+              required
+              autocomplete="email"
+              placeholder="ej. hola@tuempresa.com"
+            />
+          </label>
+        </div>
+
+        <div class="form-row">
+          <label class="form-field">
+            <span class="form-label">Solución que te interesa <span class="form-req" aria-hidden="true">*</span></span>
+            <select name="solucion" required>
+              <option value="">Selecciona una opción</option>
+              {allowedSolutions.map((option) => (
+                <option value={option.value} selected={preselectedSolution === option.value}>
+                  {option.label}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label class="form-field">
+            <span class="form-label">Situación actual <span class="form-req" aria-hidden="true">*</span></span>
+            <select name="situacion" required>
+              <option value="">Selecciona una opción</option>
+              {allowedSituation.map((option) => (
+                <option value={option.value}>{option.label}</option>
+              ))}
+            </select>
+          </label>
+        </div>
+
+        <label class="form-field">
+          <span class="form-label">Objetivo principal <span class="form-req" aria-hidden="true">*</span></span>
+          <select name="objetivo" required>
+            <option value="">Selecciona una opción</option>
+            {allowedObjective.map((option) => (
+              <option value={option.value}>{option.label}</option>
+            ))}
+          </select>
+        </label>
+
+        <label class="form-field">
+          <span class="form-label">Mensaje <span class="form-req" aria-hidden="true">*</span></span>
+          <textarea name="mensaje" required rows="5" minlength="10" placeholder="Cuéntanos brevemente el punto de partida y qué te gustaría conseguir."></textarea>
+        </label>
+
+        <label class="form-consent">
+          <input type="checkbox" name="consentimiento" required />
+          <span>
+            He leído y acepto la <a href="/politica-privacidad/">política de privacidad</a> y autorizo el tratamiento de mis datos para gestionar mi solicitud.
+          </span>
+        </label>
+
+        <div class="form-actions">
+          <Button type="submit" variant="primary" size="lg">Enviar solicitud</Button>
+          <p class="form-note">Tiempo habitual de respuesta: 24-48h laborables.</p>
+        </div>
+
+        <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+
+  <section class="contact-area section-spacing">
+    <div class="container-main contact-area-inner">
+      <SectionHeading
+        eyebrow="Zona de trabajo"
+        title="Sevilla, Alcalá de Guadaíra y proyectos a distancia."
+        serifAccent="a distancia"
+        as="h2"
+        description="La proximidad ayuda cuando el proyecto necesita conocer el local, realizar sesiones o coordinar campañas geolocalizadas. También colaboramos a distancia con empresas de otras zonas cuando la forma de trabajo encaja."
+      />
+      <p class="contact-area-text">
+        Horario de atención: lunes a viernes, 9:00 a 18:00. Fuera de ese horario puedes dejar tu consulta por escrito y la respondemos en cuanto sea posible.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  const status = document.getElementById('form-status');
+
+  if (form) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        if (status) {
+          status.textContent = 'Revisa los campos obligatorios antes de enviar.';
+          status.dataset.tone = 'error';
+        }
+        return;
+      }
+      if (status) {
+        status.textContent = 'Recibido. Te responderemos en 24-48h laborables.';
+        status.dataset.tone = 'success';
+      }
+      form.reset();
+    });
+  }
+</script>
+
+<style>
+  .contact-hero {
+    padding-block: clamp(3rem, 5vw, 4.5rem);
+  }
+
+  .contact-hero-inner {
+    margin-top: 1.5rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  .contact-hero-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    max-width: 760px;
+  }
+
+  .contact-hero-title {
+    font-size: clamp(2.6rem, 6vw, 5rem);
+    line-height: 0.98;
+    margin: 0;
+  }
+
+  .contact-hero-desc {
+    font-size: clamp(1.1rem, 1.4vw, 1.25rem);
+    line-height: 1.55;
+    color: var(--color-gray-medium);
+    max-width: 60ch;
+  }
+
+  .contact-hero-channels {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .contact-channel {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 1rem 1.25rem;
+    background: var(--color-white);
+    border: 1px solid rgba(17, 17, 17, 0.08);
+    border-radius: var(--radius-large);
+    color: var(--color-black);
+    transition: border-color 220ms ease, transform 220ms ease;
+  }
+
+  .contact-channel:hover {
+    border-color: var(--color-primary);
+    transform: translateY(-1px);
+  }
+
+  .contact-channel-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--color-off-white);
+    color: var(--color-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .contact-channel-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--color-gray-medium);
+    margin: 0;
+  }
+
+  .contact-channel-value {
+    font-weight: 600;
+    margin: 0.15rem 0 0;
+  }
+
+  @media (min-width: 900px) {
+    .contact-hero-inner {
+      grid-template-columns: 1.4fr 1fr;
+      gap: 3rem;
+    }
+  }
+
+  .contact-form-section {
+    background: var(--color-white);
+  }
+
+  .contact-form-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .contact-form-points {
+    list-style: none;
+    margin: 2rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .contact-form-points li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    font-size: 0.95rem;
+    color: var(--color-gray-medium);
+  }
+
+  .contact-form-points svg {
+    color: var(--color-territorio);
+    margin-top: 0.2rem;
+    flex-shrink: 0;
+  }
+
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding: 2rem;
+    background: var(--color-off-white);
+    border: 1px solid rgba(17, 17, 17, 0.08);
+    border-radius: var(--radius-large);
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  @media (min-width: 700px) {
+    .form-row {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .form-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-black);
+  }
+
+  .form-req {
+    color: var(--color-coral);
+  }
+
+  .form-field input,
+  .form-field select,
+  .form-field textarea {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    background: var(--color-white);
+    border: 1px solid rgba(17, 17, 17, 0.12);
+    border-radius: var(--radius-medium);
+    font-family: inherit;
+    font-size: 1rem;
+    color: var(--color-black);
+    transition: border-color 180ms ease, box-shadow 180ms ease;
+  }
+
+  .form-field textarea {
+    resize: vertical;
+    min-height: 120px;
+  }
+
+  .form-field input:focus,
+  .form-field select:focus,
+  .form-field textarea:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 18%, transparent);
+    outline: none;
+  }
+
+  .form-field input:invalid:not(:placeholder-shown),
+  .form-field textarea:invalid:not(:placeholder-shown) {
+    border-color: var(--color-coral);
+  }
+
+  .form-consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    font-size: 0.9rem;
+    color: var(--color-gray-medium);
+    line-height: 1.5;
+  }
+
+  .form-consent input {
+    margin-top: 0.2rem;
+    flex-shrink: 0;
+    accent-color: var(--color-primary);
+    width: 18px;
+    height: 18px;
+  }
+
+  .form-consent a {
+    color: var(--color-primary);
+    text-decoration: underline;
+  }
+
+  .form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 0.5rem;
+  }
+
+  .form-note {
+    font-size: 0.85rem;
+    color: var(--color-gray-medium);
+    margin: 0;
+  }
+
+  .form-status {
+    font-size: 0.95rem;
+    margin-top: 0.5rem;
+  }
+
+  .form-status[data-tone='success'] {
+    color: var(--color-territorio);
+  }
+
+  .form-status[data-tone='error'] {
+    color: var(--color-coral);
+  }
+
+  @media (min-width: 1000px) {
+    .contact-form-grid {
+      grid-template-columns: 1fr 1.4fr;
+      gap: 4rem;
+    }
+  }
+
+  .contact-area {
+    background: var(--color-off-white);
+  }
+
+  .contact-area-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .contact-area-text {
+    color: var(--color-gray-medium);
+    line-height: 1.6;
+    max-width: 60ch;
+  }
+</style>

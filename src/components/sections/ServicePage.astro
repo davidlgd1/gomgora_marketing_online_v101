@@ -1,0 +1,485 @@
+---
+import Icon from '@components/ui/Icon.astro';
+import SectionHeading from '@components/ui/SectionHeading.astro';
+import Badge from '@components/ui/Badge.astro';
+import Button from '@components/ui/Button.astro';
+import type { Service } from '@data/services';
+
+interface Props {
+  service: Service;
+  relatedServices: Service[];
+  problemDescription?: string;
+  whatsIncluded?: string[];
+  deliverable?: string;
+}
+
+const { service, relatedServices, problemDescription, whatsIncluded } = Astro.props;
+---
+
+<section class="service-hero" style={`--sc:${service.colorHex}`}>
+  <div class="hero-bg" aria-hidden="true">
+    <div class="hero-gradient"></div>
+    <div class="hero-grid"></div>
+  </div>
+  <div class="container-main service-hero-inner">
+    <div class="service-hero-content">
+      <Badge label={`${service.name} · ${service.descriptor}`} color={service.color as any} variant="soft" />
+      <h1 class="service-hero-title">
+        {service.tagline}
+      </h1>
+      <p class="service-hero-desc">{service.description}</p>
+      <div class="service-hero-cta">
+        <Button href="/contacto/?solucion={service.key}" variant="primary" size="lg">
+          {service.ctaPrimary}
+        </Button>
+        <Button href="#que-incluye" variant="secondary" size="lg">
+          {service.ctaSecondary}
+        </Button>
+      </div>
+    </div>
+
+    <aside class="service-hero-aside" aria-label="Datos clave de la solución">
+      <div class="service-hero-stat">
+        <span class="eyebrow">Para quién</span>
+        <p>{service.public}</p>
+      </div>
+      <div class="service-hero-stat">
+        <span class="eyebrow">Objetivo</span>
+        <p>{service.objective}</p>
+      </div>
+      <div class="service-hero-stat">
+        <span class="eyebrow">Duración</span>
+        <p>{service.duration}</p>
+      </div>
+      <div class="service-hero-visual" aria-hidden="true">
+        <span class="service-hero-tag">{service.name}</span>
+        <div class="service-hero-shape"></div>
+        <div class="service-hero-shape-2"></div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="service-problem section-spacing" id="problema" aria-labelledby="problem-title">
+  <div class="container-main service-problem-inner">
+    <SectionHeading
+      eyebrow="El problema"
+      title="Lo que Gomgora viene a resolver."
+      serifAccent="resolver"
+      as="h2"
+      description={problemDescription}
+    />
+    <div class="service-problem-callout" style={`--sc:${service.colorHex}`}>
+      <Icon name="arrow-up-right" size={24} />
+      <p>{service.problem}</p>
+    </div>
+  </div>
+</section>
+
+{whatsIncluded && whatsIncluded.length > 0 && (
+  <section class="service-includes section-spacing" id="que-incluye" aria-labelledby="includes-title">
+    <div class="container-main">
+      <SectionHeading
+        eyebrow="Qué incluye"
+        title="Capacidades coordinadas, no piezas sueltas."
+        serifAccent="coordinadas"
+        as="h2"
+        description="Gomgora organiza capacidades que normalmente se contratan por separado para trabajar alrededor de un mismo objetivo."
+      />
+      <ul class="service-includes-list">
+        {whatsIncluded.map((item, i) => (
+          <li class="service-includes-item" style={`--sc:${service.colorHex}`}>
+            <span class="service-includes-number">{String(i + 1).padStart(2, '0')}</span>
+            <p>{item}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}
+
+<section class="service-phases section-spacing" id="proceso" aria-labelledby="phases-title">
+  <div class="container-main">
+    <SectionHeading
+      eyebrow="El proceso"
+      title="Las fases por las que pasa el proyecto."
+      serifAccent="proyecto"
+      as="h2"
+      description="Un proceso claro que se adapta a cada negocio. Sin pasos rígidos: cada fase termina con un resultado revisable antes de avanzar."
+    />
+    <ol class="service-phases-list">
+      {service.phases.map((phase) => (
+        <li class="service-phase" style={`--sc:${service.colorHex}`}>
+          <span class="service-phase-number">{phase.number}</span>
+          <div>
+            <h3 class="service-phase-title">{phase.title}</h3>
+            <p class="service-phase-desc">{phase.description}</p>
+            <p class="service-phase-result"><span class="eyebrow">Resultado</span> {phase.result}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+{relatedServices.length > 0 && (
+  <section class="service-related section-spacing" aria-labelledby="related-title">
+    <div class="container-main">
+      <SectionHeading
+        eyebrow="Cómo se conecta"
+        title="Esta solución trabaja mejor junto a"
+        serifAccent="junto a"
+        as="h2"
+        description="Las relaciones siguientes reflejan dependencias reales entre servicios, no combinaciones automáticas."
+      />
+      <div class="service-related-grid">
+        {relatedServices.map((related) => (
+          <a href={related.href} class="service-related-card" style={`--sc:${related.colorHex}`}>
+            <span class="service-related-dot" aria-hidden="true"></span>
+            <div>
+              <p class="eyebrow service-related-descriptor">{related.descriptor}</p>
+              <h3 class="service-related-name">{related.name}</h3>
+              <p class="service-related-desc">{related.tagline}</p>
+            </div>
+            <Icon name="arrow-up-right" size={20} />
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+
+<style>
+  .service-hero {
+    position: relative;
+    padding-block: clamp(4rem, 7vw, 6rem) clamp(4rem, 7vw, 6rem);
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .hero-gradient {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 18% 22%, color-mix(in srgb, var(--sc) 25%, transparent), transparent 40%),
+      radial-gradient(circle at 82% 30%, color-mix(in srgb, var(--sc) 18%, transparent), transparent 45%),
+      var(--color-off-white);
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(to right, rgba(17, 17, 17, 0.05) 1px, transparent 1px);
+    background-size: clamp(40px, 6vw, 80px) 100%;
+    mask-image: linear-gradient(to bottom, black 30%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, black 30%, transparent 100%);
+  }
+
+  .service-hero-inner {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .service-hero-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    max-width: 760px;
+  }
+
+  .service-hero-title {
+    font-size: clamp(2.6rem, 6vw, 5.4rem);
+    line-height: 0.98;
+    margin: 0;
+  }
+
+  .service-hero-desc {
+    font-size: clamp(1.1rem, 1.4vw, 1.3rem);
+    line-height: 1.5;
+    color: var(--color-gray-medium);
+  }
+
+  .service-hero-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+  }
+
+  .service-hero-aside {
+    background: var(--color-white);
+    border: 1px solid rgba(17, 17, 17, 0.08);
+    border-radius: var(--radius-large);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .service-hero-stat .eyebrow {
+    display: block;
+    margin-bottom: 0.4rem;
+  }
+
+  .service-hero-stat p {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: var(--color-black);
+    margin: 0;
+  }
+
+  .service-hero-visual {
+    position: relative;
+    aspect-ratio: 5 / 2;
+    border-radius: var(--radius-medium);
+    background: color-mix(in srgb, var(--sc) 12%, var(--color-off-white));
+    overflow: hidden;
+  }
+
+  .service-hero-tag {
+    position: absolute;
+    top: 0.8rem;
+    left: 0.8rem;
+    background: var(--color-white);
+    padding: 0.35rem 0.7rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-black);
+    z-index: 1;
+  }
+
+  .service-hero-shape {
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--sc), transparent 70%);
+    top: -50px;
+    right: -40px;
+    opacity: 0.6;
+  }
+
+  .service-hero-shape-2 {
+    position: absolute;
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    background: radial-gradient(circle, color-mix(in srgb, var(--sc) 60%, transparent), transparent 70%);
+    bottom: -30px;
+    left: 10%;
+  }
+
+  @media (min-width: 900px) {
+    .service-hero-inner {
+      grid-template-columns: 1.5fr 1fr;
+      gap: 4rem;
+    }
+  }
+
+  .service-problem {
+    background: var(--color-white);
+  }
+
+  .service-problem-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .service-problem-callout {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.5rem 1.75rem;
+    background: var(--color-off-white);
+    border-radius: var(--radius-large);
+    border-left: 4px solid var(--sc);
+  }
+
+  .service-problem-callout svg {
+    color: var(--sc);
+    flex-shrink: 0;
+    margin-top: 0.2rem;
+  }
+
+  .service-problem-callout p {
+    font-size: clamp(1.05rem, 1.4vw, 1.25rem);
+    line-height: 1.5;
+    color: var(--color-black);
+    margin: 0;
+  }
+
+  .service-includes-list {
+    list-style: none;
+    margin: 2.5rem 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .service-includes-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.25rem;
+    padding: 1.5rem;
+    background: var(--color-white);
+    border: 1px solid rgba(17, 17, 17, 0.08);
+    border-radius: var(--radius-large);
+    transition: border-color 220ms ease;
+  }
+
+  .service-includes-item:hover {
+    border-color: var(--sc);
+  }
+
+  .service-includes-number {
+    font-family: var(--font-editorial);
+    font-size: 1.5rem;
+    color: var(--sc);
+    line-height: 1;
+  }
+
+  .service-includes-item p {
+    font-size: 1rem;
+    line-height: 1.5;
+    margin: 0;
+    color: var(--color-black);
+  }
+
+  @media (min-width: 800px) {
+    .service-includes-list {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .service-phases {
+    background: var(--color-off-white);
+  }
+
+  .service-phases-list {
+    list-style: none;
+    margin: 2.5rem 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .service-phase {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.5rem;
+    padding: 1.5rem;
+    background: var(--color-white);
+    border-radius: var(--radius-large);
+    border: 1px solid rgba(17, 17, 17, 0.08);
+  }
+
+  .service-phase-number {
+    font-family: var(--font-editorial);
+    font-size: clamp(2rem, 3vw, 2.8rem);
+    color: var(--sc);
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .service-phase-title {
+    font-size: 1.25rem;
+    margin: 0 0 0.4rem;
+  }
+
+  .service-phase-desc {
+    color: var(--color-gray-medium);
+    font-size: 0.95rem;
+    line-height: 1.55;
+    margin: 0 0 0.6rem;
+  }
+
+  .service-phase-result {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 0.6rem 0.9rem;
+    background: var(--color-off-white);
+    border-radius: var(--radius-medium);
+    font-size: 0.9rem;
+    color: var(--color-black);
+  }
+
+  .service-related-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin-top: 2.5rem;
+  }
+
+  .service-related-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.25rem 1.5rem;
+    background: var(--color-white);
+    border: 1px solid rgba(17, 17, 17, 0.08);
+    border-radius: var(--radius-large);
+    color: var(--color-black);
+    transition: border-color 220ms ease, transform 220ms ease;
+  }
+
+  .service-related-card:hover {
+    border-color: var(--sc);
+    transform: translateY(-2px);
+  }
+
+  .service-related-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--sc);
+    margin-top: 0.5rem;
+    flex-shrink: 0;
+  }
+
+  .service-related-descriptor {
+    margin: 0 0 0.2rem;
+    color: var(--sc);
+  }
+
+  .service-related-name {
+    font-size: 1.1rem;
+    margin: 0 0 0.2rem;
+  }
+
+  .service-related-desc {
+    font-size: 0.9rem;
+    color: var(--color-gray-medium);
+    margin: 0;
+    line-height: 1.45;
+  }
+
+  .service-related-card > svg {
+    margin-left: auto;
+    color: var(--sc);
+    flex-shrink: 0;
+  }
+
+  @media (min-width: 800px) {
+    .service-related-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+</style>

@@ -1,0 +1,75 @@
+---
+import Icon from '@components/ui/Icon.astro';
+
+interface Crumb {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  items: Crumb[];
+}
+
+const { items } = Astro.props;
+---
+
+<nav class="breadcrumbs" aria-label="Migas de pan">
+  <ol class="breadcrumbs-list">
+    {items.map((item, index) => (
+      <li class="breadcrumbs-item">
+        {item.href && index < items.length - 1 ? (
+          <a href={item.href} class="breadcrumbs-link">{item.label}</a>
+        ) : (
+          <span class="breadcrumbs-current" aria-current="page">{item.label}</span>
+        )}
+        {index < items.length - 1 && (
+          <span class="breadcrumbs-sep" aria-hidden="true">
+            <Icon name="chevron-right" size={14} />
+          </span>
+        )}
+      </li>
+    ))}
+  </ol>
+</nav>
+
+<style>
+  .breadcrumbs {
+    font-size: 0.85rem;
+  }
+
+  .breadcrumbs-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+    color: var(--color-gray-medium);
+  }
+
+  .breadcrumbs-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .breadcrumbs-link {
+    color: var(--color-gray-medium);
+    transition: color 180ms ease;
+  }
+
+  .breadcrumbs-link:hover {
+    color: var(--color-primary);
+  }
+
+  .breadcrumbs-current {
+    color: var(--color-black);
+    font-weight: 600;
+  }
+
+  .breadcrumbs-sep {
+    display: inline-flex;
+    color: var(--color-gray-medium);
+  }
+</style>

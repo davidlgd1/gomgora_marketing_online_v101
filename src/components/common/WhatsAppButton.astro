@@ -1,0 +1,70 @@
+---
+import { contactInfo } from '@data/contact';
+import Icon from '@components/ui/Icon.astro';
+---
+
+<a
+  href={contactInfo.whatsappUrl}
+  class="whatsapp-button"
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="Hablar con Gomgora por WhatsApp"
+>
+  <span class="whatsapp-icon" aria-hidden="true">
+    <Icon name="whatsapp" size={24} />
+  </span>
+  <span class="whatsapp-pulse" aria-hidden="true"></span>
+</a>
+
+<style>
+  .whatsapp-button {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: #25d366;
+    color: white;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 30;
+    box-shadow: 0 12px 32px rgba(37, 211, 102, 0.32), 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .whatsapp-button:hover {
+    transform: scale(1.06);
+  }
+
+  .whatsapp-pulse {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: #25d366;
+    z-index: -1;
+    animation: pulse 2.4s ease-out infinite;
+  }
+
+  @keyframes pulse {
+    0% {
+      transform: scale(1);
+      opacity: 0.5;
+    }
+    80% {
+      transform: scale(1.4);
+      opacity: 0;
+    }
+    100% {
+      transform: scale(1.4);
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .whatsapp-pulse {
+      animation: none;
+    }
+  }
+</style>
