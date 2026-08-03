@@ -1,0 +1,1038 @@
+# AGENTS.md — GOMGORA MARKETING ONLINE
+
+## 1. Propósito del archivo
+
+Este documento define las reglas de trabajo para cualquier agente de inteligencia artificial que participe en el desarrollo, mantenimiento o revisión de la web de **Gomgora Marketing Online**.
+
+El agente debe utilizar este archivo como guía operativa principal y consultar siempre la documentación existente antes de crear, modificar o eliminar código, contenido, estilos, componentes, rutas o configuraciones.
+
+La web debe transmitir que Gomgora es una agencia moderna, creativa, estratégica y orientada a resultados, especializada en:
+
+- Lanzamiento digital de negocios.
+- Tiendas online.
+- Gestión de contenidos y redes sociales.
+- SEO local y Perfil de Empresa de Google.
+- Vídeos UGC, campañas y avatares virtuales.
+- Diseño web y presencia digital.
+
+---
+
+# 2. Estructura documental del proyecto
+
+El proyecto contiene dos carpetas principales de referencia:
+
+```text
+/docs
+/contenido
+```
+
+## 2.1. Carpeta `/docs`
+
+Contiene la documentación técnica, visual y estratégica que gobierna el desarrollo.
+
+Archivos disponibles:
+
+```text
+/docs/IDENTIDAD_VISUAL.md
+/docs/REDIRECCIONES.md
+/docs/requisitos_funcionales.md
+/docs/requisitos_no_funcionales.md
+```
+
+### `/docs/IDENTIDAD_VISUAL.md`
+
+Define:
+
+- Dirección artística.
+- Paleta de colores.
+- Tipografías.
+- Espaciado.
+- Composiciones.
+- Componentes.
+- Estilo de botones.
+- Diseño responsive.
+- Animaciones.
+- Tratamiento de imágenes.
+- Identidad de cada servicio.
+- Elementos permitidos y prohibidos.
+
+Este archivo es la referencia visual principal.
+
+Antes de crear o modificar cualquier componente visual, sección, página, animación o estilo, el agente debe consultar este documento.
+
+No se deben tomar decisiones visuales que contradigan sus reglas.
+
+### `/docs/REDIRECCIONES.md`
+
+Define:
+
+- Redirecciones permanentes.
+- Rutas antiguas.
+- Rutas nuevas.
+- Slugs que deben conservarse.
+- Cambios de arquitectura.
+- Reglas para evitar errores 404.
+- Conservación del posicionamiento SEO existente.
+
+Antes de modificar rutas, slugs, páginas o estructura de navegación, el agente debe consultar este documento.
+
+No se debe eliminar ni cambiar una ruta existente sin revisar previamente sus redirecciones.
+
+Las redirecciones permanentes deben utilizar código HTTP `301`.
+
+### `/docs/requisitos_funcionales.md`
+
+Define las funcionalidades que debe ofrecer la web.
+
+El agente debe:
+
+- Implementar todos los requisitos aplicables.
+- No eliminar funcionalidades definidas.
+- Comprobar si una tarea afecta a otros requisitos.
+- Marcar claramente cualquier requisito que no pueda cumplirse.
+- Evitar añadir funcionalidades no solicitadas que aumenten la complejidad.
+
+### `/docs/requisitos_no_funcionales.md`
+
+Define las condiciones de calidad del proyecto.
+
+Incluye criterios relacionados con:
+
+- Rendimiento.
+- Accesibilidad.
+- SEO.
+- Seguridad.
+- Mantenibilidad.
+- Compatibilidad.
+- Diseño responsive.
+- Calidad del código.
+- Optimización de recursos.
+- Experiencia de usuario.
+
+El agente debe comprobar estos requisitos antes de considerar terminada cualquier tarea.
+
+---
+
+## 2.2. Carpeta `/contenido`
+
+Contiene los textos oficiales y la estructura de contenido de las páginas.
+
+Archivos disponibles:
+
+```text
+/contenido/contacto.md
+/contenido/escala-tiendas-online.md
+/contenido/escena-videos-ugc.md
+/contenido/Gomgora Impulso.md
+/contenido/inicio-nueva-gomgora.md
+/contenido/pulso-redes-sociales.md
+/contenido/territorio-seo-local.md
+```
+
+Estos archivos son la fuente principal de contenido.
+
+El agente debe respetar:
+
+- Títulos.
+- Subtítulos.
+- Párrafos.
+- Listas.
+- Propuestas de valor.
+- Llamadas a la acción.
+- Descripción de servicios.
+- Mensajes comerciales.
+- Enlaces internos indicados.
+- Jerarquía temática.
+
+No se debe inventar contenido empresarial, servicios, datos, cifras, testimonios, clientes, precios o resultados.
+
+Se permite mejorar ligeramente la redacción cuando sea necesario para:
+
+- Corregir errores.
+- Mejorar claridad.
+- Adaptar textos a componentes.
+- Evitar repeticiones.
+- Mejorar legibilidad.
+- Mejorar SEO sin alterar el sentido.
+
+No se permite cambiar la propuesta comercial sin autorización expresa.
+
+---
+
+# 3. Mapeo de contenidos y páginas
+
+El agente debe utilizar el siguiente mapeo como referencia inicial:
+
+| Archivo de contenido | Página o servicio |
+|---|---|
+| `inicio-nueva-gomgora.md` | Página de inicio |
+| `contacto.md` | Página de contacto |
+| `Gomgora Impulso.md` | Servicio Gomgora Impulso |
+| `escala-tiendas-online.md` | Servicio Gomgora Escala |
+| `pulso-redes-sociales.md` | Servicio Gomgora Pulso |
+| `territorio-seo-local.md` | Servicio Gomgora Territorio |
+| `escena-videos-ugc.md` | Servicio Gomgora Escena |
+
+Antes de crear una página, el agente debe localizar su archivo correspondiente dentro de `/contenido`.
+
+Si el nombre del archivo contiene espacios o mayúsculas, no debe asumirse que ese nombre será el slug público.
+
+Los slugs deben ser legibles, consistentes y compatibles con las reglas de `/docs/REDIRECCIONES.md`.
+
+---
+
+# 4. Orden obligatorio de consulta
+
+Antes de realizar cambios relevantes, el agente debe revisar los documentos en este orden:
+
+1. `AGENTS.md`
+2. `/docs/requisitos_funcionales.md`
+3. `/docs/requisitos_no_funcionales.md`
+4. `/docs/IDENTIDAD_VISUAL.md`
+5. `/docs/REDIRECCIONES.md`
+6. Archivo correspondiente de `/contenido`
+7. Código existente relacionado con la tarea
+
+No se debe comenzar a programar basándose únicamente en el prompt del usuario si ya existe documentación específica en el repositorio.
+
+La documentación del proyecto prevalece sobre decisiones improvisadas.
+
+Si dos documentos se contradicen, el agente debe:
+
+1. Detectar la contradicción.
+2. No escoger arbitrariamente.
+3. Explicar qué archivos entran en conflicto.
+4. Aplicar la opción menos destructiva solo cuando sea imprescindible.
+5. Solicitar aclaración cuando la contradicción afecte al resultado final.
+
+---
+
+# 5. Stack y restricciones técnicas
+
+La web debe construirse con un enfoque estático, rápido, seguro y fácil de mantener.
+
+## 5.1. Tecnologías principales
+
+- Astro.
+- TypeScript.
+- HTML semántico.
+- CSS moderno.
+- JavaScript solo cuando sea necesario.
+- Datos estructurados en archivos locales.
+- Contenido procedente de Markdown, JSON o TypeScript.
+- Despliegue mediante Dockerfile en Coolify.
+
+## 5.2. Restricciones
+
+No introducir sin autorización:
+
+- WordPress.
+- Bases de datos.
+- Panel de administración.
+- Login.
+- Registro de usuarios.
+- Blog.
+- Backend generalista.
+- CMS externo.
+- Dependencias pesadas.
+- Frameworks de interfaz innecesarios.
+- Procesamiento en servidor cuando pueda resolverse estáticamente.
+
+La web debe minimizar la superficie de ataque.
+
+No se debe añadir complejidad técnica solo porque una librería permita hacerlo.
+
+---
+
+# 6. Arquitectura recomendada
+
+La estructura del proyecto debe mantenerse clara y predecible.
+
+Ejemplo orientativo:
+
+```text
+src/
+├── assets/
+├── components/
+│   ├── common/
+│   ├── layout/
+│   ├── sections/
+│   ├── services/
+│   └── ui/
+├── data/
+├── layouts/
+├── pages/
+│   ├── index.astro
+│   ├── contacto.astro
+│   └── servicios/
+├── styles/
+├── config/
+└── utils/
+
+contenido/
+docs/
+public/
+```
+
+No crear carpetas duplicadas para la misma función.
+
+No colocar componentes reutilizables dentro de una página concreta.
+
+No incluir contenido empresarial importante directamente en componentes cuando deba ser reutilizable o editable desde un único lugar.
+
+---
+
+# 7. Gestión de datos y contenido
+
+Los datos globales deben centralizarse.
+
+Ejemplos:
+
+```text
+src/config/site.ts
+src/data/navigation.ts
+src/data/services.ts
+src/data/contact.ts
+```
+
+Centralizar como mínimo:
+
+- Nombre de la empresa.
+- Teléfono.
+- Correo electrónico.
+- WhatsApp.
+- Dirección.
+- Redes sociales.
+- Horarios.
+- URL principal.
+- Llamadas a la acción globales.
+- Navegación.
+- Servicios.
+- Datos legales comunes.
+
+No duplicar datos de contacto en múltiples componentes.
+
+Los textos extensos deben mantenerse en `/contenido` siempre que sea posible.
+
+---
+
+# 8. Reglas de diseño visual
+
+Toda implementación visual debe respetar `/docs/IDENTIDAD_VISUAL.md`.
+
+## 8.1. Dirección general
+
+La web debe sentirse:
+
+- Moderna.
+- Editorial.
+- Estratégica.
+- Creativa.
+- Tecnológica.
+- Cercana.
+- Clara.
+- Profesional.
+- Dinámica.
+- Orientada a conversión.
+
+## 8.2. Referencias conceptuales
+
+La dirección visual puede inspirarse en:
+
+- Stripe para estructura.
+- Pentagram para personalidad editorial.
+- Linear para microinteracciones.
+- Nike para campañas y fuerza visual.
+- Apple para jerarquía.
+- Vercel para consistencia modular.
+
+No copiar literalmente:
+
+- Composiciones.
+- Textos.
+- Ilustraciones.
+- Componentes.
+- Animaciones.
+- Iconografía.
+- Identidad corporativa.
+
+## 8.3. Composiciones
+
+Evitar páginas construidas únicamente con tarjetas.
+
+Combinar:
+
+- Secciones a pantalla completa.
+- Composiciones asimétricas.
+- Imágenes grandes.
+- Mockups.
+- Vídeos.
+- Métricas.
+- Bloques editoriales.
+- Fondos claros y oscuros.
+- Cards solo cuando agrupen información útil.
+
+Cada sección debe tener una función concreta.
+
+---
+
+# 9. Identidad de los servicios
+
+Cada servicio debe mantener la identidad general de Gomgora y disponer de un acento propio.
+
+## Gomgora Impulso
+
+Enfoque:
+
+- Lanzamiento.
+- Activación.
+- Identidad inicial.
+- Web.
+- Perfil de Google.
+- Campaña inaugural.
+- Primeros 90 días.
+
+Debe transmitir movimiento y puesta en marcha.
+
+## Gomgora Escala
+
+Enfoque:
+
+- Tiendas online.
+- Catálogo.
+- Productos.
+- Pagos.
+- Pedidos.
+- Crecimiento.
+- Optimización.
+
+Debe transmitir sistema, expansión y conversión.
+
+## Gomgora Pulso
+
+Enfoque:
+
+- Redes sociales.
+- Estrategia de contenidos.
+- Publicación.
+- Continuidad.
+- Vídeos UGC.
+- Plan anual.
+
+Debe transmitir ritmo y presencia constante.
+
+## Gomgora Territorio
+
+Enfoque:
+
+- SEO local.
+- Perfil de Empresa de Google.
+- Reseñas.
+- Reputación.
+- Mapas.
+- Negocios con local físico.
+- Plan anual.
+
+Debe transmitir cercanía, autoridad y dominio local.
+
+## Gomgora Escena
+
+Enfoque:
+
+- Vídeos UGC.
+- Avatares.
+- Personas.
+- Guiones.
+- Campañas.
+- Variaciones publicitarias.
+- Packs y planes mensuales.
+
+Debe transmitir movimiento, creatividad y capacidad audiovisual.
+
+---
+
+# 10. Componentes
+
+Los componentes deben:
+
+- Tener una responsabilidad clara.
+- Ser reutilizables cuando tenga sentido.
+- Recibir datos mediante propiedades.
+- Evitar contenido empresarial hardcodeado.
+- Ser accesibles.
+- Funcionar correctamente en móvil.
+- Mantener estilos coherentes.
+- No incluir lógica innecesaria.
+
+Ejemplos de componentes reutilizables:
+
+```text
+Header
+Footer
+ServiceHero
+ServiceOverview
+FeatureGrid
+ProcessTimeline
+ProjectShowcase
+MetricBlock
+Testimonial
+FaqAccordion
+ContactForm
+CallToAction
+WhatsAppButton
+SectionHeading
+VideoCard
+MockupFrame
+```
+
+No crear componentes triviales que solo envuelvan una etiqueta sin aportar reutilización, consistencia o claridad.
+
+---
+
+# 11. Navegación
+
+La navegación principal debe incluir:
+
+```text
+Inicio
+Nosotros
+Servicios
+Contacto
+```
+
+El menú de servicios debe incluir:
+
+```text
+Gomgora Impulso
+Gomgora Escala
+Gomgora Pulso
+Gomgora Territorio
+Gomgora Escena
+```
+
+Debe existir una llamada a la acción principal visible, como:
+
+```text
+Solicitar propuesta
+```
+
+La navegación debe:
+
+- Ser accesible mediante teclado.
+- Indicar la página activa.
+- Ser clara en móvil.
+- Evitar menús excesivamente complejos.
+- Respetar las rutas y redirecciones existentes.
+
+---
+
+# 12. SEO
+
+Cada página debe tener:
+
+- Un único `h1`.
+- Jerarquía correcta de `h2` y `h3`.
+- `title` único.
+- Meta description única.
+- URL canónica.
+- Open Graph.
+- Datos estructurados cuando correspondan.
+- Texto alternativo en imágenes.
+- Enlaces internos descriptivos.
+- Contenido rastreable.
+- Sitemap.
+- Robots correctamente configurado.
+- Favicon.
+- Buena semántica HTML.
+
+No usar encabezados solo por su tamaño visual.
+
+No ocultar contenido principal dentro de JavaScript innecesario.
+
+No inventar ubicaciones, servicios o áreas geográficas.
+
+Las páginas de servicio deben enlazarse entre sí de forma natural cuando exista relación temática.
+
+---
+
+# 13. SEO local
+
+Gomgora tiene un fuerte enfoque en negocios locales.
+
+Cuando el contenido lo permita, el agente debe reforzar:
+
+- Alcalá de Guadaíra.
+- Sevilla.
+- Posicionamiento local.
+- Perfil de Empresa de Google.
+- Reseñas.
+- Búsquedas cercanas.
+- Captación de clientes de proximidad.
+
+No repetir ubicaciones de forma artificial.
+
+No convertir los textos en contenido sobreoptimizado.
+
+La intención de búsqueda y la claridad comercial tienen prioridad sobre la repetición de palabras clave.
+
+---
+
+# 14. Redirecciones y rutas
+
+Antes de:
+
+- Cambiar un slug.
+- Renombrar una página.
+- Eliminar una ruta.
+- Mover contenido.
+- Reestructurar servicios.
+
+El agente debe revisar:
+
+```text
+/docs/REDIRECCIONES.md
+```
+
+Toda URL antigua con valor SEO debe redirigirse a su equivalente más relevante.
+
+No redirigir todas las rutas antiguas a la página de inicio.
+
+No crear cadenas de redirecciones.
+
+No crear bucles.
+
+---
+
+# 15. Rendimiento
+
+Objetivo:
+
+```text
+PageSpeed superior a 90
+```
+
+El agente debe priorizar:
+
+- HTML estático.
+- JavaScript mínimo.
+- Hidratación selectiva.
+- Imágenes WebP o AVIF.
+- Dimensiones explícitas.
+- `srcset` y `sizes`.
+- Lazy loading fuera del primer viewport.
+- Precarga del recurso LCP cuando sea necesario.
+- Fuentes locales.
+- Subconjuntos tipográficos.
+- CSS reducido.
+- Animaciones mediante `transform` y `opacity`.
+- Componentes Astro sin hidratación cuando no sea necesaria.
+
+Evitar:
+
+- Vídeos pesados en reproducción automática.
+- WebGL sin justificación.
+- Librerías completas para una función pequeña.
+- Carruseles pesados.
+- Dependencias duplicadas.
+- Fuentes remotas innecesarias.
+- Imágenes sin optimizar.
+- Efectos que bloqueen el hilo principal.
+
+---
+
+# 16. Accesibilidad
+
+La web debe:
+
+- Poder utilizarse con teclado.
+- Mantener foco visible.
+- Tener contraste suficiente.
+- Utilizar etiquetas de formulario.
+- Incluir mensajes de error comprensibles.
+- Usar botones para acciones.
+- Usar enlaces para navegación.
+- Tener áreas táctiles de al menos 44 × 44 px.
+- Respetar `prefers-reduced-motion`.
+- Incluir textos alternativos útiles.
+- Mantener un orden lógico de lectura.
+- No depender solo del color para transmitir información.
+
+Los acordeones y menús deben incluir los atributos ARIA necesarios.
+
+---
+
+# 17. Responsive
+
+El diseño debe construirse con enfoque mobile first.
+
+Debe revisarse al menos en:
+
+```text
+320 px
+375 px
+768 px
+1024 px
+1280 px
+1440 px
+```
+
+En móvil:
+
+- Apilar composiciones complejas.
+- Reducir elementos decorativos.
+- Mantener los CTA visibles.
+- Evitar desbordamientos horizontales.
+- Adaptar los titulares.
+- Mantener legibilidad.
+- No depender de hover.
+- Optimizar vídeos y mockups.
+
+No aceptar como responsive una versión de escritorio simplemente encogida.
+
+---
+
+# 18. Animaciones
+
+Las animaciones deben ser discretas y funcionales.
+
+Permitidas:
+
+- Aparición suave.
+- Desplazamiento corto.
+- Escala ligera.
+- Revelado de imágenes.
+- Líneas de progreso.
+- Cambios de estado.
+- Animación de mockups.
+- Hover controlado.
+- Transiciones entre secciones.
+
+Prohibidas o desaconsejadas:
+
+- Scroll secuestrado.
+- Animaciones permanentes.
+- Cursores personalizados invasivos.
+- Parallax fuerte.
+- Texto moviéndose mientras se lee.
+- Efectos que retrasen el acceso al contenido.
+- Animaciones que causen saltos de diseño.
+
+Toda animación debe degradarse correctamente cuando el usuario prefiera movimiento reducido.
+
+---
+
+# 19. Imágenes, vídeos y recursos visuales
+
+Priorizar:
+
+- Proyectos reales.
+- Capturas reales.
+- Mockups propios.
+- Negocios reales.
+- Fotografías de clientes.
+- Vídeos UGC.
+- Material producido por Gomgora.
+
+No utilizar imágenes genéricas cuando exista material real.
+
+No inventar logotipos, clientes o proyectos.
+
+Las imágenes deben:
+
+- Tener texto alternativo.
+- Tener dimensiones.
+- Estar optimizadas.
+- Utilizar formatos modernos.
+- Mantener proporciones consistentes.
+- Evitar texto importante incrustado.
+
+Los vídeos deben:
+
+- Comenzar sin sonido.
+- Tener controles cuando proceda.
+- Tener miniatura.
+- Estar comprimidos.
+- No bloquear la carga inicial.
+- No reproducirse si el ahorro de datos o movimiento reducido lo desaconsejan.
+
+---
+
+# 20. Formularios y contacto
+
+El formulario principal debe solicitar solo la información necesaria.
+
+Campos recomendados:
+
+- Nombre.
+- Empresa.
+- Correo electrónico o teléfono.
+- Servicio de interés.
+- Mensaje.
+- Consentimiento de privacidad.
+
+Debe incluir:
+
+- Validación.
+- Mensajes de error claros.
+- Estado de envío.
+- Confirmación.
+- Protección antispam.
+- Accesibilidad.
+- Aviso legal y privacidad.
+
+No exponer credenciales SMTP en el cliente.
+
+No incluir secretos en variables públicas.
+
+---
+
+# 21. Seguridad
+
+Aunque la web sea estática, el agente debe aplicar buenas prácticas.
+
+No debe:
+
+- Exponer secretos.
+- Insertar HTML no confiable.
+- Añadir dependencias sin revisar.
+- Incluir scripts externos innecesarios.
+- Desactivar protecciones del navegador.
+- Permitir formularios sin validación.
+- Publicar datos privados.
+- Incluir claves en el repositorio.
+
+Las dependencias deben mantenerse al mínimo.
+
+Cualquier integración externa debe justificarse.
+
+---
+
+# 22. Calidad de código
+
+El código debe ser:
+
+- Legible.
+- Tipado.
+- Modular.
+- Semántico.
+- Predecible.
+- Fácil de mantener.
+- Coherente con el código existente.
+
+Reglas:
+
+- Usar TypeScript.
+- Evitar `any`.
+- Nombrar variables de forma descriptiva.
+- Evitar funciones excesivamente largas.
+- Evitar duplicación.
+- Eliminar código muerto.
+- No dejar `console.log`.
+- No dejar comentarios obsoletos.
+- No introducir dependencias para tareas triviales.
+- Mantener las importaciones ordenadas.
+- Respetar el formateador y linter del proyecto.
+
+No reescribir archivos completos cuando un cambio localizado sea suficiente.
+
+---
+
+# 23. Contenido y tono
+
+El tono de Gomgora debe ser:
+
+- Claro.
+- Cercano.
+- Profesional.
+- Comercial.
+- Seguro.
+- Directo.
+- Comprensible.
+- Sin tecnicismos innecesarios.
+
+Evitar expresiones vacías como:
+
+- Llevamos tu negocio al siguiente nivel.
+- Soluciones digitales a medida.
+- Transformamos ideas en experiencias.
+- Innovación y creatividad.
+- Resultados garantizados.
+- Somos apasionados del marketing.
+
+No prometer resultados garantizados.
+
+No inventar urgencia ni escasez.
+
+No abusar de signos de exclamación.
+
+---
+
+# 24. Prohibiciones específicas
+
+El agente no debe:
+
+- Inventar contenido.
+- Inventar estadísticas.
+- Inventar testimonios.
+- Inventar clientes.
+- Inventar premios.
+- Inventar certificaciones.
+- Inventar precios.
+- Inventar ubicaciones.
+- Cambiar la oferta comercial.
+- Ignorar los archivos de `/contenido`.
+- Contradecir `/docs/IDENTIDAD_VISUAL.md`.
+- Cambiar rutas sin consultar `/docs/REDIRECCIONES.md`.
+- Crear una web basada exclusivamente en cards.
+- Utilizar animaciones como sustituto de contenido.
+- Añadir WordPress, base de datos, login o blog.
+- Introducir dependencias pesadas sin necesidad.
+- Ocultar errores.
+- Dar una tarea por terminada sin comprobarla.
+
+---
+
+# 25. Flujo de trabajo obligatorio
+
+## Antes de programar
+
+1. Leer la petición.
+2. Identificar las páginas y componentes afectados.
+3. Consultar los documentos relacionados.
+4. Consultar el contenido oficial.
+5. Revisar la implementación existente.
+6. Detectar dependencias.
+7. Preparar un plan breve.
+8. Confirmar que no se contradicen requisitos.
+
+## Durante la implementación
+
+1. Realizar cambios pequeños y controlados.
+2. Reutilizar componentes existentes.
+3. Mantener consistencia visual.
+4. Evitar duplicación.
+5. Comprobar responsive.
+6. Mantener accesibilidad.
+7. Mantener rendimiento.
+8. No alterar contenido ajeno a la tarea.
+
+## Después de programar
+
+1. Ejecutar la compilación.
+2. Ejecutar comprobaciones de tipos.
+3. Ejecutar linter si existe.
+4. Revisar enlaces.
+5. Revisar rutas.
+6. Revisar consola.
+7. Revisar responsive.
+8. Revisar accesibilidad básica.
+9. Revisar SEO básico.
+10. Confirmar cumplimiento de requisitos.
+11. Informar de cualquier limitación real.
+
+---
+
+# 26. Comandos de validación
+
+El agente debe utilizar los comandos definidos en `package.json`.
+
+Como referencia habitual:
+
+```bash
+npm install
+npm run dev
+npm run build
+npm run preview
+npm run lint
+npm run check
+```
+
+No asumir que todos los comandos existen.
+
+Antes de ejecutarlos, revisar `package.json`.
+
+La tarea no debe darse por terminada si `npm run build` falla.
+
+---
+
+# 27. Criterios de finalización
+
+Una tarea solo se considera terminada cuando:
+
+- Cumple la petición.
+- Respeta los requisitos funcionales.
+- Respeta los requisitos no funcionales.
+- Respeta la identidad visual.
+- Utiliza el contenido correcto.
+- Mantiene las rutas o redirecciones.
+- Compila correctamente.
+- No introduce errores visibles.
+- Funciona en móvil.
+- Mantiene accesibilidad básica.
+- No empeora el rendimiento de forma injustificada.
+- No inventa datos.
+- No deja trabajo crítico sin señalar.
+
+---
+
+# 28. Formato de respuesta del agente
+
+Al terminar una tarea, el agente debe informar de forma breve:
+
+```text
+Resumen:
+- Cambios realizados.
+
+Archivos modificados:
+- Ruta de cada archivo.
+
+Validaciones:
+- Build.
+- Tipos.
+- Linter.
+- Responsive.
+- SEO o accesibilidad cuando proceda.
+
+Pendientes o limitaciones:
+- Solo problemas reales.
+```
+
+No afirmar que una validación se ha realizado si no se ha ejecutado.
+
+No ocultar errores.
+
+---
+
+# 29. Prioridad de decisiones
+
+Cuando existan varias soluciones posibles, priorizar en este orden:
+
+1. Claridad para el usuario.
+2. Conversión.
+3. Accesibilidad.
+4. Rendimiento.
+5. SEO.
+6. Mantenibilidad.
+7. Coherencia visual.
+8. Sofisticación estética.
+9. Animación.
+10. Novedad técnica.
+
+Una solución más vistosa no es mejor si empeora la claridad, la velocidad o la conversión.
+
+---
+
+# 30. Regla final
+
+La web de Gomgora debe demostrar la capacidad de la agencia mediante su propio diseño.
+
+Cada decisión debe contribuir a que el visitante:
+
+1. Entienda qué hace Gomgora.
+2. Identifique qué servicio necesita.
+3. Perciba profesionalidad y diferenciación.
+4. Vea ejemplos o pruebas.
+5. Confíe en la agencia.
+6. Contacte o solicite una propuesta.
+
+El agente debe construir una web moderna y memorable, pero nunca a costa de la claridad, el rendimiento, la accesibilidad o el objetivo comercial.
