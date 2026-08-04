@@ -55,10 +55,9 @@ export const navigation: {
       ],
     },
     { label: 'Método', href: '/metodo/' },
+    { label: 'Nosotros', href: '/gomgora/' },
   ],
   secondary: [
-    { label: 'Gomgora', href: '/gomgora/' },
-    { label: 'Recursos', href: '/recursos/' },
     { label: 'Contacto', href: '/contacto/' },
   ],
   legal: [
