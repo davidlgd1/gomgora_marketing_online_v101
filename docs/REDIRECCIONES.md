@@ -4,21 +4,22 @@
 
 ## Tabla de redirecciones
 
-| URL antigua               | URL nueva                                           | Estado    | Notas |
-| ------------------------- | --------------------------------------------------- | --------- | ----- |
-| `/servicios.php`          | `/soluciones/`                                       | Pendiente | `.php` sugiere web legacy en PHP. Verificar. |
+| URL antigua               | URL nueva                                           | Estado     | Notas |
+| ------------------------- | --------------------------------------------------- | ---------- | ----- |
+| `/servicios.php`          | `/soluciones/`                                       | Confirmada | Activa en `nginx.conf`. |
+| `/contacto.php`           | `/contacto/`                                         | Confirmada | Activa en `nginx.conf`. |
+| `/redes-sociales.php`     | `/soluciones/pulso-redes-sociales/`                   | Confirmada | Activa en `nginx.conf`. |
+| `/tiendas-online.php`     | `/soluciones/escala-tiendas-online/`                  | Confirmada | Activa en `nginx.conf`. |
+| `/diseno-web.php`         | `/soluciones/impulso-lanzamiento-digital/`            | Confirmada | Activa en `nginx.conf`. |
 | `/servicios/`              | `/soluciones/`                                       | Pendiente | Verificar. |
-| `/diseno-web/`             | `/soluciones/impulso-lanzamiento-digital/`            | Pendiente | Verificar. |
-| `/tiendas-online/`         | `/soluciones/escala-tiendas-online/`                  | Pendiente | Verificar. |
-| `/redes-sociales/`         | `/soluciones/pulso-redes-sociales/`                   | Pendiente | Verificar. |
 | `/posicionamiento-local-google/` | `/soluciones/territorio-seo-local/`              | Pendiente | Verificar. |
 | `/videos-ugc-empresas/`   | `/soluciones/escena-videos-ugc/`                      | Pendiente | Verificar. |
 | `/videos-ugc-avatares-virtuales/` | `/soluciones/escena-videos-ugc/`                | Pendiente | Confirmar si existía. |
 
 ## Estado
 
-- **Bloqueado hasta confirmar las URLs reales** de la web anterior. El usuario debe aportar un sitemap, una lista de URLs indexadas o acceso temporal al servidor para verificar cada entrada.
-- Las URLs marcadas como `Pendiente` no se han añadido todavía a `nginx.conf`. La fase 12 (Docker, Nginx, Coolify) las integrará.
+- Las 5 URLs marcadas como `Confirmada` han sido validadas contra la web anterior y están activas en `nginx.conf`.
+- Las URLs marcadas como `Pendiente` siguen bloqueadas hasta confirmar las URLs reales de la web anterior. El usuario debe aportar un sitemap, una lista de URLs indexadas o acceso temporal al servidor para verificar cada entrada.
 
 ## Procedimiento de verificación
 
@@ -29,35 +30,18 @@
 
 ## Configuración en `nginx.conf`
 
-Cuando se confirmen las URLs, se integrarán en `nginx.conf` con estado 301. Estructura prevista:
+Las URLs `Confirmada` ya están activas en `nginx.conf` (dentro del `server` que escucha en el puerto `8080`, delante del bloque `location /`):
 
 ```nginx
-server {
-  listen 80;
-  server_name gomgora.com www.gomgora.com;
-  return 301 https://gomgora.com$request_uri;
-}
-
-server {
-  listen 443 ssl http2;
-  server_name gomgora.com;
-
-  # Redirecciones 301 — fase 9
-  location = /servicios.php { return 301 /soluciones/; }
-  location = /servicios/ { return 301 /soluciones/; }
-  location = /diseno-web/ { return 301 /soluciones/impulso-lanzamiento-digital/; }
-  location = /tiendas-online/ { return 301 /soluciones/escala-tiendas-online/; }
-  location = /redes-sociales/ { return 301 /soluciones/pulso-redes-sociales/; }
-  location = /posicionamiento-local-google/ { return 301 /soluciones/territorio-seo-local/; }
-  location = /videos-ugc-empresas/ { return 301 /soluciones/escena-videos-ugc/; }
-  location = /videos-ugc-avatares-virtuales/ { return 301 /soluciones/escena-videos-ugc/; }
-
-  # Resto de la configuración (fase 12)
-  root /usr/share/nginx/html;
-  index index.html;
-  # ...
-}
+# Redirecciones 301 — confirmadas
+location = /servicios.php { return 301 /soluciones/; }
+location = /contacto.php { return 301 /contacto/; }
+location = /redes-sociales.php { return 301 /soluciones/pulso-redes-sociales/; }
+location = /tiendas-online.php { return 301 /soluciones/escala-tiendas-online/; }
+location = /diseno-web.php { return 301 /soluciones/impulso-lanzamiento-digital/; }
 ```
+
+Las URLs `Pendiente` quedan comentadas en `nginx.conf` hasta que se confirmen contra la web anterior.
 
 ## Validación posterior
 
