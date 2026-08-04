@@ -4,7 +4,7 @@ import Breadcrumbs from '@components/common/Breadcrumbs.astro';
 import SectionHeading from '@components/ui/SectionHeading.astro';
 import Button from '@components/ui/Button.astro';
 import Icon from '@components/ui/Icon.astro';
-import { contactInfo } from '@data/contact';
+import { contactInfo, formspreeEndpoint } from '@data/contact';
 import { services } from '@data/services';
 import { siteConfig } from '@config/site';
 
@@ -18,6 +18,7 @@ const allowedSolutions = [
   { value: 'pulso', label: services.pulso.name },
   { value: 'territorio', label: services.territorio.name },
   { value: 'escena', label: services.escena.name },
+  { value: 'no_definido', label: 'No lo tengo claro' },
 ];
 
 const allowedSituation = [
@@ -143,10 +144,12 @@ const jsonLd = {
       <form
         class="contact-form"
         id="contact-form"
+        action={formspreeEndpoint}
         method="POST"
-        action="/api/contact"
         novalidate
       >
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp-field" />
+
         <div class="form-row">
           <label class="form-field">
             <span class="form-label">Nombre <span class="form-req" aria-hidden="true">*</span></span>
@@ -228,7 +231,9 @@ const jsonLd = {
         </label>
 
         <div class="form-actions">
-          <Button type="submit" variant="primary" size="lg">Enviar solicitud</Button>
+          <Button type="submit" variant="primary" size="lg" id="contact-submit">
+            <span class="btn-label" data-default="Enviar solicitud" data-loading="Enviando…">Enviar solicitud</span>
+          </Button>
           <p class="form-note">Tiempo habitual de respuesta: 24-48h laborables.</p>
         </div>
 
@@ -256,23 +261,127 @@ const jsonLd = {
 <script>
   const form = document.getElementById('contact-form') as HTMLFormElement | null;
   const status = document.getElementById('form-status');
+  const submit = document.getElementById('contact-submit') as HTMLButtonElement | null;
 
-  if (form) {
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
+  const RATE_LIMIT_MS = 30_000;
+  const MIN_FILL_TIME_MS = 3_000;
+  const formLoadedAt = Date.now();
+
+  const RATE_KEY = 'gomgora:contact:last-sent';
+
+  const canSubmit = (): boolean => {
+    if (Date.now() - formLoadedAt < MIN_FILL_TIME_MS) {
+      return false;
+    }
+    try {
+      const last = Number(localStorage.getItem(RATE_KEY) ?? 0);
+      if (Number.isFinite(last) && Date.now() - last < RATE_LIMIT_MS) {
+        return false;
+      }
+    } catch {
+      // ignore storage errors
+    }
+    return true;
+  };
+
+  const markSent = (): void => {
+    try {
+      localStorage.setItem(RATE_KEY, String(Date.now()));
+    } catch {
+      // ignore storage errors
+    }
+  };
+
+  const setStatus = (message: string, tone: 'idle' | 'loading' | 'success' | 'error'): void => {
+    if (!status) return;
+    status.textContent = message;
+    status.dataset.tone = tone;
+  };
+
+  const setLoading = (loading: boolean): void => {
+    if (!submit) return;
+    submit.disabled = loading;
+    submit.setAttribute('aria-busy', loading ? 'true' : 'false');
+    const label = submit.querySelector('[data-default]');
+    if (label) {
+      label.textContent = loading
+        ? label.getAttribute('data-loading') ?? 'Enviando…'
+        : label.getAttribute('data-default') ?? 'Enviar';
+    }
+  };
+
+  if (form && submit) {
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+
       if (!form.checkValidity()) {
         form.reportValidity();
-        if (status) {
-          status.textContent = 'Revisa los campos obligatorios antes de enviar.';
-          status.dataset.tone = 'error';
-        }
+        setStatus('Revisa los campos obligatorios antes de enviar.', 'error');
         return;
       }
-      if (status) {
-        status.textContent = 'Recibido. Te responderemos en 24-48h laborables.';
-        status.dataset.tone = 'success';
+
+      const honeypot = form.querySelector<HTMLInputElement>('input[name="_gotcha"]');
+      if (honeypot && honeypot.value.trim().length > 0) {
+        setStatus('No se pudo enviar el formulario.', 'error');
+        return;
       }
-      form.reset();
+
+      if (!canSubmit()) {
+        setStatus('Espera unos segundos antes de enviar otro mensaje.', 'error');
+        return;
+      }
+
+      const endpoint = form.getAttribute('action') ?? '';
+      if (endpoint.includes('PLACEHOLDER')) {
+        setStatus('El formulario aún no está conectado. Escríbenos a hola@gomgora.com.', 'error');
+        return;
+      }
+
+      setLoading(true);
+      setStatus('Enviando tu solicitud…', 'loading');
+
+      const formData = new FormData(form);
+      const payload: Record<string, string> = {};
+      formData.forEach((value, key) => {
+        if (key === '_gotcha') return;
+        if (typeof value === 'string') payload[key] = value;
+      });
+
+      payload['_subject'] = `Nuevo contacto desde GOMGORA: ${payload['nombre'] ?? ''}${payload['empresa'] ? ' — ' + payload['empresa'] : ''}`;
+
+      try {
+        const response = await fetch(endpoint, {
+          method: 'POST',
+          headers: {
+            Accept: 'application/json',
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(payload),
+        });
+
+        if (response.ok) {
+          markSent();
+          form.reset();
+          setStatus('Recibido. Te responderemos en 24-48h laborables.', 'success');
+          setLoading(false);
+          submit.disabled = true;
+          window.setTimeout(() => {
+            submit.disabled = false;
+            submit.removeAttribute('aria-busy');
+          }, RATE_LIMIT_MS);
+          return;
+        }
+
+        const errorBody = await response.json().catch(() => null);
+        const errorMessage =
+          (errorBody && Array.isArray(errorBody.errors) && errorBody.errors[0]?.message) ||
+          'No se pudo enviar el formulario. Inténtalo de nuevo o escríbenos a hola@gomgora.com.';
+        setStatus(errorMessage, 'error');
+        setLoading(false);
+      } catch (error) {
+        setStatus('No se pudo enviar el formulario. Revisa tu conexión e inténtalo de nuevo.', 'error');
+        setLoading(false);
+      }
     });
   }
 </script>
@@ -298,13 +407,13 @@ const jsonLd = {
   }
 
   .contact-hero-title {
-    font-size: clamp(2.6rem, 6vw, 5rem);
-    line-height: 0.98;
+    font-size: clamp(2.4rem, 5.4vw, 4.6rem);
+    line-height: 1.02;
     margin: 0;
   }
 
   .contact-hero-desc {
-    font-size: clamp(1.1rem, 1.4vw, 1.25rem);
+    font-size: clamp(1.05rem, 1.2vw, 1.2rem);
     line-height: 1.55;
     color: var(--color-gray-medium);
     max-width: 60ch;
@@ -408,6 +517,15 @@ const jsonLd = {
     border-radius: var(--radius-large);
   }
 
+  .hp-field {
+    position: absolute !important;
+    left: -10000px !important;
+    top: auto !important;
+    width: 1px !important;
+    height: 1px !important;
+    overflow: hidden !important;
+  }
+
   .form-row {
     display: grid;
     grid-template-columns: 1fr;
@@ -507,6 +625,7 @@ const jsonLd = {
   .form-status {
     font-size: 0.95rem;
     margin-top: 0.5rem;
+    min-height: 1.4em;
   }
 
   .form-status[data-tone='success'] {
@@ -515,6 +634,10 @@ const jsonLd = {
 
   .form-status[data-tone='error'] {
     color: var(--color-coral);
+  }
+
+  .form-status[data-tone='loading'] {
+    color: var(--color-gray-medium);
   }
 
   @media (min-width: 1000px) {

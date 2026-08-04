@@ -11,6 +11,7 @@ export default defineConfig({
   trailingSlash: 'always',
   build: {
     format: 'directory',
+    inlineStylesheets: 'always',
   },
   prefetch: {
     prefetchAll: false,
@@ -20,6 +21,7 @@ export default defineConfig({
     plugins: [/** @type {any} */ (tailwindcss())],
     build: {
       cssMinify: 'lightningcss',
+      cssCodeSplit: false,
     },
   },
   integrations: [

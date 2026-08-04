@@ -17,6 +17,7 @@ interface Props {
   target?: '_blank' | '_self';
   rel?: string;
   disabled?: boolean;
+  id?: string;
 }
 
 const {
@@ -32,6 +33,7 @@ const {
   target,
   rel,
   disabled = false,
+  id,
 } = Astro.props;
 
 const sizeMap: Record<Size, string> = {
@@ -62,6 +64,7 @@ const relAttr = isExternal ? (rel ?? 'noopener noreferrer') : rel;
   target={target}
   rel={relAttr}
   disabled={!href ? disabled : undefined}
+  id={id}
 >
   {iconName && iconPosition === 'left' && (
     <span class="btn-icon" aria-hidden="true">
