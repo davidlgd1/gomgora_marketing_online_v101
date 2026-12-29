@@ -1,0 +1,21 @@
+---
+import MesaLayout from '@layouts/MesaLayout.astro';
+import { siteConfig } from '@config/site';
+---
+<MesaLayout privacy title="Privacidad de Mesa | Gomgora Google Business Profile"
+  description="Cómo accede Mesa a los datos de Google, para qué los utiliza, qué información comparte y cómo puedes retirar el acceso o solicitar la eliminación de tus datos.">
+  <h2>Quién gestiona Mesa</h2>
+  <p>{siteConfig.legalName} gestiona <a href="/mesa/">Mesa de reputación</a> para los negocios que le encargan la administración de su Perfil de Empresa en Google. Puedes consultar los datos de identificación y contacto en la <a href="/politica-privacidad/">política general de Gomgora</a>.</p>
+  <h2>Qué datos consultamos y para qué</h2>
+  <p>La cuenta conectada autoriza el acceso a través de Google. Mesa consulta los identificadores de cuenta y de establecimiento, nombre, ubicación, categorías, imagen y servicios para identificar y gestionar cada ficha.</p>
+  <p>Para atender las reseñas y mostrar indicadores al equipo, Mesa consulta la puntuación, el comentario, el nombre visible del autor, las fechas y las respuestas del negocio. Al publicar una respuesta, modificar servicios o ejecutar una publicación programada, Mesa envía a Google el contenido correspondiente. Las imágenes pueden quedar accesibles mediante una dirección pública.</p>
+  <h2>Qué información recibe la inteligencia artificial</h2>
+  <p>Cuando el equipo pide un borrador, OpenRouter dirige la solicitud al proveedor del modelo. Actualmente se utiliza GPT-4.1 mini de OpenAI. Para responder reseñas, Mesa envía la puntuación, temas predefinidos con una valoración positiva o negativa y opciones de estilo. El comentario original, el autor, la firma y las respuestas anteriores quedan fuera de esa solicitud.</p>
+  <p>Para redactar servicios se pueden enviar el nombre del servicio, la categoría, la localidad y la descripción en edición. Evita introducir datos personales en estos campos. Los filtros pueden equivocarse. Mesa solicita rutas sin retención ni recopilación de contenido. El equipo decide si publica cada propuesta.</p>
+  <h2>Almacenamiento y acceso</h2>
+  <p>El panel requiere autenticación. Mesa guarda las credenciales de conexión cifradas para poder operar sin pedir autorización en cada consulta. En el servidor también se guardan las fichas y reseñas sincronizadas, las notas internas, las preferencias de redacción, los borradores de respuesta, las campañas, las imágenes y registros de actividad. Los proveedores de infraestructura intervienen en el alojamiento y las copias de seguridad.</p>
+  <p>Las sesiones duran 12 horas. Actualmente las reseñas y los borradores almacenados no tienen borrado automático por antigüedad. Pueden existir copias anteriores a una eliminación. Puedes solicitar una revisión de los datos conservados para tu establecimiento.</p>
+  <h2>Cómo retirar el acceso y solicitar la eliminación</h2>
+  <p>Si conectaste la cuenta, puedes retirar el permiso desde las <a href="https://myaccount.google.com/connections">conexiones de tu cuenta de Google</a>. Las operaciones y publicaciones pendientes que dependan de esa conexión podrían fallar. Retirar el permiso no elimina automáticamente los registros internos ni lo ya publicado en Google.</p>
+  <p>Para desvincular un perfil, consultar, corregir o solicitar la eliminación de datos, escribe a <a href={'mailto:' + siteConfig.legalEmail}>{siteConfig.legalEmail}</a>. Indica el establecimiento y tu relación con él. No envíes contraseñas ni códigos de acceso.</p>
+</MesaLayout>

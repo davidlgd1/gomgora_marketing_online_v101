@@ -1036,3 +1036,6 @@ Cada decisión debe contribuir a que el visitante:
 6. Contacte o solicite una propuesta.
 
 El agente debe construir una web moderna y memorable, pero nunca a costa de la claridad, el rendimiento, la accesibilidad o el objetivo comercial.
+
+## Comprobaciones de Mesa
+Ejecutar `npm run qa` para tipos, compilación y pruebas de las dos rutas de Mesa. Sobre un build existente, `npm run qa:a11y` comprueba Chromium a 320, 390 y 1440 px, enlaces recíprocos, teclado, metadatos y reglas automáticas WCAG A/AA. Son bloqueantes las infracciones automáticas. Revisar los resultados incompletos de axe en el informe de Playwright y complementar con lector de pantalla. CI conserva los informes cuando la cuota lo permite.

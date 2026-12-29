@@ -12,3 +12,6 @@ pnpm-debug.log*
 .vscode/
 .idea/
 *.log
+
+playwright-report/
+test-results/
