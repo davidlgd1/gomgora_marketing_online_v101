@@ -5,6 +5,7 @@ Aquí guardamos ideas para valorar e implementar poco a poco. Anotar una idea no
 | Ref. | Propuesta | Estado |
 | --- | --- | --- |
 | P-01 | [Compartir dos servicios seleccionados](#p-01-compartir-dos-servicios-seleccionados) | Pendiente de valorar |
+| P-02 | [Acelerar la portada en móvil](#p-02-acelerar-la-portada-en-móvil) | Pendiente de valorar |
 
 ## P-01. Compartir dos servicios seleccionados
 
@@ -32,6 +33,24 @@ La web es estática. Antes de diseñar las diez tarjetas, probar una pareja y ve
 - Verificar el teclado, la copia manual, el móvil y el acceso al comparador general sin JavaScript.
 
 **Referencias del proyecto** · [Comparador](src/pages/soluciones/index.astro) · [Selector de dos servicios](src/components/sections/CompareTwo.astro) · [Menú Compartir](src/components/ui/ShareMenu.astro) · [Textos sociales](src/data/social.ts).
+
+## P-02. Acelerar la portada en móvil
+
+**Anotada el 30 de diciembre de 2026 tras comprobar la publicación del rediseño.** Afecta a [Inicio](https://gomgora.com/).
+
+Queremos que quien llega desde el móvil pueda abrir los servicios y probar las demos cuanto antes. La portada obtuvo 83, 81 y 84 puntos de rendimiento en tres pruebas móviles de Lighthouse. La mediana fue de 83 puntos, con 1,5 segundos para mostrar el contenido principal y 630 milisegundos de bloqueo total. Son mediciones de laboratorio en un equipo concreto. La experiencia de cada visitante puede variar.
+
+### Primera versión
+
+1. Grabar una carga de Inicio en un móvil emulado e identificar las tareas que más retrasan la primera interacción.
+2. Comprobar qué estilos y recursos de las demos se descargan antes de que el visitante los necesite. Probar primero a diferir las carátulas de los vídeos que aún están fuera de pantalla. Medir el efecto de cada cambio por separado.
+3. Conservar el acceso directo a los cinco servicios, la imagen del ordenador, los controles de vídeo y la navegación con teclado y sin JavaScript.
+
+### Cómo comprobar que funciona
+
+Repetir al menos tres mediciones móviles en las mismas condiciones antes y después de cada cambio. Buscar una mediana superior a 90 en rendimiento, sin saltos visuales ni retrocesos de accesibilidad. Probar que el menú, el comparador y las cinco demos responden al primer intento.
+
+**Referencias del proyecto** · [Inicio](src/pages/index.astro) · [Demos](src/components/demos/) · [Vídeos](src/components/demos/VideoDemo.astro) · [Pruebas](tests/services.spec.ts).
 
 ## Para añadir otra idea
 

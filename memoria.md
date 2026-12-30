@@ -4,7 +4,7 @@
 
 **Ámbito ·** Web corporativa de Gomgora Marketing Online.
 
-**Estado ·** Rediseño integrado con las dos páginas de Mesa. La rama de entrega es [main en GitHub](https://github.com/davidlgd1/gomgora_marketing_online_v101/tree/main). Contrastar el historial de [pruebas](https://github.com/davidlgd1/gomgora_marketing_online_v101/actions) con la versión que sirve [gomgora.com](https://gomgora.com/).
+**Estado ·** Rediseño [`b13d635`](https://github.com/davidlgd1/gomgora_marketing_online_v101/commit/b13d63527857ca8430cbfa28d1727161bebc1c06) publicado y verificado en [gomgora.com](https://gomgora.com/) el 30 de diciembre de 2026, incluidas las dos páginas de Mesa. La rama de entrega es [main en GitHub](https://github.com/davidlgd1/gomgora_marketing_online_v101/tree/main).
 
 ## Para retomar el trabajo
 
@@ -134,12 +134,14 @@ Cada SVG es autónomo y lleva las letras trazadas. Conservar el grupo `composici
 
 El flujo [QA de GitHub Actions](.github/workflows/qa.yml) ejecuta `npm run qa` para tipos, compilación y Playwright con axe en [la web corporativa](tests/services.spec.ts) y [Mesa](qa/mesa.spec.js). Para repetir la accesibilidad sobre un build vigente se usa `npm run qa:a11y`. La [configuración](playwright.config.ts) inicia una vista previa de pruebas en el puerto 4551. Las pruebas de envío se interceptan localmente con datos ficticios.
 
-### Integración con Mesa y preparación de la entrega · 30 de diciembre de 2026
+### Integración con Mesa y publicación verificada · 30 de diciembre de 2026
 
 - Se incorporaron los dos cambios de GitHub hasta `95a1498` antes de preparar la entrega. Se mantienen `/mesa/` y `/mesa/privacidad/`. Se unificaron las configuraciones de pruebas para que el mismo control compruebe ambos conjuntos de páginas.
 - Astro revisó 74 archivos sin errores ni avisos y compiló 17 páginas, incluida la 404. Se comprobaron 621 enlaces internos, 16 títulos y descripciones únicos y 29 bloques de datos estructurados.
 - En las dos ejecuciones locales de Playwright pasaron 55 casos del rediseño y los cuatro de Mesa. Se omitió el duplicado móvil de anchos intermedios. Los 169 análisis de axe sobre páginas no registraron infracciones automáticas. Los contrastes que axe deja sin resolver requieren revisión visual. Los envíos de Contacto se simularon.
-- Nginx debe devolver 404 con la página de error personalizada. Al desplegar, verificar en el dominio las dos rutas de Mesa, las cinco redirecciones 301, las siete opciones de compartir, sus imágenes y metadatos, el sitemap y una ruta inexistente.
+- Tras sincronizar `main`, el dominio sirvió temporalmente el diseño antiguo y el nuevo. Una vez estabilizado, se verificaron las 16 páginas públicas, las dos de Mesa entre ellas, los títulos, descripciones, URL canónicas, metadatos sociales, ocho imágenes sociales, iconos, `robots.txt`, el índice del sitemap y sus 16 URL. Las cinco redirecciones devolvieron 301 al destino previsto. Una ruta inexistente, `/memoria.md` y `/propuestas.md` devolvieron 404 con la página personalizada. Los documentos no forman parte del sitio público.
+- En producción se recorrieron diez páginas con Chromium a 375 y 1440 px, sin errores de JavaScript ni de carga. Se verificaron los siete menús para compartir, sus enlaces de WhatsApp y correo, la selección del comparador y los cinco servicios de Contacto, sin efectuar envíos. El control de [GitHub Actions de esta entrega](https://github.com/davidlgd1/gomgora_marketing_online_v101/actions/runs/52823330541) es independiente de la comprobación en el dominio.
+- Lighthouse móvil en la portada publicada dio 83, 81 y 84 en rendimiento. Las tres pasadas obtuvieron 100 en accesibilidad y SEO. Se anotó la [propuesta P-02](propuestas.md#p-02-acelerar-la-portada-en-móvil) para estudiar el tiempo de bloqueo y los recursos de las demos.
 
 ### Compartir Inicio y Comparar servicios · 30 de diciembre de 2026
 
@@ -220,5 +222,6 @@ Las ideas nuevas se guardan en [propuestas.md](propuestas.md). La primera es com
 | 2026-12-30 | El usuario aprobó compartir cada servicio por WhatsApp, correo o copia del enlace. Se integró el [menú](src/components/ui/ShareMenu.astro) junto a las migas de pan de las cinco fichas, con su tarjeta social y copia manual de reserva. | Implementación local. Capturas y vídeo de la interacción en `~/.codex/visualizations/2026/12/30/01a2c6d3-b807-70a1-9bf0-f1287b54b4d3/menu-compartir/`. Sin despliegue ni envíos reales. |
 | 2026-12-30 | El usuario amplió Compartir a Inicio y a Comparar servicios. Se generalizó el componente anterior, se conservó la tarjeta de Inicio y se creó la del comparador con los prismáticos, el mensaje propio y los cinco símbolos. | Implementación local. Capturas y versiones horizontal y cuadrada en `~/.codex/visualizations/2026/12/30/01a2c6d3-b807-70a1-9bf0-f1287b54b4d3/compartir-inicio-comparador/`. Sin despliegue ni mensajes reales. |
 | 2026-12-30 | El usuario pidió guardar las ideas por separado, sincronizar GitHub y desplegar. Se creó [propuestas.md](propuestas.md) con P-01 en espera y se integró el rediseño con Mesa en `main`. | La comprobación de la entrega incluye las páginas públicas de Mesa y la respuesta HTTP de la 404. Consultar [GitHub Actions](https://github.com/davidlgd1/gomgora_marketing_online_v101/actions) para el resultado de cada revisión. |
+| 2026-12-30 | Publicación verificada de [`b13d635`](https://github.com/davidlgd1/gomgora_marketing_online_v101/commit/b13d63527857ca8430cbfa28d1727161bebc1c06). Se registró P-02 al medir el rendimiento móvil de Inicio. | Los controles públicos y el recorrido en móvil y escritorio pasaron. Las dos propuestas siguen pendientes de valoración. |
 
 Para próximas entradas, incluir la fecha, la decisión del usuario o la propuesta pendiente, su motivo, los archivos y rutas afectados, las comprobaciones realizadas y el estado de publicación. Si cambia un criterio, corregir el resumen vigente y conservar en el historial qué se sustituyó y por qué.
