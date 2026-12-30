@@ -1,415 +1,167 @@
 ---
-import Badge from '@components/ui/Badge.astro';
 import Button from '@components/ui/Button.astro';
-import { services } from '@data/services';
 import Icon from '@components/ui/Icon.astro';
+import ServiceArt from '@components/ui/ServiceArt.astro';
+import ShareMenu from '@components/ui/ShareMenu.astro';
+import StudioArt from '@components/ui/StudioArt.astro';
+import { siteConfig } from '@config/site';
+import { comparison } from '@data/comparison';
+import { navigation } from '@data/navigation';
+import { services, type ServiceKey } from '@data/services';
+import { socialCopy } from '@data/social';
 
-interface Props {
-  eyebrow?: string;
-  title: string;
-  serifAccent?: string;
-  description: string;
-  ctaPrimary?: { label: string; href: string };
-  ctaSecondary?: { label: string; href: string };
-  microcopy?: string;
-  tone?: 'light' | 'dark';
-}
-
-const {
-  eyebrow = 'Agencia de marketing digital en Sevilla',
-  title,
-  serifAccent,
-  description,
-  ctaPrimary = { label: 'Solicitar diagnóstico', href: '/contacto/' },
-  ctaSecondary = { label: 'Descubrir las soluciones', href: '/soluciones/' },
-  microcopy,
-  tone = 'light',
-} = Astro.props;
-const servicesList = Object.values(services);
+const compactLabels: Record<ServiceKey, string> = {
+  impulso: 'Web', escala: 'Tienda', pulso: 'Redes', territorio: 'Google', escena: 'Vídeos',
+};
+const { compare } = navigation.services;
 ---
 
-<section class={`hero hero-${tone}`} aria-labelledby="hero-title">
-  <div class="hero-bg" aria-hidden="true">
-    <div class="hero-gradient"></div>
-    <div class="hero-grid"></div>
-    <div class="hero-blob hero-blob-1"></div>
-    <div class="hero-blob hero-blob-2"></div>
+<section class="hero container-main" aria-labelledby="hero-title">
+  <div class="hero-tools">
+    <p class="location">
+      <svg width="20" height="23" viewBox="0 0 24 28" stroke="#111" stroke-width="2.2" stroke-linejoin="round" fill="var(--color-lime)" aria-hidden="true">
+        <path d="M12 26S2 17 2 11a10 10 0 1 1 20 0c0 6-10 15-10 15Z"/>
+        <circle cx="12" cy="11" r="3.7" fill="white"/>
+      </svg>
+      {siteConfig.address}
+    </p>
+    <ShareMenu
+      name={siteConfig.name}
+      title={socialCopy.home.title}
+      url={new URL('/', siteConfig.url).href}
+      image={siteConfig.defaultOgImage.src}
+    />
   </div>
-
-  <div class="container-main hero-inner">
-    <div class="hero-content">
-      <Badge label={eyebrow} color="primary" variant="soft" />
-      <h1 id="hero-title" class="hero-title">
-        {serifAccent ? (
-          <>
-            {title.split(serifAccent)[0]}
-            <span class="text-serif">{serifAccent}</span>
-            {title.split(serifAccent)[1] ?? ''}
-          </>
-        ) : title}
-      </h1>
-      <p class="hero-description">{description}</p>
-      <div class="hero-cta">
-        <Button href={ctaPrimary.href} variant="primary" size="lg">
-          {ctaPrimary.label}
-          <span slot="icon"><Icon name="arrow-right" size={18} /></span>
-        </Button>
-        <Button href={ctaSecondary.href} variant="secondary" size="lg">
-          {ctaSecondary.label}
-        </Button>
-      </div>
-      {microcopy && <p class="hero-microcopy">{microcopy}</p>}
-    </div>
-
-    <div class="hero-visual" aria-hidden="true">
-      <div class="hero-mockup hero-mockup-main">
-        <div class="hero-mockup-bar"></div>
-        <div class="hero-mockup-title">Gomgora</div>
-        <div class="hero-mockup-row"></div>
-        <div class="hero-mockup-row short"></div>
-        <div class="hero-mockup-tags">
-          <span>Estrategia</span>
-          <span>Web</span>
-          <span>Local</span>
-        </div>
-      </div>
-      <div class="hero-mockup hero-mockup-side">
-        <div class="hero-mockup-side-head">
-          <span class="hero-dot"></span>
-          <span>Perfil de Google</span>
-        </div>
-        <div class="hero-mockup-side-row"></div>
-        <div class="hero-mockup-side-row short"></div>
-        <div class="hero-mockup-rating">
-          <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
-        </div>
-      </div>
-      <div class="hero-mockup hero-mockup-bottom">
-        <div class="hero-mockup-side-head">
-          <span class="hero-dot hero-dot-coral"></span>
-          <span>Redes</span>
-        </div>
-        <div class="hero-mockup-bars">
-          <span></span><span></span><span></span>
-        </div>
-      </div>
-      <div class="hero-services" role="presentation">
-        {servicesList.map((service) => (
-          <span class="hero-service-pill" style={`--c:${service.colorHex}`}>
-            <span class="hero-service-dot"></span>
-            {service.shortName}
-          </span>
-        ))}
-      </div>
+  <div class="intro">
+    <h1 id="hero-title">Diseño web y <span class="text-serif">marketing</span> para tu negocio<span class="stop">.</span></h1>
+    <p class="lead">Creamos webs y tiendas online, gestionamos tus redes, mejoramos tu presencia en Google y producimos vídeos.</p>
+    <div class="actions">
+      <Button href="#servicios" iconName="arrow-right">{navigation.services.demos.label}</Button>
+      <a href={compare.href}>{compare.label}<Icon name="arrow-up-right" size={19}/></a>
     </div>
   </div>
+  <div class="drawing"><StudioArt /></div>
+  <nav class="chooser" aria-label="Acceso directo a los cinco servicios">
+    {Object.values(services).map(service => (
+      <a href={service.href} aria-label={`${comparison[service.key].label} ${service.shortName}`} data-key={service.key} style={`--accent:${service.colorHex}`}>
+        <span class="art"><ServiceArt service={service.key} /></span>
+        <span class="choice-text">
+          <span class="label">{comparison[service.key].label}</span>
+          <span class="compact">{compactLabels[service.key]}</span>
+          <span class="brand">{service.shortName}</span>
+        </span>
+        <span class="arr"><Icon name="arrow-up-right" size={22} strokeWidth={2}/></span>
+      </a>
+    ))}
+  </nav>
 </section>
 
 <style>
   .hero {
-    position: relative;
-    overflow: hidden;
-    padding-block: clamp(3.5rem, 6vw, 5.5rem) clamp(3rem, 5vw, 4.5rem);
-  }
-
-  .hero-bg {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-  }
-
-  .hero-gradient {
-    position: absolute;
-    inset: 0;
-    background:
-      radial-gradient(circle at 18% 22%, rgba(108, 77, 255, 0.20), transparent 38%),
-      radial-gradient(circle at 82% 30%, rgba(49, 120, 255, 0.16), transparent 42%),
-      radial-gradient(circle at 70% 80%, rgba(200, 255, 77, 0.10), transparent 50%);
-  }
-
-  .hero-dark .hero-gradient {
-    background:
-      radial-gradient(circle at 18% 22%, rgba(108, 77, 255, 0.40), transparent 38%),
-      radial-gradient(circle at 82% 30%, rgba(49, 120, 255, 0.30), transparent 42%),
-      var(--color-black);
-  }
-
-  .hero-grid {
-    position: absolute;
-    inset: 0;
-    background-image:
-      linear-gradient(to right, rgba(17, 17, 17, 0.05) 1px, transparent 1px);
-    background-size: clamp(40px, 6vw, 80px) 100%;
-    mask-image: linear-gradient(to bottom, black 30%, transparent 100%);
-    -webkit-mask-image: linear-gradient(to bottom, black 30%, transparent 100%);
-  }
-
-  .hero-dark .hero-grid {
-    background-image:
-      linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-  }
-
-  .hero-blob {
-    position: absolute;
-    border-radius: 50%;
-    filter: blur(60px);
-    opacity: 0.4;
-  }
-
-  .hero-blob-1 {
-    width: 300px;
-    height: 300px;
-    background: var(--color-primary);
-    top: -100px;
-    right: -50px;
-  }
-
-  .hero-blob-2 {
-    width: 260px;
-    height: 260px;
-    background: var(--color-escena);
-    bottom: -80px;
-    left: 5%;
-    opacity: 0.25;
-  }
-
-  .hero-inner {
-    position: relative;
-    z-index: 1;
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 2.5rem;
     align-items: center;
+    --gap: 1.25rem;
+    padding-block: .5rem 2.45rem;
   }
-
-  .hero-content {
+  .hero-tools { --tint: #e2dcff; display: flex; align-items: center; justify-content: space-between; gap: .5rem; grid-column: 1 / -1; margin-bottom: .65rem; }
+  .intro { min-width: 0; }
+  .location { display: flex; align-items: center; gap: .45rem; line-height: 1.25; font-size: .92rem; font-weight: 650; letter-spacing: -.01em; }
+  h1 { font-size: clamp(2.15rem, 11vw, 4.7rem); line-height: .99; letter-spacing: -.061em; word-spacing: .07em; }
+  h1 .text-serif { display: block; width: fit-content; color: #5836dc; font-size: 1.32em; line-height: .98; letter-spacing: -.025em; padding-bottom: .095em; }
+  .stop { color: var(--color-primary); }
+  .lead { max-width: 46ch; margin-top: 1.2rem; font-size: clamp(1.025rem, 1.46vw, 1.32rem); line-height: 1.46; letter-spacing: -.016em; text-wrap: pretty; }
+  .actions { display: flex; align-items: center; gap: .35rem clamp(.8rem, 1.8vw, 1.7rem); margin-top: 1.25rem; flex-wrap: wrap; }
+  .actions :global(.btn) { font-size: 1rem; padding: 1rem 1.45rem; }
+  .actions > a:last-child { display: inline-flex; gap: .35rem; align-items: center; min-height: 44px; font-size: 1rem; font-weight: 700; text-decoration: underline; text-underline-offset: .27em; text-decoration-thickness: 1px; }
+  .actions > a:last-child:hover { text-decoration-thickness: 2px; }
+  .drawing { width: min(94%, 25rem, 41svh); justify-self: center; margin-top: var(--gap); }
+  .chooser { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: clamp(.32rem, 1vw, 1rem); margin-top: var(--gap); }
+  .chooser a {
     display: flex;
     flex-direction: column;
-    gap: 1.25rem;
-    max-width: 640px;
-  }
-
-  .hero-title {
-    margin: 0;
-    font-size: clamp(2.4rem, 5.4vw, 4.5rem);
-    line-height: 1.02;
-    letter-spacing: -0.04em;
-  }
-
-  .hero-description {
-    font-size: clamp(1.05rem, 1.2vw, 1.2rem);
-    line-height: 1.5;
-    color: color-mix(in srgb, currentColor 80%, transparent);
-    max-width: 50ch;
-  }
-
-  .hero-cta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    margin-top: 0.5rem;
-  }
-
-  .hero-microcopy {
-    font-size: 0.85rem;
-    color: var(--color-gray-medium);
-    margin-top: 0.5rem;
-    max-width: 50ch;
-  }
-
-  .hero-dark .hero-microcopy {
-    color: rgba(255, 255, 255, 0.6);
-  }
-
-  .hero-visual {
-    position: relative;
-    min-height: 280px;
-    aspect-ratio: 4 / 3;
-  }
-
-  .hero-mockup {
-    position: absolute;
-    background: var(--color-white);
-    border-radius: var(--radius-large);
-    box-shadow:
-      0 24px 60px rgba(17, 17, 17, 0.14),
-      0 4px 16px rgba(17, 17, 17, 0.05);
-    padding: 1.1rem;
-    border: 1px solid rgba(17, 17, 17, 0.06);
-  }
-
-  .hero-dark .hero-mockup {
-    background: rgba(255, 255, 255, 0.06);
-    border-color: rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(8px);
-  }
-
-  .hero-mockup-main {
-    inset: 6% 12% 26% 4%;
-    display: flex;
-    flex-direction: column;
-    gap: 0.6rem;
-  }
-
-  .hero-mockup-bar {
-    width: 32%;
-    height: 6px;
-    border-radius: var(--radius-pill);
-    background: var(--color-primary);
-  }
-
-  .hero-mockup-title {
-    font-size: clamp(1.2rem, 2vw, 1.7rem);
-    font-weight: 700;
-    letter-spacing: -0.02em;
-  }
-
-  .hero-mockup-row {
-    width: 90%;
-    height: 6px;
-    background: rgba(17, 17, 17, 0.12);
-    border-radius: var(--radius-pill);
-  }
-
-  .hero-mockup-row.short {
-    width: 60%;
-  }
-
-  .hero-dark .hero-mockup-row {
-    background: rgba(255, 255, 255, 0.18);
-  }
-
-  .hero-mockup-tags {
-    display: flex;
-    gap: 0.4rem;
-    flex-wrap: wrap;
-    margin-top: auto;
-  }
-
-  .hero-mockup-tags span {
-    padding: 0.3rem 0.6rem;
-    border-radius: var(--radius-pill);
-    background: rgba(108, 77, 255, 0.12);
-    color: var(--color-primary);
-    font-size: 0.7rem;
-    font-weight: 600;
-  }
-
-  .hero-dark .hero-mockup-tags span {
-    background: rgba(108, 77, 255, 0.25);
-  }
-
-  .hero-mockup-side {
-    inset: 8% 4% 50% 60%;
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-  }
-
-  .hero-mockup-side-head {
-    display: flex;
     align-items: center;
-    gap: 0.5rem;
-    font-size: 0.85rem;
-    font-weight: 600;
-  }
-
-  .hero-dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: var(--color-territorio);
-  }
-
-  .hero-dot-coral {
-    background: var(--color-pulso);
-  }
-
-  .hero-mockup-side-row {
-    height: 6px;
-    width: 100%;
-    background: rgba(17, 17, 17, 0.12);
-    border-radius: var(--radius-pill);
-  }
-
-  .hero-mockup-side-row.short {
-    width: 60%;
-  }
-
-  .hero-dark .hero-mockup-side-row {
-    background: rgba(255, 255, 255, 0.18);
-  }
-
-  .hero-mockup-rating {
-    color: var(--color-escena);
-    font-size: 0.8rem;
-    letter-spacing: 0.1em;
-    margin-top: 0.2rem;
-  }
-
-  .hero-mockup-bottom {
-    inset: auto 22% 0 18%;
-    display: flex;
-    flex-direction: column;
-    gap: 0.4rem;
-  }
-
-  .hero-mockup-bars {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 0.4rem;
-    height: 30px;
-    align-items: end;
-  }
-
-  .hero-mockup-bars span {
-    background: var(--color-pulso);
-    border-radius: 4px;
-  }
-
-  .hero-mockup-bars span:nth-child(1) { height: 40%; }
-  .hero-mockup-bars span:nth-child(2) { height: 70%; }
-  .hero-mockup-bars span:nth-child(3) { height: 55%; }
-
-  .hero-services {
-    position: absolute;
-    bottom: -1.5rem;
-    left: 50%;
-    transform: translateX(-50%);
-    display: none;
-    flex-wrap: wrap;
     justify-content: center;
-    gap: 0.4rem;
-    background: var(--color-white);
-    padding: 0.7rem 1rem;
-    border-radius: var(--radius-pill);
-    border: 1px solid rgba(17, 17, 17, 0.08);
-    box-shadow: 0 8px 24px rgba(17, 17, 17, 0.08);
+    gap: .24rem;
+    border-radius: .72rem;
+    padding: .5rem 0;
+    background: color-mix(in srgb, var(--accent) 23%, #fff);
+    box-shadow: 0 3px color-mix(in srgb, var(--accent) 72%, #fff);
+    font-size: clamp(.73rem, 3.2vw, .96rem);
+    font-weight: 700;
+    letter-spacing: -.026em;
+    line-height: 1.15;
   }
-
-  .hero-service-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    font-size: 0.75rem;
-    font-weight: 600;
-  }
-
-  .hero-service-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--c);
-  }
-
-  @media (min-width: 768px) {
-    .hero-inner {
-      grid-template-columns: 1.2fr 1fr;
-      gap: 2.5rem;
+  .art { width: min(70%, 3.3rem); }
+  .label, .brand, .arr { display: none; }
+  .chooser a:is(:hover, :focus-visible) { background: color-mix(in srgb, var(--accent) 40%, white); box-shadow: 0 3px var(--accent); }
+  .hero :global(a) { scroll-margin-block: 6rem; }
+  .hero :global(a:focus-visible) { outline: 3px solid #5029cf; outline-offset: 4px; }
+  .hero:has([data-key="impulso"]:is(:hover, :focus-visible)) { --look-x: -12px; --look-y: -10px; }
+  .hero:has([data-key="escala"]:is(:hover, :focus-visible)) { --look-x: -15px; --look-y: 3px; }
+  .hero:has([data-key="pulso"]:is(:hover, :focus-visible)) { --look-x: 12px; --look-y: -10px; }
+  .hero:has([data-key="territorio"]:is(:hover, :focus-visible)) { --look-x: 15px; --look-y: 0px; }
+  .hero:has([data-key="escena"]:is(:hover, :focus-visible)) { --look-x: 11px; --look-y: 11px; }
+  .hero-tools:has(.share-menu[open]) ~ .drawing { --look-y: -10px; }
+  @media (min-width: 1024px) {
+    .drawing { transform-origin: left center; }
+    .hero-tools:has(.share-menu[open]) ~ .drawing {
+      --look-x: 12px;
+      --look-y: -7px;
+      transform: translateX(-9%) scale(.82);
     }
-    .hero-services {
-      display: inline-flex;
-    }
+    .hero-tools :global(.share-panel) { width: min(28vw, 21rem); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .drawing { transition: transform .2s ease-out; }
+    .chooser a, .art, .arr { transition: transform .18s ease-out; }
+    .chooser a:is(:hover, :focus-visible) { transform: translateY(-3px); }
+    .chooser a:is(:hover, :focus-visible) .arr { transform: translate(2px, -2px); }
+    .chooser a:active { transform: translateY(2px); }
+  }
+  @media (max-width: 420px) {
+    .actions :global(.btn) { font-size: .91rem; padding: .88rem .9rem; }
+    .actions > a:last-child { font-size: .91rem; gap: .15rem; }
+    .actions > a:last-child :global(svg) { display: none; }
+  }
+  @media (max-width: 359px) {
+    .hero { --gap: .85rem; }
+    .actions { gap: .5rem; margin-top: 1rem; }
+    .actions :global(.btn) { padding-inline: .65rem; font-size: .86rem; }
+    .actions > a:last-child { font-size: .86rem; }
+    .drawing { width: min(84%, 31svh); }
+    .lead { font-size: 1rem; margin-top: 1rem; }
+  }
+  @media (min-width: 640px) {
+    .label { display: block; }
+    .compact { display: none; }
+    .chooser a { padding: .75rem .22rem; gap: .48rem; font-size: clamp(.91rem, 1.8vw, 1.09rem); }
+  }
+  @media (min-width: 540px) and (max-width: 759px) {
+    .hero { grid-template-columns: 1.15fr 1fr; column-gap: .3rem; --gap: 1.5rem; }
+    .intro { display: contents; }
+    h1 { margin: 0; font-size: 6.35vw; }
+    .drawing { width: 100%; margin-top: 0; grid-area: 2 / 2; }
+    .lead, .actions, .chooser { grid-column: 1 / -1; margin-top: var(--gap); max-width: none; }
+  }
+  @media (min-width: 760px) {
+    .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); column-gap: 2%; --gap: clamp(2rem, 3.6vw, 3.65rem); padding-bottom: clamp(2.35rem, 3.9vw, 4rem); }
+    h1 { font-size: min(5.52vw, 5rem); }
+    .location { font-size: 1rem; }
+    .lead { margin-top: clamp(1.26rem, 1.9vw, 1.9rem); }
+    .actions { margin-top: clamp(1.32rem, 2vw, 2rem); }
+    .drawing { width: 100%; margin-top: 0; }
+    .chooser { grid-column: 1 / -1; }
+  }
+  @media (min-width: 760px) and (max-width: 918px) {
+    .actions :global(.btn) { font-size: .91rem; padding: .87rem .95rem; }
+    .actions > a:last-child { font-size: .91rem; }
+    .actions > a:last-child :global(svg) { display: none; }
+  }
+  @media (min-width: 990px) {
+    .chooser a { position: relative; flex-direction: row; justify-content: flex-start; padding: .92rem min(.87vw,.9rem); gap: min(.75vw, .85rem); border-radius: 1rem; }
+    .art { flex: none; width: min(4.3vw, 4rem); }
+    .label { font-size: min(1.4vw, 1.28rem); letter-spacing: -.04em; }
+    .brand { display: block; font-size: clamp(.82rem, 1.03vw, .95rem); font-weight: 550; margin-top: .24rem; letter-spacing: -.01em; }
+    .arr { display: block; position: absolute; right: 6%; bottom: 17%; width: min(1.42vw, 1.34rem); }
   }
 </style>

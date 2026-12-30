@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 432 228" width="432" height="228">
+  <title>El castillo y el río Guadaíra al atardecer</title>
+  <defs>
+    <mask id="stamp">
+      <path fill="white" d="M0 0h432v228H0z"/>
+      <path d="M0 0h432v228H0z" fill="none" stroke="black" stroke-width="7" stroke-dasharray=".1 11.9" stroke-linecap="round"/>
+    </mask>
+    <clipPath id="frame"><path d="M14 14h404v200H14z"/></clipPath>
+    <pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+      <circle cx="2" cy="2" r=".9" fill="#14142c"/>
+    </pattern>
+    <g id="cypress">
+      <path fill="#161438" d="M-1 0l-1-8C-16-9-5-60 0-68 5-59 15-9 2-8L1 0Z"/>
+      <path fill="#53c877" d="M-6-21q-1-24 6-42l-2 22-2-2 1 11Z"/>
+    </g>
+    <g id="tower">
+      <path d="M0 0v-31h4v4h4v-4h5v4h4v-4h4V0Z" fill="#ffb238"/>
+      <path d="M0 0v-31l-6 4V0Zm13-27h4v-4l-4 3Z" fill="#cd4c31"/>
+      <path d="M5-20h3v7H5zm10 12h3v4h-3z" fill="#251938"/>
+      <path d="M10-24h6M2-8h5" stroke="#fff1b1" stroke-width="1.6"/>
+    </g>
+    <g id="house">
+      <path d="M0 0h32v-17H0Z" fill="#fff5ce"/>
+      <path d="M0 0h10v-17L5-23l-5 6Z" fill="#c6a9ff"/>
+      <path d="M-2-16l7-9h22l7 9H10l-5-5Z" fill="#ff693d"/>
+      <path d="M15 0v-10h5V0m4-13h4v6h-4zM4-9h3v5H4z" fill="#211840"/>
+    </g>
+    <g id="leaf">
+      <path d="M0 0Q-3-24 31-23Q23 3 0 0" fill="#182042"/>
+      <path d="M0 0L21-16" stroke="#42ae75" stroke-width="1.5"/>
+    </g>
+    <g id="orange">
+      <circle r="12" fill="#f85b29"/>
+      <path d="M-8 7A12 12 0 0 1 8-8Q3 6-8 7" fill="#ffab23"/>
+      <path d="m-4-10 5 1 1-4 2 4 5 1-7 2Z" fill="#182042"/>
+      <path d="M-8-2q1-3 3-4" stroke="#fff6c2" stroke-width="2" fill="none"/>
+    </g>
+  </defs>
+  <g mask="url(#stamp)">
+    <path d="M0 0h432v228H0z" fill="#fff8e4"/>
+    <g clip-path="url(#frame)">
+      <!-- Cielo violeta, sol y golondrinas -->
+      <path fill="#7150ff" d="M14 14h404v200H14z"/>
+      <path fill="#ad8cff" d="M14 91q59-5 70-12l40-2-24 6 46 1 32-4 112 1 61-16 67 6v71H14Z"/>
+      <path fill="#ff967e" d="M14 107l116-14 145 11 143-24v61H14Z"/>
+      <circle cx="294" cy="79" r="44" fill="#ffd33c"/>
+      <path fill="#fffcda" d="M214 54q57-4 74-1l-9 2h-52ZM38 72q35-2 48-5l-7 4h37l-42 4Zm243 11 110-10-47 8 26-1-12 3Z"/>
+      <path fill="#1e153e" d="M209 32q10-2 15 3 2-7 13-9-8 4-11 13-6-5-17-7m34 15q6-3 13-1 2-5 9-7l-8 12q-4-4-14-4M81 40q9 0 13 5 3-6 11-6-8 3-11 11-4-7-13-10"/>
+      <path d="m124 32 2 6 6 2-6 2-2 6-2-6-6-2 6-2ZM340 26l2 5 6 2-6 2-2 6-2-6-5-2 5-2Z" fill="#fff8e4"/>
+      <path d="M14 128q31-31 86-27l39 7 28-17 63-4 35 14 57-2 43-8 53 11v70H14Z" fill="#623ea6"/>
+      <!-- Alcázar sobre la colina -->
+      <path d="M93 112V86l37-14 19 2 9-14 44 3 33 12 10 5 30 3v32Z" fill="#e77132"/>
+      <path d="M96 102V89l36-14h26V62l41 2 19 7v7h20v7h31v13L206 84l-45 5Z" fill="#ffb63d"/>
+      <path d="M97 86l32-12 24 1 9-14 39 2 15 7 23 7 27 7" stroke="#ffd681" stroke-width="5" stroke-dasharray="4 3" fill="none"/>
+      <use href="#tower" transform="translate(101 98) scale(.8)"/>
+      <use href="#tower" transform="translate(129 85) scale(.82)"/>
+      <use href="#tower" transform="translate(158 79) scale(1.16)"/>
+      <use href="#tower" transform="translate(197 84) scale(.82)"/>
+      <use href="#tower" transform="translate(224 94) scale(.94)"/>
+      <use href="#tower" transform="translate(262 101) scale(.75)"/>
+      <path d="M13 140Q82 90 161 83l38-5 49 14 45 12 38 14-7 25Z" fill="#302361"/>
+      <path d="M74 116l57-20 46-9-8 9 44-7 28 9-35-1-36 13-14-7-31 14Z" fill="#51ae65"/>
+      <path fill="url(#dots)" d="m83 123 67-25 46 4 43-9 62 22v31H90Z"/>
+      <path fill="#ffbf3e" d="M110 119q22-16 51-16-25 4-38 20l-7 1Z"/>
+      <use href="#cypress" transform="translate(76 139) scale(1.16)"/>
+      <use href="#cypress" transform="translate(90 137) scale(.8)"/>
+      <use href="#cypress" transform="translate(188 129) scale(.72)"/>
+      <use href="#cypress" transform="translate(296 139) scale(.87)"/>
+      <use href="#cypress" transform="translate(309 139) scale(.67)"/>
+      <use href="#house" transform="translate(196 124) scale(.85)"/>
+      <use href="#house" transform="translate(230 120) scale(.7)"/>
+      <use href="#house" transform="translate(254 132) scale(1.03)"/>
+      <use href="#house" transform="translate(215 136) scale(1.2)"/>
+      <use href="#house" transform="translate(142 131) scale(.87)"/>
+      <use href="#house" transform="translate(113 143)"/>
+      <path d="M17 168V124q20-18 50-5 16-10 37-1 8 8 10 15 31-8 53 4 19-30 52-6 40 14 63-7 31 5 51-17 33-16 90 0v69Z" fill="#135043"/>
+      <path d="M101 149q3-14 22-11 10 5 15 2 16-6 32 4 4-18 27-16l24 10-18 3-6 10Zm183-16q19-19 38-9 11-22 46-17l8 24Z" fill="#94ce48"/>
+      <path d="M40 143h384v80H40Z" fill="#3478ff"/>
+      <path fill="#4233a4" d="m84 162 122-13 114-5 58 10 23 60h-54l-21-9 37-6-92-11 60-7-12-9-215 2-23 13-12-2Z"/>
+      <!-- Puente y reflejos -->
+      <path d="M86 147q127-16 260-9v28h-17c-2-27-50-25-52 2h-11c-2-27-54-25-55 2h-12c-4-25-55-23-56 4h-12q-8-15-45-9Z" fill="#211a45"/>
+      <path d="M82 141q138-17 263-11v30h-12c-2-27-60-25-60 3h-11c-2-29-56-26-57 2h-12c-2-26-57-23-58 4h-10q-8-16-43-10Z" fill="#ffae56"/>
+      <path d="M85 144q149-18 260-11" stroke="#fff1b6" stroke-width="4" fill="none"/>
+      <path d="M84 149q151-18 260-11" stroke="#552851" fill="none" stroke-width="2"/>
+      <path fill="#ffdb58" d="m271 171 51-2-33 5 14 2-43 1 29-3Zm-29 12 46-1-20 4 12 1-33 1 19-4Zm-20 14 36-4 19 3-33 2 17 2-52 2Z"/>
+      <path d="M148 176h36m-66 10h34m28 0h14m-59 11h30m15 7h30m85-4h23m-18-15h15m-97-15h28" stroke="#8bd9ff" stroke-width="3" stroke-linecap="round"/>
+      <path d="M43 198q31-14 86-21l-23-5 15-9-30-13-49-2ZM340 93q-6 27-10 37l10 20-25 12 41 21 62 11V90Z" fill="#181638"/>
+      <use href="#cypress" transform="translate(351 146) scale(1.42)"/>
+      <use href="#cypress" transform="translate(371 133) scale(1.23)"/>
+      <!-- Ramas de naranjo -->
+      <path d="M-1 6q28 80 38 115m-22-68 48 10M13 20l78 5M423 215q-26-63-76-86m57 55 18-100M30 124l46 99" stroke="#131638" stroke-width="7" fill="none"/>
+      <path fill="#17203b" d="M0 99q35 16 54 60 17-11 46-3l-24 21 44 3-24 20q42-13 57 16H0Zm257 123q58-46 93-28l-24-25q51-5 62 27l15-77 38-8v112Z"/>
+      <use href="#leaf" transform="translate(28 88) scale(1.35)"/>
+      <use href="#leaf" transform="translate(34 116) rotate(-17) scale(1.2)"/>
+      <use href="#leaf" transform="translate(50 151) scale(1.4)"/>
+      <use href="#leaf" transform="translate(50 61) rotate(60)"/>
+      <use href="#leaf" transform="translate(44 62) rotate(-19)"/>
+      <use href="#leaf" transform="translate(50 25) rotate(77)"/>
+      <use href="#leaf" transform="translate(94 23) rotate(42) scale(.73)"/>
+      <use href="#leaf" transform="translate(384 162) rotate(12) scale(-1 1.45)"/>
+      <use href="#leaf" transform="translate(409 119) rotate(50) scale(-1.6 1.2)"/>
+      <use href="#leaf" transform="translate(408 144) rotate(12) scale(-1.1 1.25)"/>
+      <use href="#leaf" transform="translate(384 181) rotate(-17) scale(-1.6 1.3)"/>
+      <path fill="#41ad66" d="M15 179q12-43 59-42-10 24-59 42m68 28q4-27 31-27-6 19-31 27m13 7q28-16 52-2Zm315-35q-8-33-45-35 16 28 45 35m-47 35q-31-30-55-10Z"/>
+      <use href="#orange" transform="translate(37 45) scale(1.3)"/>
+      <use href="#orange" transform="translate(86 33) scale(.84)"/>
+      <use href="#orange" transform="translate(40 101) scale(1.06)"/>
+      <use href="#orange" transform="translate(60 180) scale(1.48)"/>
+      <use href="#orange" transform="translate(29 198) scale(1.02)"/>
+      <use href="#orange" transform="translate(391 131) scale(1.15)"/>
+      <use href="#orange" transform="translate(375 190) scale(1.6)"/>
+      <use href="#orange" transform="translate(404 200) scale(.94)"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,79 @@
+---
+import { services } from '@data/services';
+import ServiceArt from './ServiceArt.astro';
+---
+
+<div class="studio-art" aria-hidden="true">
+  <svg class="computer" width="760" height="530" viewBox="0 0 760 530" fill="none" stroke="#111" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M88 259C-4 158 111 47 282 85S593 38 686 158C816 327 539 537 193 419" stroke-width="3.5" stroke-dasharray="9 13"/>
+    <path d="M60 187l-30-10m43-9-24-26m45 17-11-27m541 302 8 23m11-37 20 16m-10-37 28 5" stroke-width="5"/>
+    <path d="M419 8q0 36-32 36 32 0 32 36 0-36 32-36-32 0-32-36Z" fill="#ffcb4d" stroke-width="4.8"/>
+    <path d="M715 269q0 25-23 25 23 0 23 25 0-25 23-25-23 0-23-25Z" fill="#c8ff4d" stroke-width="4.5"/>
+    <path d="M97 376v21m-10-11h20M509 49v24m-12-12h24M69 66v24M57 78h24" stroke-width="4.8"/>
+    <path d="M375 414c147-3 241-10 267 31 16 24-1 48-38 49-41 1-50-47-21-46 22 0 11 33-24 34" stroke-width="5"/>
+    <g transform="rotate(-5 374 283)">
+      <path d="M202 394v36c0 11 5 15 16 15h234c9 0 14-1 26-8l62-34v-34Z" fill="#111"/>
+      <path d="M212 393v28q0 11 12 11h228l85-44v-19Z" fill="#d3c8ff"/>
+      <path d="M448 405v26" />
+      <path d="M230 95H465Q491 95 507 107L569 155Q580 164 580 187V345Q580 367 562 378L489 413Q479 419 454 419H223Q193 419 193 389V133Q193 95 230 95Z" fill="#111"/>
+      <path d="M221 94H460Q485 94 500 105L561 152Q572 161 572 180V336Q572 357 557 365L478 405H221Z" fill="#9475ff"/>
+      <g stroke-width="4.5">
+        {Array.from({ length: 7 }, (_, i) => <path d={`M${516+i*6.5} ${165+i*3.5}v40`}/>)}
+        {Array.from({ length: 4 }, (_, i) => <path d={`M516 ${318+i*12}l37-12`}/>)}
+      </g>
+      <rect x="187" y="91" width="313" height="317" rx="33" fill="#c4b4ff"/>
+      <path d="M200 191v-64q0-24 24-24h131" stroke="white" stroke-width="5"/>
+      <path d="M375 103h15" stroke="white" stroke-width="5"/>
+      <rect x="211" y="120" width="265" height="206" rx="33" fill="#111"/>
+      <rect x="220" y="130" width="256" height="196" rx="30" fill="#c8ff4d" />
+      <path d="M234 195v-31q0-20 19-20h40m13 0h8M462 270v20q0 22-21 22h-14" stroke="white" stroke-width="5"/>
+      <g class="eyes" fill="#111">
+        <ellipse cx="311" cy="214" rx="12.5" ry="28"/>
+        <ellipse cx="383" cy="214" rx="12.5" ry="28"/>
+        <path d="M289 174q9-12 25-11m50 0q18-4 30 9" fill="none" stroke-width="6.5"/>
+      </g>
+      <path d="M300 258c13 33 72 46 95 0" stroke-width="7.5"/>
+      <path d="M292 263l16-10m80 0 15 10" stroke-width="5.5"/>
+      <path d="M265 242l-5 12m16-12-5 12m150-12-5 12m16-12-5 12" stroke-width="4.2" stroke="#ff6257"/>
+      <rect x="222" y="356" width="31" height="21" rx="4" fill="white" stroke-width="4"/>
+      <path d="M237 362v9" stroke-width="4"/>
+      <path d="M355 363h112" stroke-width="11"/>
+      <circle cx="322" cy="363" r="6.4" fill="#c8ff4d" stroke-width="4"/>
+    </g>
+    <g transform="rotate(-5 314 466)">
+      <path d="M186 442H460L502 481V495Q502 506 492 506H135Q127 506 127 497V482Z" fill="#171618"/>
+      <path d="M129 481V494H498V481" fill="#a68bff"/>
+      <path d="M185 434H454Q462 434 467 440L500 478Q504 484 495 484H134Q123 484 132 477L176 438Q179 434 185 434Z" fill="#fffdf3"/>
+      <path d="M188 445h266m-278 12h289m-305 13h78m157 0h81" stroke-width="6.5" stroke-dasharray="13 10"/>
+      <path d="M260 470h113" stroke="#6c4dff" stroke-width="8"/>
+    </g>
+    <path d="M526 481c-6-21 1-44 24-46 19-2 42 13 47 35 6 27-44 38-65 19Z" fill="#111"/>
+    <path d="M522 472c-4-16 2-38 22-41s41 12 46 34c5 23-60 37-68 7Z" fill="#fffdf3"/>
+    <path d="M523 461q31-3 52-17m-31-12 5 20" stroke-width="4"/>
+  </svg>
+  {Object.values(services).map(service => (
+    <span class={service.key} style={`--accent:${service.colorHex}`}><ServiceArt service={service.key} /></span>
+  ))}
+</div>
+
+<style>
+  .studio-art { position: relative; }
+  .computer { width: 100%; }
+  .studio-art span { position: absolute; transform-origin: center; }
+  .impulso { width: 23.5%; top: 0; left: 10%; }
+  .escala { width: 24%; top: 38%; left: 1%; }
+  .pulso { width: 26.5%; top: 1%; right: 3%; }
+  .territorio { width: 22%; top: 31%; right: 0; }
+  .escena { width: 24.5%; top: 60%; right: 4%; }
+  @media (prefers-reduced-motion: no-preference) {
+    .eyes { transition: transform .17s ease-out; transform: translate(var(--look-x, 0), var(--look-y, 0)); }
+    .studio-art span { transition: transform .2s ease-out; }
+    :global(.hero:has([data-key="impulso"]:is(:hover, :focus-visible))) .impulso,
+    :global(.hero:has([data-key="escala"]:is(:hover, :focus-visible))) .escala,
+    :global(.hero:has([data-key="pulso"]:is(:hover, :focus-visible))) .pulso,
+    :global(.hero:has([data-key="territorio"]:is(:hover, :focus-visible))) .territorio,
+    :global(.hero:has([data-key="escena"]:is(:hover, :focus-visible))) .escena {
+      transform: translateY(-7%) rotate(-6deg) scale(1.13);
+    }
+  }
+</style>

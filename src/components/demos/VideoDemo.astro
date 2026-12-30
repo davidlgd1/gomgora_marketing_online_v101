@@ -1,0 +1,119 @@
+---
+import Icon from '@components/ui/Icon.astro';
+import Switcher from './Switcher.astro';
+const clips = [
+  { file: 'pieza', format: 'Producto', title: 'La hora del café', duration: 5, copy: 'La misma taza en azul, coral y verde. Tres primeros planos para elegir un acabado.', closing: 'Elige la tuya', color: '#132d6d', ink: '#fff5db' },
+  { file: 'taller', format: 'Artesana', title: 'Dentro del taller', duration: 6, copy: 'Una artesana enseña la taza y vemos cómo pinta las ondas. Montaje con fotos generadas por IA.', closing: 'Hecha a mano', color: '#f5e8d4', ink: '#3e241a' },
+  { file: 'avatar', format: 'Avatar', title: '¿Azul o coral?', duration: 6, copy: 'Un personaje ilustrado saluda, bebe un sorbo y cambia el color de la taza.', closing: 'Tú eliges', color: '#ffbb8e', ink: '#2a1525' },
+];
+const variants = [
+  { file: 'pieza', name: 'Colección', title: clips[0].title, copy: clips[0].copy, closing: clips[0].closing },
+  { file: 'azul', name: 'Azul en 3D', title: 'Una pausa', copy: 'La taza gira para mostrar el dibujo de ondas azules. El plano se acerca al esmalte.', closing: 'Ondas en azul' },
+  { file: 'coral', name: 'Coral en 3D', title: 'A tu aire', copy: 'La cámara sube por encima de la taza de rayas coral y vuelve a mostrarla de perfil.', closing: 'Rayas en coral' },
+];
+---
+<Switcher name="anuncio" label="Versión del vídeo" options={clips.map(clip => clip.format)}>
+  {clips.map((clip, index) => (
+    <div class="film" data-clip={clip.file} style={`--paper:${clip.color};--ink:${clip.ink}`}>
+      <div class="screen">
+        <video
+          aria-label={`Anuncio de ejemplo · ${clip.format}`}
+          aria-describedby={`texto-${clip.file}`}
+          width="540" height="960" controls muted playsinline preload="none"
+          poster={`/demos/${clip.file}-poster.webp`}
+        >
+          <source type="video/mp4" src={`/demos/${clip.file}.mp4`} />
+          <source type="video/webm" src={`/demos/${clip.file}.webm`} />
+        </video>
+        <a class="fallback" hidden href={`/demos/${clip.file}.mp4`}>Abrir vídeo</a>
+        <button type="button" class="play" hidden aria-label={`Reproducir anuncio · ${clip.format}`}>
+          <svg width="26" height="26" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M6 3.5v17l15-8.5Z"/></svg>
+        </button>
+      </div>
+      <div class="notes">
+        <p class="duration">{clip.duration} s · Sin sonido</p>
+        <div id={`texto-${clip.file}`} aria-live="polite">
+          <strong>{clip.title}</strong>
+          <p class="script">{clip.copy}</p>
+          <p class="closing">Cierre · «{clip.closing}»</p>
+        </div>
+        {index === 0 && <label>
+          <select aria-label="Versión del anuncio de producto">
+            {variants.map(variant => <option value={variant.file} data-copy={variant.copy} data-title={variant.title} data-closing={variant.closing}>{variant.name}</option>)}
+          </select>
+          <Icon name="chevron-down" size={16}/>
+        </label>}
+      </div>
+    </div>
+  ))}
+</Switcher>
+<script>
+  for (const film of document.querySelectorAll<HTMLElement>('.film')) {
+    const video = film.querySelector('video')!;
+    const play = film.querySelector<HTMLButtonElement>('.play')!;
+    const selector = film.querySelector('select');
+    function showPoster() {
+      film.querySelector<HTMLAnchorElement>('.fallback')!.hidden = true;
+      video.controls = false;
+      play.hidden = false;
+    }
+    showPoster();
+    play.onclick = async () => {
+      play.hidden = true;
+      video.controls = true;
+      video.focus({ preventScroll: true });
+      try {
+        await video.play();
+      } catch {
+        if (video.error) {
+          film.querySelector<HTMLAnchorElement>('.fallback')!.hidden = false;
+        } else showPoster();
+      }
+    };
+    video.onended = () => {
+      const wasFocused = document.activeElement === video;
+      showPoster();
+      if (wasFocused) play.focus({ preventScroll: true });
+    };
+    if (selector) {
+      selector.onchange = () => {
+        video.pause();
+        const option = selector.selectedOptions[0];
+        const path = '/demos/' + option.value;
+        video.poster = path + '-poster.webp';
+        video.querySelectorAll('source').forEach(source => {
+          source.src = path + (source.type === 'video/mp4' ? '.mp4' : '.webm');
+        });
+        film.querySelector<HTMLAnchorElement>('.fallback')!.href = path + '.mp4';
+        video.load();
+        showPoster();
+        film.querySelector('strong')!.textContent = option.dataset.title!;
+        film.querySelector('.script')!.textContent = option.dataset.copy!;
+        film.querySelector('.closing')!.textContent = 'Cierre · «' + option.dataset.closing + '»';
+      };
+    }
+  }
+</script>
+<style>
+  .film { --view-layout: grid; grid-template-columns: auto 1fr; align-items: center; gap: 5cqi; background: var(--paper); color: var(--ink); padding: 3cqi 4cqi 3cqi 3cqi; border-radius: 1.15rem; }
+  .screen { position: relative; width: clamp(157px, 39cqi, 204px); aspect-ratio: 9/16; border-radius: 1rem; justify-self: center; background: #171717; box-shadow: 0 8px 18px #12092733; }
+  video { width: 100%; height: 100%; position: absolute; inset: 0; border-radius: inherit; border: 3px solid #18161e; }
+  .fallback { position: absolute; inset: 40% .75rem auto; border-radius: 2rem; background: white; color: #141414; text-align: center; padding: .8rem; }
+  .play { position: absolute; inset: 0; margin: auto; display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%; color: #141414; background: #fffffff2; box-shadow: 0 2px 18px #12092740; }
+  [data-clip="avatar"] .play, [data-clip="taller"] .play { top: 37%; }
+  .play:hover { background: var(--color-lime); }
+  .notes { font-size: .9rem; line-height: 1.45; }
+  .duration { font-size: .8rem; font-weight: 700; }
+  strong { display: block; font: italic 400 clamp(2.4rem,9cqi,3.8rem)/.95 var(--font-editorial); margin-block: .85rem; letter-spacing: -.025em; text-wrap: balance; }
+  .closing { margin-top: .8rem; padding-top: .75rem; border-top: 1px solid currentColor; font-weight: 700; font-size: .82rem; }
+  label { position: relative; display: flex; align-items: center; max-width: 13rem; margin-top: 1rem; }
+  select { min-height: 44px; padding: 0 2.15rem 0 .95rem; appearance: none; width: 100%; cursor: pointer; border-radius: 2rem; background: #fff5db; color: #132d6d; font-weight: 700; }
+  label :global(svg) { position: absolute; right: .8rem; color: #132d6d; pointer-events: none; }
+  @container (max-width: 410px) {
+    .film { grid-template-columns: 1fr; gap: .85rem; padding: .95rem; }
+    .screen { width: min(185px, 100%); }
+    strong { font-size: 1.9rem; margin-block: .4rem; }
+    .notes { font-size: .85rem; }
+    .closing { margin-top: .5rem; padding-top: .4rem; }
+  }
+</style>

@@ -1,0 +1,53 @@
+---
+import Icon from '@components/ui/Icon.astro';
+import ServiceArt from '@components/ui/ServiceArt.astro';
+import { services } from '@data/services';
+---
+<section class="directory" id="servicios" aria-labelledby="agency-services">
+  <div class="container-main">
+    <div class="heading">
+      <h2 id="agency-services">Nuestros <span class="text-serif">servicios</span></h2>
+      <a class="try" href="/#servicios">Probar las demos <Icon name="arrow-up-right" /></a>
+    </div>
+    <ul>
+      {Object.values(services).map(service => (
+        <li style={`--accent:${service.colorHex}`}>
+          <a href={service.href}>
+            <span class="art"><ServiceArt service={service.key} /></span>
+            <span class="name">{service.descriptor}</span>
+            <span class="brand">{service.name} <span>· {service.duration}</span></span>
+            <span class="arrow"><Icon name="arrow-up-right" size={23}/></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+<style>
+  .directory { padding-block: clamp(3.2rem, 6vw, 6rem); background: white; scroll-margin-top: 5rem; }
+  .heading, .try { display: flex; align-items: center; }
+  .heading { flex-wrap: wrap; justify-content: space-between; gap: .6rem; margin-bottom: 1.65rem; }
+  h2 { font-size: clamp(2.2rem, 4.7vw, 4.5rem); letter-spacing: -.055em; }
+  h2 span { color: #5c3de0; font-size: 1.11em; }
+  .try { gap: .4rem; min-height: 44px; font-size: 1rem; text-decoration: underline; text-underline-offset: .3em; font-weight: 700; }
+  ul { display: grid; }
+  li { border-top: 1px solid #cccac8; }
+  li a { display: grid; align-items: center; grid-template: "art name arrow" auto "art brand arrow" auto / auto 1fr auto; gap: .25rem .8rem; height: 100%; padding: 1.2rem .2rem; }
+  .art { width: clamp(3.25rem, 8vw, 5rem); grid-area: art; }
+  .name { grid-area: name; font-size: clamp(1.05rem, 1.5vw, 1.5rem); font-weight: 700; line-height: 1.18; letter-spacing: -.035em; }
+  .brand { grid-area: brand; font-size: .86rem; color: #515053; font-weight: 600; }
+  .brand span { white-space: nowrap; }
+  .arrow { grid-area: arrow; }
+  @media (min-width: 970px) {
+    ul { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    li { border-block: 1px solid #cecdcc; }
+    .brand { min-height: 2.8em; line-height: 1.4; }
+    li + li { border-left: 1px solid #cecdcc; }
+    li a { grid-template: "art arrow" auto "name name" 1fr "brand brand" auto / 1fr auto; align-items: start; padding: 1.5rem clamp(1rem, 1.6vw, 1.6rem); gap: .75rem 0; }
+  }
+  li a:is(:hover, :focus-visible) { background: color-mix(in srgb, var(--accent) 15%, white); }
+  @media (prefers-reduced-motion: no-preference) {
+    li a, .art { transition: background-color .18s, transform .2s ease-out; }
+    li a:is(:hover, :focus-visible) .art { transform: rotate(-7deg) scale(1.08); }
+  }
+</style>

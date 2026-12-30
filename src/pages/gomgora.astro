@@ -1,44 +1,20 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
 import Breadcrumbs from '@components/common/Breadcrumbs.astro';
-import SectionHeading from '@components/ui/SectionHeading.astro';
+import { Image } from 'astro:assets';
+import AgencyPrinciples from '@components/sections/AgencyPrinciples.astro';
+import AgencyServices from '@components/sections/AgencyServices.astro';
 import Button from '@components/ui/Button.astro';
 import CtaFinal from '@components/sections/CtaFinal.astro';
 import Icon from '@components/ui/Icon.astro';
+import StudioFace from '@components/ui/StudioFace.astro';
 import { siteConfig } from '@config/site';
-import { services } from '@data/services';
+import studio from '../assets/gomgora-alcala.webp';
 
-const title = 'Gomgora: agencia de marketing digital en Sevilla';
-const description =
-  'Gomgora es una agencia de marketing digital en Sevilla que trabaja con negocios locales y empresas: estrategia, web, contenido, SEO local y vídeos para que la presencia digital empuje en una sola dirección.';
-
-const values = [
-  {
-    title: 'Cercanía real',
-    description: 'Sevilla y provincia, también a distancia cuando el proyecto lo permite. Proximidad útil, no postureo.',
-  },
-  {
-    title: 'Trabajo verificable',
-    description: 'Cifras con contexto, casos autorizados, capturas reales. Sin testimonios inventados ni datos de relleno.',
-  },
-  {
-    title: 'Decisiones con información',
-    description: 'Recomendamos después de revisar. No empezamos por redes si la oferta no está clara, ni por publicidad si la página no está lista.',
-  },
-  {
-    title: 'Tecnología sin exceso',
-    description: 'Astro, TypeScript y contenido local para webs corporativas. WooCommerce cuando la tienda lo necesita. Nada más.',
-  },
-];
-
-const commitments = [
-  'No compramos reseñas ni seguidores.',
-  'No fabricamos testimonios con actores o avatares.',
-  'No garantizamos primeras posiciones, contactos o ventas.',
-  'No añadimos palabras clave al nombre comercial de forma artificial.',
-  'No inventamos urgencia ni escasez.',
-  'No publicamos contenido como si fuera de un cliente real sin serlo.',
-];
+const title = 'Sobre Gomgora | Diseño web y marketing en Sevilla';
+const studioAlt = 'Ilustración de dos personas diseñando una web junto a una ventana con vistas al castillo de Alcalá de Guadaíra.';
+const ogImage = { src: studio.src, width: studio.width, height: studio.height, type: 'image/webp', alt: studioAlt };
+const description = 'Conoce al equipo de Gomgora. Trabajamos desde Alcalá de Guadaíra con negocios que necesitan una web, una tienda o ayuda con su marketing digital.';
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -52,427 +28,110 @@ const jsonLd = {
     url: siteConfig.url,
     email: siteConfig.email,
     telephone: siteConfig.phones[0],
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: siteConfig.address.street,
-      postalCode: siteConfig.address.postalCode,
-      addressLocality: siteConfig.address.city,
-      addressRegion: siteConfig.address.province,
-      addressCountry: 'ES',
-    },
+    address: siteConfig.postalAddress,
     foundingDate: String(siteConfig.foundedYear),
   },
 };
 ---
 
-<BaseLayout
-  title={title}
-  description={description}
-  pageType="about"
-  jsonLd={jsonLd}
->
-  <section class="about-hero section-spacing">
-    <div class="container-main">
-      <Breadcrumbs items={[{ label: 'Inicio', href: '/' }, { label: 'Gomgora' }]} />
-      <div class="about-hero-content">
-        <p class="eyebrow">La agencia</p>
-        <h1 class="about-hero-title">
-          Una agencia de Sevilla <span class="text-serif">pensada</span> para negocios reales.
-        </h1>
-        <p class="about-hero-desc">
-          Trabajamos con negocios locales, comercios, profesionales y empresas que necesitan una presencia digital que empuje en la misma dirección. Sin paquetes idénticos, sin tácticas que comprometan la confianza.
-        </p>
+<BaseLayout title={title} description={description} pageType="about" jsonLd={jsonLd} ogImage={ogImage}>
+  <section class="about container-main">
+    <div class="intro">
+      <Breadcrumbs items={[{ label: 'Inicio', href: '/' }, { label: 'Nosotros' }]} />
+      <h1>Somos <span class="text-serif">Gomgora<span>.</span></span></h1>
+      <p>Un equipo de diseño web y marketing digital en <strong>{siteConfig.address}.</strong> Ayudamos a negocios locales a contar qué hacen y a llegar a sus clientes.</p>
+      <div class="actions">
+        <Button href="#servicios" iconName="arrow-right">Ver servicios</Button>
+        <a class="method-link" href="/metodo/">Cómo trabajamos <Icon name="arrow-up-right" size={18}/></a>
+      </div>
+    </div>
+    <div class="poster">
+      <Image src={studio} widths={[440, 720, 1000, 1400]} sizes="(min-width: 1440px) 705px, (min-width: 850px) 49vw, 92vw"
+        format="webp" quality={82} loading="eager" fetchpriority="high"
+        alt={studioAlt}/>
+      <svg class="orange" viewBox={`0 0 ${studio.width} ${studio.height}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <g transform="translate(730 823) rotate(-6) scale(1.43)">
+          <StudioFace expression="smile"/>
+        </g>
+      </svg>
+      <div class="seal">
+        <svg viewBox="0 0 160 160" fill="currentColor" aria-hidden="true">
+          <polygon points={Array.from({ length: 48 }, (_, i) => {
+            const r = i % 2 ? 72 : 80;
+            return `${80 + r * Math.cos(i * Math.PI / 24)},${80 + r * Math.sin(i * Math.PI / 24)}`;
+          }).join(' ')}/>
+          <circle cx="80" cy="80" r="63" stroke="#151515" stroke-width="1.7" fill="none"/>
+          <path d="M37 67h12m62 0h12M74 122h12m-6-6v12" fill="none" stroke="#151515" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+        <span>Desde</span><strong>{siteConfig.foundedYear}</strong>
       </div>
     </div>
   </section>
-
-  <section class="about-story section-spacing" aria-labelledby="story-title">
-    <div class="container-main about-story-inner">
-      <div class="about-story-content">
-        <SectionHeading
-          eyebrow="Quiénes somos"
-          title="Estrategia, diseño y contenido al servicio del negocio."
-          serifAccent="al servicio"
-          as="h2"
-          description="Gomgora nació para resolver un problema que veíamos repetido en los negocios locales: canales trabajando por separado, mensajes descoordinados, oportunidades perdidas entre web, Google y redes."
-        />
-        <p class="about-story-text">
-          Hoy organizamos la presencia digital de cada cliente alrededor de cinco soluciones, con un método común y un compromiso con la transparencia. Decimos lo que podemos prometer y lo que no.
-        </p>
-        <p class="about-story-text">
-          El equipo combina estrategia, diseño, desarrollo y producción audiovisual. La tecnología se elige según el problema: Astro y TypeScript para webs corporativas, WooCommerce cuando la tienda lo requiere.
-        </p>
-        <div class="about-hero-cta">
-          <Button href="/metodo/" variant="primary" size="md">Ver cómo trabajamos</Button>
-          <Button href="/soluciones/" variant="secondary" size="md">Conocer las soluciones</Button>
-        </div>
+  <section class="story" aria-labelledby="story-title">
+    <div class="container-main story-grid">
+      <div class="story-head">
+        <p class="eyebrow">Nuestra historia</p>
+        <h2 id="story-title">Una tienda,<br/> <span class="text-serif">tres horarios.</span></h2>
       </div>
-      <aside class="about-stats" aria-label="Datos de la agencia">
-        <div class="about-stat">
-          <span class="about-stat-number text-serif">5</span>
-          <p>soluciones coordinadas en torno a un mismo método</p>
-        </div>
-        <div class="about-stat">
-          <span class="about-stat-number text-serif">12</span>
-          <p>meses de acompañamiento en planes anuales como Pulso y Territorio</p>
-        </div>
-        <div class="about-stat">
-          <span class="about-stat-number text-serif">90</span>
-          <p>días de optimización incluidos en Impulso y Escala</p>
-        </div>
-        <div class="about-stat">
-          <span class="about-stat-number text-serif">0</span>
-          <p>reseñas compradas, seguidores falsos o testimonios inventados</p>
-        </div>
-      </aside>
-    </div>
-  </section>
-
-  <section class="about-values section-spacing" aria-labelledby="values-title">
-    <div class="container-main">
-      <SectionHeading
-        eyebrow="Cómo trabajamos"
-        title="Cuatro principios que se aplican a cada proyecto."
-        serifAccent="cada proyecto"
-        as="h2"
-        description="No son eslóganes. Son los criterios que aparecen en cada decisión de alcance, propuesta y entrega."
-      />
-      <div class="values-grid">
-        {values.map((value, index) => (
-          <article class="value-card">
-            <span class="value-number">{String(index + 1).padStart(2, '0')}</span>
-            <h3 class="value-title">{value.title}</h3>
-            <p class="value-desc">{value.description}</p>
-          </article>
-        ))}
+      <div class="story-copy">
+        <p>Imagina que buscas una tienda. Su web dice que abre por la tarde, Google la da por cerrada y en Instagram aparece el horario del verano pasado. ¿Harías el viaje?</p>
+        <p>Gomgora nació al ver cómo problemas así se repetían en los negocios de nuestro entorno. Por eso trabajamos juntos en la estrategia, el diseño, la programación y los contenidos de cada proyecto.</p>
+        <p>En Sevilla y su provincia podemos acercarnos a tu local, conocer cómo trabajas y preparar fotos o vídeos allí mismo. También colaboramos a distancia cuando el proyecto lo permite.</p>
       </div>
     </div>
   </section>
-
-  <section class="about-commitment section-spacing" aria-labelledby="commitment-title">
-    <div class="container-main about-commitment-inner">
-      <SectionHeading
-        eyebrow="Lo que Gomgora no va a hacer"
-        title="Líneas rojas que también forman parte del método."
-        serifAccent="rojas"
-        as="h2"
-        description="Tan importante como lo que prometemos es lo que dejamos de prometer. Estos compromisos aparecen en cada propuesta."
-      />
-      <ul class="commitment-list">
-        {commitments.map((item) => (
-          <li>
-            <Icon name="close" size={18} />
-            <span>{item}</span>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
-
-  <section class="about-area section-spacing" aria-labelledby="area-title">
-    <div class="container-main about-area-inner">
-      <SectionHeading
-        eyebrow="Dónde trabajamos"
-        title="Sevilla, su provincia y proyectos a distancia."
-        serifAccent="a distancia"
-        as="h2"
-        description="El área principal es Sevilla y provincia, donde la proximidad ayuda cuando el proyecto necesita conocer el local, realizar sesiones o coordinar campañas geolocalizadas. También colaboramos a distancia con empresas de otras zonas cuando la forma de trabajo encaja."
-      />
-      <div class="about-area-card">
-        <Icon name="map-pin" size={28} />
-        <div>
-          <p class="about-area-title">Zona principal</p>
-          <p class="about-area-desc">{siteConfig.workingArea} · {siteConfig.address.city}, {siteConfig.address.province}</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="about-services section-spacing" aria-labelledby="about-services-title">
-    <div class="container-main">
-      <SectionHeading
-        eyebrow="Las soluciones Gomgora"
-        title="Cinco puntos de partida para empezar a trabajar juntos."
-        serifAccent="trabajar juntos"
-        as="h2"
-        description="Cada solución aplica el mismo método desde un alcance distinto. Combinables por fases cuando las dependencias son reales."
-      />
-      <div class="about-services-grid">
-        {Object.values(services).map((service) => (
-          <a href={service.href} class="about-service-card" style={`--sc:${service.colorHex}`}>
-            <span class="about-service-dot" aria-hidden="true"></span>
-            <div>
-              <h3 class="about-service-name">{service.name}</h3>
-              <p class="about-service-descriptor">{service.descriptor}</p>
-            </div>
-            <Icon name="arrow-up-right" size={18} />
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <CtaFinal
-    title="Si tu negocio necesita avanzar con criterio, hablamos."
-    description="Primera conversación sin compromiso. Sevilla y provincia, también a distancia."
-    ctaPrimary={{ label: 'Solicitar diagnóstico', href: '/contacto/' }}
-    ctaSecondary={{ label: 'Ver soluciones', href: '/soluciones/' }}
-  />
+  <AgencyPrinciples />
+  <AgencyServices />
+  <CtaFinal title="Cuéntanos qué haces." description="En una primera conversación vemos qué necesitas y por dónde empezar."
+    ctaPrimary={{ label: 'Hablar con Gomgora', href: '/contacto/' }}
+    ctaSecondary={{ label: 'Ver el método', href: '/metodo/' }} />
 </BaseLayout>
 
 <style>
-  .about-hero {
-    padding-block: clamp(3rem, 5vw, 4.5rem);
+  .about { display: grid; align-items: center; gap: 2rem; padding-block: 1.15rem 3.5rem; }
+  .intro :global(.breadcrumbs-link) { display: inline-flex; min-height: 44px; align-items: center; color: #58585d; }
+  h1 { font-size: clamp(4.5rem, 15vw, 7.7rem); letter-spacing: -.068em; line-height: .96; margin: 1rem 0 1.6rem; }
+  h1 .text-serif { display: block; font-size: 1.18em; color: #603fed; letter-spacing: -.028em; padding-bottom: .07em; }
+  h1 .text-serif span { color: #111; }
+  .intro p { color: #383538; font-size: clamp(1.05rem, 1.52vw, 1.36rem); line-height: 1.55; letter-spacing: -.015em; max-width: 40ch; }
+  .intro strong { color: var(--color-black); }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem 1.5rem; margin-top: 1.8rem; }
+  .method-link { display: inline-flex; min-height: 44px; align-items: center; gap: .3rem; font-size: .96rem; font-weight: 700; }
+  .method-link:hover { text-decoration: underline; text-underline-offset: .3em; }
+  .poster { position: relative; }
+  .poster img { width: 100%; height: auto; border-radius: clamp(1rem, 1.7vw, 1.65rem); }
+  /* La capa usa el mismo recorte centrado que la ilustración en tableta. */
+  .orange { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; --blush: #ffd372; }
+  .seal { position: absolute; bottom: -7%; left: -2%; width: clamp(88px, 22%, 162px); aspect-ratio: 1; display: grid; place-content: center; text-align: center; transform: rotate(-12deg); color: #121214; line-height: 1; container-type: inline-size; }
+  .seal svg { position: absolute; width: 100%; z-index: -1; color: var(--color-lime); filter: drop-shadow(1px 3px 0 #111); }
+  .seal span { font-size: 10cqi; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; }
+  .seal strong { font: italic 400 34cqi/1 var(--font-editorial); letter-spacing: -.045em; }
+  .story { background: #171618; color: white; padding-block: clamp(3.2rem, 7vw, 7rem); }
+  .story-grid { display: grid; gap: 1.9rem; }
+  .story-head p { color: #d8d6dd; margin-bottom: 1.35rem; }
+  h2 { font-size: clamp(3.15rem, 7.4vw, 7.1rem); line-height: .95; letter-spacing: -.065em; }
+  h2 span { color: var(--color-lime); font-size: 1.09em; }
+  .story-copy { max-width: 60ch; color: #dbdadd; line-height: 1.65; }
+  .story-copy p + p { margin-top: 1.15rem; }
+  .story-copy p:first-child { font-size: clamp(1.22rem, 1.8vw, 1.65rem); letter-spacing: -.024em; line-height: 1.44; color: #fff; }
+  @media (min-width: 850px) {
+    .about { padding-block: clamp(2.4rem, 4vw, 4rem) clamp(4.75rem, 6vw, 6.5rem); }
+    .about, .story-grid { grid-template-columns: minmax(0,.92fr) minmax(0,1.08fr); gap: 5vw; }
+    h1 { font-size: min(8.35vw, 7.6rem); margin-block: 1.55rem 2rem; }
+    .seal { left: -7%; bottom: -5%; }
   }
-
-  .about-hero-content {
-    margin-top: 1.5rem;
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
-    max-width: 920px;
+  @media (min-width: 660px) and (max-width: 849px) {
+    .about { grid-template-columns: minmax(0, .92fr) minmax(0, 1fr); gap: 1.8rem; }
+    h1 { font-size: 8.6vw; }
+    .poster img { aspect-ratio: 4/5; object-fit: cover; }
+    .intro p { font-size: 1rem; }
+    .actions { margin-top: 1.2rem; }
   }
-
-  .about-hero-title {
-    font-size: clamp(2.6rem, 6vw, 5rem);
-    line-height: 0.98;
-    margin: 0;
-  }
-
-  .about-hero-desc {
-    font-size: clamp(1.1rem, 1.4vw, 1.3rem);
-    line-height: 1.55;
-    color: var(--color-gray-medium);
-    max-width: 60ch;
-  }
-
-  .about-hero-cta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    margin-top: 1rem;
-  }
-
-  .about-story {
-    background: var(--color-white);
-  }
-
-  .about-story-inner {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 3rem;
-    align-items: start;
-  }
-
-  .about-story-text {
-    color: var(--color-gray-medium);
-    line-height: 1.65;
-    font-size: 1.05rem;
-    max-width: 60ch;
-  }
-
-  .about-stats {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1rem;
-  }
-
-  .about-stat {
-    padding: 1.5rem;
-    background: var(--color-off-white);
-    border-radius: var(--radius-large);
-    border: 1px solid rgba(17, 17, 17, 0.08);
-  }
-
-  .about-stat-number {
-    font-size: clamp(2.4rem, 4vw, 3.2rem);
-    color: var(--color-primary);
-    line-height: 1;
-    display: inline-block;
-    margin-bottom: 0.5rem;
-  }
-
-  .about-stat p {
-    font-size: 0.9rem;
-    color: var(--color-gray-medium);
-    line-height: 1.4;
-    margin: 0;
-  }
-
-  @media (min-width: 1000px) {
-    .about-story-inner {
-      grid-template-columns: 1.4fr 1fr;
-      gap: 4rem;
-    }
-  }
-
-  .values-grid {
-    margin-top: 2.5rem;
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 1rem;
-  }
-
-  .value-card {
-    padding: 1.75rem 1.5rem;
-    background: var(--color-white);
-    border: 1px solid rgba(17, 17, 17, 0.08);
-    border-radius: var(--radius-large);
-    display: flex;
-    flex-direction: column;
-    gap: 0.6rem;
-  }
-
-  .value-number {
-    font-family: var(--font-editorial);
-    font-size: 1.4rem;
-    color: var(--color-primary);
-    line-height: 1;
-  }
-
-  .value-title {
-    font-size: 1.2rem;
-    margin: 0;
-  }
-
-  .value-desc {
-    color: var(--color-gray-medium);
-    line-height: 1.55;
-    font-size: 0.95rem;
-    margin: 0;
-  }
-
-  @media (min-width: 800px) {
-    .values-grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-
-  .about-commitment {
-    background: var(--color-black);
-    color: var(--color-off-white);
-  }
-
-  .about-commitment-inner {
-    display: flex;
-    flex-direction: column;
-    gap: 2rem;
-  }
-
-  .commitment-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 0.6rem;
-  }
-
-  .commitment-list li {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.75rem;
-    padding: 0.85rem 1.1rem;
-    background: rgba(255, 255, 255, 0.05);
-    border-radius: var(--radius-medium);
-    color: rgba(255, 255, 255, 0.88);
-    line-height: 1.5;
-  }
-
-  .commitment-list svg {
-    color: var(--color-coral);
-    flex-shrink: 0;
-    margin-top: 0.2rem;
-  }
-
-  @media (min-width: 800px) {
-    .commitment-list {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-
-  .about-area-card {
-    display: inline-flex;
-    align-items: center;
-    gap: 1.25rem;
-    padding: 1.5rem 1.75rem;
-    background: var(--color-white);
-    border: 1px solid rgba(17, 17, 17, 0.08);
-    border-radius: var(--radius-large);
-  }
-
-  .about-area-card svg {
-    color: var(--color-primary);
-  }
-
-  .about-area-title {
-    font-weight: 650;
-    margin: 0;
-  }
-
-  .about-area-desc {
-    font-size: 0.9rem;
-    color: var(--color-gray-medium);
-    margin: 0.15rem 0 0;
-  }
-
-  .about-services-grid {
-    margin-top: 2.5rem;
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 1rem;
-  }
-
-  .about-service-card {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    padding: 1.25rem 1.5rem;
-    background: var(--color-white);
-    border: 1px solid rgba(17, 17, 17, 0.08);
-    border-radius: var(--radius-large);
-    color: var(--color-black);
-    transition: border-color 220ms ease, transform 220ms ease;
-  }
-
-  .about-service-card:hover {
-    border-color: var(--sc);
-    transform: translateY(-2px);
-  }
-
-  .about-service-dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: var(--sc);
-    flex-shrink: 0;
-  }
-
-  .about-service-name {
-    font-size: 1.05rem;
-    margin: 0;
-  }
-
-  .about-service-descriptor {
-    font-size: 0.85rem;
-    color: var(--color-gray-medium);
-    margin: 0.15rem 0 0;
-  }
-
-  .about-service-card > svg {
-    margin-left: auto;
-    color: var(--sc);
-  }
-
-  @media (min-width: 800px) {
-    .about-services-grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-
-  @media (min-width: 1100px) {
-    .about-services-grid {
-      grid-template-columns: repeat(3, 1fr);
-    }
+  @media (max-width: 480px) {
+    .about { gap: 1.5rem; padding-top: .55rem; }
+    h1 { font-size: 17.4vw; }
+    .actions { gap: .3rem 1rem; margin-top: 1.35rem; }
+    .method-link { font-size: .88rem; }
+    .actions :global(.btn) { font-size: .9rem; padding-inline: 1.05rem; }
   }
 </style>

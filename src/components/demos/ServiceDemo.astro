@@ -1,0 +1,47 @@
+---
+import type { ServiceKey } from '@data/services';
+import MapDemo from './MapDemo.astro';
+import ShopDemo from './ShopDemo.astro';
+import SocialDemo from './SocialDemo.astro';
+import VideoDemo from './VideoDemo.astro';
+import WebDemo from './WebDemo.astro';
+
+interface Props { service: ServiceKey }
+const { service } = Astro.props;
+const examples = {
+  impulso: [WebDemo, 'Del boceto a la web'],
+  escala: [ShopDemo, 'Elige tu taza y prueba el carrito'],
+  pulso: [SocialDemo, 'Elige un día de publicación'],
+  territorio: [MapDemo, 'Descubre el taller en el mapa'],
+  escena: [VideoDemo, 'Un producto, tres estilos'],
+} as const;
+const [Example, instruction] = examples[service];
+---
+<div class="demo" data-demo={service} role="group" aria-label={instruction}>
+  <div class="caption"><span></span>Ejemplo ficticio · Imágenes con IA</div>
+  <p class="instruction">{instruction}</p>
+  <noscript>Activa JavaScript para usar todos los controles del ejemplo.</noscript>
+  <Example />
+</div>
+<style>
+  .demo {
+    container-type: inline-size;
+    width: 100%;
+    max-width: 640px;
+    min-width: 0;
+    justify-self: center;
+    padding: clamp(.85rem, 2vw, 1.65rem);
+    background: white;
+    color: #151515;
+    border-radius: clamp(1.25rem, 2.4vw, 2rem);
+    box-shadow: 0 1.25rem 3.5rem #18133414, 0 4px var(--sc);
+    line-height: 1.4;
+    scroll-margin-top: 6rem;
+  }
+  .caption { display: flex; align-items: center; gap: .5rem; color: #57545c; font-size: .75rem; font-weight: 600; }
+  .caption span { flex-shrink: 0; width: .65rem; height: .65rem; border-radius: 50%; background: var(--sc); }
+  .instruction { font-size: clamp(1.15rem, 4.7cqi, 1.65rem); font-weight: 700; letter-spacing: -.04em; line-height: 1.16; margin: .35rem 0 1rem; }
+  .demo :global(:is(input, button, video, select, summary)) { scroll-margin-block: 6rem; }
+  .demo :global([hidden]) { display: none; }
+  .demo :global(:focus-visible) { outline: 3px solid #5938d1; outline-offset: 3px; }
+</style>

@@ -1,6 +1,6 @@
 # Formulario de contacto — Documentación operativa
 
-> Servicio de recepción del formulario de `/contacto/`. Última revisión: enero de 2026.
+> Formulario de `/contacto/`. Interfaz revisada en diciembre de 2026. Las condiciones del proveedor y la entrega real no se han vuelto a verificar en esta revisión.
 
 ## Servicio utilizado
 
@@ -11,7 +11,7 @@
 - Destinatario: `hola@gomgora.com`
 - Asunto por defecto: `Nuevo contacto desde GOMGORA: [nombre] — [empresa]`
 - Remitente: `noreply@gomgora.com` (ver dominio en Formspree)
-- Reply-To: correo del cliente que envía el formulario
+- Si se elige teléfono, la solicitud prescinde del correo del visitante. Para responder, consultar el campo `telefono`.
 
 ## Arquitectura
 
@@ -33,10 +33,21 @@ El frontend sigue siendo **100% estático** servido con nginx. No hay backend.
 
 ### Archivos relevantes
 
-- `src/data/contact.ts` — exporta `formspreeEndpoint` y `contactInfo.formspreeEndpoint`.
-- `src/pages/contacto.astro` — formulario con honeypot, validación de tiempo mínimo, rate limit cliente, envío AJAX.
+- `src/data/contact.ts` — datos de contacto, destino del formulario y preguntas por servicio.
+- `src/pages/contacto.astro` — cabecera, canales directos y datos estructurados.
+- `src/components/sections/ContactForm.astro` — opciones ilustradas, grupos de preguntas, canal de respuesta y consentimiento.
+- `src/components/ui/ContactPhone.astro` — teléfono ilustrado que adopta el color del servicio.
+- `src/utils/contactForm.ts` — selección inicial, validación, medidas antispam, envío y mensajes de estado.
 - `.env.example` — variable de entorno documentada.
 - `src/pages/politica-privacidad.astro` — menciona a Formspree como encargado del tratamiento.
+
+## Datos de la consulta
+
+Las fichas enlazan con `?solucion=impulso`, `escala`, `pulso`, `territorio` o `escena`. Si el parámetro falta o se desconoce, el formulario muestra las preguntas generales y deja la elección abierta. «Aún no lo sé» permite enviar una consulta general con `solucion=no_definido`.
+
+Cada grupo tiene dos preguntas obligatorias, `situacion` y `objetivo`, cuyas respuestas se envían como texto legible. `mensaje` y `empresa` son opcionales. Se solicitan el nombre, el consentimiento y un único dato de contacto según `canal`, bien `correo` o bien `telefono`.
+
+Al cambiar de servicio, el navegador conserva lo escrito en los controles de la página. Los grupos inactivos quedan deshabilitados y fuera del envío. Tras una respuesta satisfactoria se vacían todos los campos. Sin JavaScript se mantienen el selector, las preguntas generales, el correo y la validación HTML nativa.
 
 ## Anti-spam implementado
 
@@ -100,14 +111,11 @@ Si en el futuro se quiere migrar a otro servicio (Resend, Mailgun, endpoint prop
 4. Actualizar este documento.
 5. Redesplegar.
 
-## Pruebas a realizar tras cualquier cambio
+## Pruebas
 
-- Envío real desde `/contacto/` con todos los campos → llega a `hola@gomgora.com`.
-- Verificar que `Reply-To` en el correo recibido es el correo del cliente.
-- Verificar que el campo honeypot se ignora aunque esté relleno.
-- Verificar que enviar antes de 3 s se bloquea.
-- Verificar que tras un envío el botón se deshabilita 30 s.
-- Verificar navegación por teclado y mensajes `aria-live`.
+Ejecutar `npm run qa`. Para revisar solo la interacción de Contacto sobre el build existente, usar `npm run qa:a11y -- --grep 'Contacto ·'`. Playwright sustituye el destino por una ruta local interceptada y simula error, reintento y éxito. Comprueba con datos ficticios que el honeypot bloquea el intento y que la petición solo contiene el canal y el grupo elegidos.
+
+La entrega real y el comportamiento de `Reply-To` requieren una prueba independiente autorizada con el proveedor. En ese caso, verificar una consulta por correo y otra solo por teléfono.
 
 ## Limitaciones conocidas
 

@@ -1,141 +1,68 @@
 ---
-import BaseLayout from '@layouts/BaseLayout.astro';
-import Breadcrumbs from '@components/common/Breadcrumbs.astro';
-import { siteConfig } from '@config/site';
+import { legalAddress, siteConfig } from '@config/site';
+import LegalLayout from '@layouts/LegalLayout.astro';
 
-const title = 'Aviso legal | Gomgora';
-const description = 'Aviso legal e información general del sitio web de Gomgora Marketing Online, S.L.';
-
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${siteConfig.url}/` },
-    { '@type': 'ListItem', position: 2, name: 'Aviso legal', item: `${siteConfig.url}/aviso-legal/` },
-  ],
-};
+const contents = {
+  'titular': 'Datos de la empresa',
+  'uso': 'Uso de esta web',
+  'propiedad': 'Propiedad intelectual',
+  'responsabilidad': 'Responsabilidad',
+  'enlaces': 'Enlaces a otras webs',
+  'legislacion': 'Ley y jurisdicción',
+  'contacto': 'Contacto',
+} as const;
 ---
-
-<BaseLayout
-  title={title}
-  description={description}
-  pageType="legal"
-  jsonLd={jsonLd}
+<LegalLayout
+  documentType="notice"
+  description="Aviso legal e información general del sitio web de Gomgora Marketing Online, S.L."
+  intro="Consulta quién está detrás de esta web, las condiciones de uso y cómo contactar con nosotros."
+  contents={contents}
 >
-  <section class="legal section-spacing">
-    <div class="container-main legal-inner">
-      <Breadcrumbs items={[{ label: 'Inicio', href: '/' }, { label: 'Aviso legal' }]} />
-      <header class="legal-header">
-        <p class="eyebrow">Aviso legal</p>
-        <h1>Aviso legal</h1>
-        <p class="legal-updated">Última revisión: enero de 2026</p>
-      </header>
-
-      <div class="legal-content">
-        <h2>1. Datos identificativos</h2>
-        <p>
-          En cumplimiento del artículo 10 de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y de Comercio Electrónico, se informa al usuario que el sitio web <strong>{siteConfig.url}</strong> es titularidad de:
-        </p>
-        <ul>
-          <li><strong>Denominación social:</strong> {siteConfig.legalName}</li>
-          <li><strong>CIF:</strong> {siteConfig.taxId}</li>
-          <li><strong>Domicilio:</strong> {siteConfig.address.street}, {siteConfig.address.postalCode} {siteConfig.address.city}, {siteConfig.address.province}, {siteConfig.address.country}</li>
-          <li><strong>Correo electrónico:</strong> {siteConfig.legalEmail}</li>
-          <li><strong>Teléfono:</strong> {siteConfig.phones[0]}</li>
-        </ul>
-
-        <h2>2. Objeto y ámbito de aplicación</h2>
-        <p>
-          El presente aviso legal regula el acceso, la navegación y el uso de los contenidos publicados en este sitio web. La utilización del sitio web atribuye la condición de usuario y comporta la aceptación íntegra de todas las cláusulas contenidas en este aviso, en su versión publicada en cada momento.
-        </p>
-
-        <h2>3. Propiedad intelectual e industrial</h2>
-        <p>
-          Todos los contenidos del sitio web, incluyendo a título enunciativo pero no limitativo, textos, fotografías, gráficos, imágenes, vídeos, marcos sonoros, animaciones, software, ilustraciones, diseño gráfico y código fuente, así como las marcas, nombres comerciales y signos distintivos en él incluidos, son propiedad de {siteConfig.legalName} o de los terceros que han autorizado su cesión.
-        </p>
-        <p>
-          La reproducción, distribución, comunicación pública, transformación o cualquier otra actividad similar o análoga queda expresamente prohibida sin la autorización previa y por escrito de {siteConfig.legalName}.
-        </p>
-
-        <h2>4. Régimen de responsabilidad</h2>
-        <p>
-          {siteConfig.legalName} no garantiza la disponibilidad ininterrumpida ni el funcionamiento correcto del sitio web. Tampoco puede garantizar la ausencia de virus u otros elementos lesivos introducidos por terceros. El usuario es responsable de la correcta utilización del sitio web.
-        </p>
-
-        <h2>5. Enlaces a sitios de terceros</h2>
-        <p>
-          El sitio web puede incluir enlaces a sitios web de terceros. {siteConfig.legalName} no se hace responsable del contenido ni de las prácticas de privacidad de dichos sitios. La inclusión de estos enlaces no implica ninguna asociación, fusión o participación con las entidades titulares.
-        </p>
-
-        <h2>6. Legislación aplicable y jurisdicción</h2>
-        <p>
-          Las presentes condiciones se rigen por la legislación española. Para la resolución de las controversias que pudieran derivarse de su interpretación o aplicación, las partes se someten a los Juzgados y Tribunales de Sevilla capital, salvo en los supuestos en los que la normativa procesal o de consumo aplicable fije otro fuero distinto.
-        </p>
-
-        <h2>7. Contacto</h2>
-        <p>
-          Para cualquier consulta relacionada con este aviso legal puede dirigirse a {siteConfig.legalEmail}.
-        </p>
-        <p class="legal-note">
-          Este texto tiene carácter informativo. Se recomienda su revisión por parte de un profesional jurídico para adaptarlo a la situación particular de la empresa.
-        </p>
-      </div>
-    </div>
+  <section>
+    <h2 id="titular" tabindex="-1">Datos identificativos</h2>
+    <p>
+      Estos son los datos de la sociedad titular de <strong>{siteConfig.url}</strong>.
+    </p>
+    <dl>
+      <div><dt>Denominación social</dt> <dd>{siteConfig.legalName}</dd></div>
+      <div><dt>CIF</dt> <dd>{siteConfig.taxId}</dd></div>
+      <div><dt>Domicilio</dt> <dd>{legalAddress}</dd></div>
+      <div><dt>Correo electrónico</dt> <dd><a href={`mailto:${siteConfig.legalEmail}`}>{siteConfig.legalEmail}</a></dd></div>
+      <div><dt>Teléfono</dt> <dd><a href={`tel:${siteConfig.phones[0].replace(/\s/g, '')}`}>{siteConfig.phones[0]}</a></dd></div>
+    </dl>
   </section>
-</BaseLayout>
 
-<style>
-  .legal {
-    padding-block: clamp(3rem, 5vw, 4.5rem);
-  }
+  <section>
+    <h2 id="uso" tabindex="-1">Objeto y ámbito de aplicación</h2>
+    <p>Este aviso legal regula el acceso a la web, la navegación y el uso de los contenidos publicados en ella.</p>
+    <p>Quien utiliza esta web adquiere la condición de usuario y acepta íntegramente todas las cláusulas de este aviso en la versión publicada en cada momento.</p>
+  </section>
 
-  .legal-inner {
-    max-width: 760px;
-  }
+  <section>
+    <h2 id="propiedad" tabindex="-1">Propiedad intelectual e industrial</h2>
+    <p>Los contenidos, las marcas, los nombres comerciales y los signos distintivos de esta web pertenecen a {siteConfig.legalName} o a terceros que han autorizado su cesión.</p>
+    <p>Los contenidos incluyen, entre otros, textos, fotografías, gráficos, imágenes, vídeos, marcos sonoros, animaciones, software, ilustraciones, diseño gráfico y código fuente.</p>
+    <p>Quedan expresamente prohibidas la reproducción, la distribución, la comunicación pública, la transformación y cualquier actividad similar sin la <strong>autorización previa y por escrito</strong> de {siteConfig.legalName}.</p>
+  </section>
 
-  .legal-header {
-    margin-block: 1.5rem 2.5rem;
-  }
+  <section>
+    <h2 id="responsabilidad" tabindex="-1">Régimen de responsabilidad</h2>
+    <p>{siteConfig.legalName} no garantiza la disponibilidad ininterrumpida ni el funcionamiento correcto del sitio web. Tampoco puede garantizar la ausencia de virus u otros elementos lesivos introducidos por terceros. El usuario es responsable de la correcta utilización del sitio web.</p>
+  </section>
 
-  .legal-header h1 {
-    font-size: clamp(2.4rem, 4vw, 3.5rem);
-    margin-block: 0.5rem 0;
-  }
+  <section>
+    <h2 id="enlaces" tabindex="-1">Enlaces a sitios de terceros</h2>
+    <p>El sitio web puede incluir enlaces a sitios web de terceros. {siteConfig.legalName} no se hace responsable del contenido ni de las prácticas de privacidad de dichos sitios. La inclusión de estos enlaces no implica ninguna asociación, fusión o participación con las entidades titulares.</p>
+  </section>
 
-  .legal-updated {
-    font-size: 0.85rem;
-    color: var(--color-gray-medium);
-    margin: 0;
-  }
+  <section>
+    <h2 id="legislacion" tabindex="-1">Legislación aplicable y jurisdicción</h2>
+    <p>Las presentes condiciones se rigen por la legislación española. Para la resolución de las controversias que pudieran derivarse de su interpretación o aplicación, las partes se someten a los Juzgados y Tribunales de Sevilla capital, salvo en los supuestos en los que la normativa procesal o de consumo aplicable fije otro fuero distinto.</p>
+  </section>
 
-  .legal-content h2 {
-    font-size: clamp(1.3rem, 2vw, 1.6rem);
-    margin: 2.5rem 0 0.75rem;
-  }
-
-  .legal-content p {
-    color: var(--color-gray-medium);
-    line-height: 1.65;
-    margin: 0 0 1rem;
-  }
-
-  .legal-content ul {
-    list-style: disc;
-    padding-left: 1.4rem;
-    color: var(--color-gray-medium);
-    line-height: 1.65;
-    margin: 0 0 1rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.3rem;
-  }
-
-  .legal-content strong {
-    color: var(--color-black);
-  }
-
-  .legal-note {
-    font-size: 0.85rem;
-    font-style: italic;
-  }
-</style>
+  <section>
+    <h2 id="contacto" tabindex="-1">Contacto</h2>
+    <p>Para cualquier consulta relacionada con este aviso legal puede escribirnos por correo electrónico.</p>
+    <a class="document-link" href={`mailto:${siteConfig.legalEmail}`}>{siteConfig.legalEmail}</a>
+  </section>
+</LegalLayout>

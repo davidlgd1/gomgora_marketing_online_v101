@@ -1,6 +1,7 @@
 ---
 import '@styles/global.css';
 import { siteConfig } from '@config/site';
+import type { SocialCopy } from '@data/social';
 import Header from '@components/common/Header.astro';
 import Footer from '@components/common/Footer.astro';
 import WhatsAppButton from '@components/common/WhatsAppButton.astro';
@@ -8,8 +9,9 @@ import WhatsAppButton from '@components/common/WhatsAppButton.astro';
 interface Props {
   title: string;
   description: string;
+  social?: SocialCopy;
   canonical?: string;
-  ogImage?: string;
+  ogImage?: { src: string; width: number; height: number; type: string; alt: string };
   ogType?: 'website' | 'article';
   noindex?: boolean;
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
@@ -17,14 +19,15 @@ interface Props {
   hideHeader?: boolean;
   hideFooter?: boolean;
   showWhatsapp?: boolean;
-  pageType?: 'home' | 'solutions' | 'service' | 'method' | 'about' | 'resources' | 'contact' | 'legal';
+  pageType?: 'home' | 'solutions' | 'service' | 'method' | 'about' | 'resources' | 'contact' | 'legal' | 'not-found';
 }
 
 const {
   title,
   description,
+  social,
   canonical,
-  ogImage,
+  ogImage = siteConfig.defaultOgImage,
   ogType = 'website',
   noindex = false,
   jsonLd,
@@ -37,8 +40,9 @@ const {
 
 const siteUrl = siteConfig.url;
 const canonicalUrl = canonical ?? new URL(Astro.url.pathname, siteUrl).toString();
-const ogImageUrl = ogImage ? new URL(ogImage, siteUrl).toString() : new URL(siteConfig.defaultOgImage, siteUrl).toString();
+const ogImageUrl = new URL(ogImage.src, siteUrl).toString();
 const fullTitle = title.includes(siteConfig.name) ? title : `${title} | ${siteConfig.name}`;
+const share = social ?? { title: fullTitle, description };
 const jsonLdArray = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 ---
 
@@ -49,26 +53,34 @@ const jsonLdArray = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#111111" />
     <meta name="color-scheme" content="light" />
+    <slot name="head" />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
 
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
 
-    <meta property="og:title" content={fullTitle} />
-    <meta property="og:description" content={description} />
+    <meta property="og:title" content={share.title} />
+    <meta property="og:description" content={share.description} />
     <meta property="og:type" content={ogType} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:type" content={ogImage.type} />
+    <meta property="og:image:width" content={String(ogImage.width)} />
+    <meta property="og:image:height" content={String(ogImage.height)} />
+    <meta property="og:image:alt" content={ogImage.alt} />
     <meta property="og:locale" content={siteConfig.locale} />
     <meta property="og:site_name" content={siteConfig.name} />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={fullTitle} />
-    <meta name="twitter:description" content={description} />
+    <meta name="twitter:title" content={share.title} />
+    <meta name="twitter:description" content={share.description} />
     <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="twitter:image:alt" content={ogImage.alt} />
 
-    <link rel="icon" href={siteConfig.favicon} type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" href={siteConfig.favicon} type="image/svg+xml" sizes="any" />
+    <link rel="apple-touch-icon" href={siteConfig.touchIcon} sizes="180x180" />
     <link rel="alternate" type="application/rss+xml" href={`${siteUrl}/feed.xml`} title={siteConfig.name} />
 
     <meta name="page-type" content={pageType} />
@@ -77,14 +89,14 @@ const jsonLdArray = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
       <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
     ))}
   </head>
-  <body class={`page-${pageType} ${bodyClass}`}>
+  <body id="arriba" class={`page-${pageType} ${bodyClass}`}>
     <a href="#main" class="skip-link">Saltar al contenido principal</a>
-    {!hideHeader && <Header />}
+    {!hideHeader && <Header>{showWhatsapp && <WhatsAppButton />}</Header>}
     <main id="main" class="main-content">
       <slot />
     </main>
     {!hideFooter && <Footer />}
-    {showWhatsapp && <WhatsAppButton />}
+    {hideHeader && showWhatsapp && <WhatsAppButton />}
   </body>
 </html>
 

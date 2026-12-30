@@ -1,0 +1,99 @@
+---
+import ServiceArt from '@components/ui/ServiceArt.astro';
+import { services } from '@data/services';
+
+interface Props {
+  name: string;
+  label: string;
+  options: string[];
+  initial?: number;
+}
+const { name, label, options, initial = 0 } = Astro.props;
+const menu = name === 'muestra' ? Object.values(services) : [];
+---
+<div class="switch" data-switch={name}>
+  <div class="choices" role="radiogroup" aria-label={label}>
+    {options.map((option, i) => (
+      <label>
+        <input type="radio" name={name} value={i} checked={initial === i} />
+        <span>
+          {menu[i] && <i style={`--accent:${menu[i].colorHex}`}><ServiceArt service={menu[i].key} /></i>}
+          {option}
+        </span>
+      </label>
+    ))}
+  </div>
+  <div class="views"><slot /></div>
+</div>
+
+<script>
+  // A hidden film must stop even when changing the outer service selector.
+  for (const group of document.querySelectorAll<HTMLElement>('[data-switch]')) {
+    group.addEventListener('change', event => {
+      if (!(event.target instanceof HTMLInputElement) || event.target.name !== group.dataset.switch) return;
+      group.querySelectorAll('video').forEach(video => video.pause());
+    });
+  }
+</script>
+
+<style>
+  .choices {
+    display: flex;
+    background: #eaeae7;
+    border-radius: 2rem;
+    padding: 4px;
+    gap: 2px;
+    margin-bottom: 1rem;
+    font-size: .88rem;
+    font-weight: 700;
+    color: #141414;
+  }
+  .choices label { position: relative; flex: 1; cursor: pointer; }
+  input { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+  span {
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    border-radius: 2rem;
+    line-height: 1.15;
+    text-align: center;
+    padding-inline: .2rem;
+  }
+  label:hover span { background: white; }
+  input:checked + span { background: #151515; color: white; }
+  input:focus-visible + span { outline: 3px solid #6840fa; outline-offset: 2px; }
+  .switch[data-switch="muestra"] > .choices {
+    max-width: 46rem;
+    margin: 0 auto clamp(1.15rem, 2.3vw, 2rem);
+    background: #2b2a2e; border: 1px solid #474649;
+    color: white;
+    font-size: clamp(.78rem, 2vw, 1rem);
+  }
+  [name="muestra"] + span { display: flex; align-items: center; justify-content: center; gap: .48rem; min-height: 52px; }
+  i { width: 40px; }
+  [name="muestra"]:focus-visible + span { outline-color: white; }
+  @media (max-width: 620px) {
+    [name="muestra"] + span { flex-direction: column; gap: .14rem; min-height: 62px; border-radius: 1.1rem; }
+    i { width: 34px; }
+    .switch[data-switch="muestra"] > .choices { border-radius: 1.35rem; }
+  }
+  [name="muestra"]:checked + span { color: #111; background: var(--color-lime); }
+  [name="muestra"]:not(:checked):hover + span { background: #505050; }
+  .views > :global(*) { display: none; }
+  .views { --view-layout: block; }
+  .switch:has(> .choices input[value="0"]:checked) > .views > :global(:nth-child(1)),
+  .switch:has(> .choices input[value="1"]:checked) > .views > :global(:nth-child(2)),
+  .switch:has(> .choices input[value="2"]:checked) > .views > :global(:nth-child(3)),
+  .switch:has(> .choices input[value="3"]:checked) > .views > :global(:nth-child(4)),
+  .switch:has(> .choices input[value="4"]:checked) > .views > :global(:nth-child(5)) {
+    display: var(--view-layout, block);
+  }
+  @supports not selector(:has(*)) {
+    .choices { display: none; }
+    .views > :global(*) { display: block; margin-block: 1rem; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .views > :global(*) { animation: enter .24s ease-out; }
+    @keyframes enter { from { opacity: .5; transform: translateY(4px); } }
+  }
+</style>

@@ -1,130 +1,419 @@
 ---
-import BaseLayout from '@layouts/BaseLayout.astro';
 import Breadcrumbs from '@components/common/Breadcrumbs.astro';
-import Button from '@components/ui/Button.astro';
-import CtaFinal from '@components/sections/CtaFinal.astro';
+import MethodScene from '@components/sections/MethodScene.astro';
+import GuideArt from '@components/ui/GuideArt.astro';
 import Icon from '@components/ui/Icon.astro';
+import StudioFace from '@components/ui/StudioFace.astro';
 import { siteConfig } from '@config/site';
+import { navigation } from '@data/navigation';
+import { guides } from '@data/resources';
+import { services } from '@data/services';
+import editorial from '@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2?url';
+import bold from '@fontsource/manrope/files/manrope-latin-700-normal.woff2?url';
+import BaseLayout from '@layouts/BaseLayout.astro';
 
-const title = 'Recursos y casos reales | Gomgora';
-const description =
-  'Recursos, guías y casos reales de Gomgora: marketing digital, web, SEO local, tiendas online y vídeos UGC para negocios locales y empresas.';
-
-const placeholderNotice =
-  'La sección de Recursos está reservada para publicar guías, casos reales autorizados y materiales verificados. Hasta contar con contenido aprobado, la ruta se mantiene como marcador y no se enlaza desde la navegación principal.';
-
+const title = 'Recursos y guías de marketing digital para tu negocio | Gomgora';
+const description = 'Cinco guías prácticas para preparar tu web, abrir una tienda online, organizar tus redes, revisar tu ficha de Google y planificar un vídeo.';
+const library = Object.values(services).map(service => ({ service, guide: guides[service.key] }));
+const crumbs = [{ label: 'Inicio', href: '/' }, { label: 'Recursos', href: '/recursos/' }];
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${siteConfig.url}/` },
-    { '@type': 'ListItem', position: 2, name: 'Recursos', item: `${siteConfig.url}/recursos/` },
-  ],
+  itemListElement: crumbs.map((crumb, index) => ({
+    '@type': 'ListItem', position: index + 1, name: crumb.label, item: siteConfig.url + crumb.href,
+  })),
 };
 ---
-
-<BaseLayout
-  title={title}
-  description={description}
-  pageType="resources"
-  jsonLd={jsonLd}
-  noindex
->
-  <section class="resources-hero section-spacing">
-    <div class="container-main">
-      <Breadcrumbs items={[{ label: 'Inicio', href: '/' }, { label: 'Recursos' }]} />
-      <div class="resources-hero-content">
-        <p class="eyebrow">Recursos Gomgora</p>
-        <h1 class="resources-hero-title">
-          Recursos útiles y casos reales <span class="text-serif">cuando los tengamos</span>.
-        </h1>
-        <p class="resources-hero-desc">
-          Esta sección está reservada para guías, casos verificados y materiales que aporten contexto a quien está decidiendo cómo trabajar su presencia digital. No se publica contenido de relleno ni testimonios sin autorización.
-        </p>
-      </div>
+<BaseLayout title={title} description={description} pageType="resources" jsonLd={jsonLd} noindex>
+  <Fragment slot="head">
+    {[bold, editorial].map(href => <link rel="preload" as="font" type="font/woff2" crossorigin="anonymous" href={href} />)}
+  </Fragment>
+  <section class="library container-main" id="guias" aria-labelledby="library-title" tabindex="-1">
+    <Breadcrumbs items={crumbs} />
+    <div class="headline">
+      <h1 id="library-title">Recursos para <span class="text-serif">tu negocio.</span></h1>
+      <span class="pencil"><GuideArt kind="pencil" /></span>
+      <p>Elige una guía, marca lo que ya tienes listo y guarda tu lista en PDF.</p>
     </div>
+    <nav aria-label="Guías prácticas">
+      <ul class="shelf">
+        {library.map(({ service, guide }) => (
+          <li style={`--accent:${service.colorHex}`}>
+            <a class="book" href={'#' + guide.id}>
+              <span class="rings" aria-hidden="true">{Array.from({ length: 8 }, () => <i />)}</span>
+              <span class="book-title">{guide.title}</span>
+              <span class="drawing"><GuideArt kind={service.key} /></span>
+              <span class="open-label">
+                <span data-label>Abrir guía</span>
+                <span data-tally></span>
+                <Icon name="arrow-up-right" size={23} strokeWidth={2} />
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
   </section>
 
-  <section class="resources-notice section-spacing">
-    <div class="container-main">
-      <div class="resources-notice-card">
-        <Icon name="sparkles" size={28} />
-        <div>
-          <h2>Próximamente</h2>
-          <p>{placeholderNotice}</p>
+  {library.map(({ service, guide }) => (
+    <article class="guide" id={guide.id} tabindex="-1" aria-labelledby={guide.id + '-title'} style={`--accent:${service.colorHex}`}>
+      <div class="sheet container-main">
+        <div class="context">
+          <div class="guide-head">
+            <a class="back" href="#guias"><Icon name="arrow-left" size={19} /> Todas las guías</a>
+            <span class="signature">{siteConfig.name} · Guías para tu negocio</span>
+            <h2 id={guide.id + '-title'}>{guide.title}</h2>
+          </div>
+          <div class="example">
+            <span><GuideArt kind={service.key} /></span>
+            <div>
+              <h3>Ejemplo ficticio de un taller de cerámica</h3>
+              <p>{guide.example}</p>
+            </div>
+          </div>
         </div>
-        <div class="resources-notice-cta">
-          <Button href="/contacto/" variant="primary" size="md">Solicitar diagnóstico</Button>
-          <Button href="/soluciones/" variant="secondary" size="md">Ver soluciones</Button>
+        <div class="tasks">
+          <div class="progress">
+            <div class="progress-row">
+              <h3>Tu lista de tareas</h3>
+              <div class="readout">
+                <span role="status" aria-atomic="true" data-count></span>
+                <svg class="stamp" viewBox="0 0 68 64" width="68" height="64" stroke="#111" stroke-width="3" stroke-linecap="round" fill="none" aria-hidden="true">
+                  <rect x="7" y="9" width="54" height="48" rx="14" fill="#111"/>
+                  <rect x="9" y="6" width="54" height="48" rx="14" fill="var(--color-lime)"/>
+                  <path d="M15 20q0-8 9-8h5" stroke="white" stroke-width="2.8"/>
+                  <g transform="translate(36 30)"><StudioFace expression="wink"/></g>
+                </svg>
+              </div>
+            </div>
+            <div class="track" aria-hidden="true"><span></span></div>
+          </div>
+          <ul>
+            {guide.tasks.map(({ title, detail }, index) => (
+              <li>
+                <label>
+                  <input type="checkbox" aria-labelledby={guide.id + '-task-' + index} aria-describedby={guide.id + '-detail-' + index} />
+                  <span>
+                    <strong id={guide.id + '-task-' + index}>{title}</strong>
+                    <span id={guide.id + '-detail-' + index}>{detail}</span>
+                  </span>
+                </label>
+              </li>
+            ))}
+          </ul>
+          <div class="tools">
+            <button type="button" class="action" data-print hidden>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6Z"/><path d="M17 11.5h1"/>
+              </svg>
+              Imprimir o guardar en PDF
+            </button>
+            <a class="back" href="#guias">Ver otras guías <Icon name="arrow-right" size={19} /></a>
+          </div>
+          <p class="hint">Las marcas se mantienen mientras tengas la página abierta. Para conservarlas, elige «Guardar como PDF» al imprimir.</p>
+        </div>
+        <a class="learn" href={service.href}>
+          Ver servicio · {service.descriptor}
+          <Icon name="arrow-up-right" size={20} />
+        </a>
+        <div class="notes">
+          <h3>Mis próximos pasos</h3>
+          <div></div><div></div><div></div>
         </div>
       </div>
+    </article>
+  ))}
+
+  <section class="workshop" aria-labelledby="workshop-title">
+    <div class="container-main practice">
+      <div>
+        <h2 id="workshop-title">Del papel <span class="text-serif">a la práctica.</span></h2>
+        <p>Prueba la tienda de un taller de cerámica, explora su calendario de redes o mira cómo se prepara un anuncio.</p>
+        <div class="links">
+          <a class="action" href={navigation.services.demos.href}>Probar las demos <Icon name="arrow-up-right" size={20} /></a>
+          <a class="more" href={navigation.services.compare.href}>{navigation.services.compare.label} <Icon name="arrow-right" size={18}/></a>
+        </div>
+      </div>
+      <figure>
+        <MethodScene phase={3} />
+        <figcaption>Taller de cerámica · Ejemplo ficticio con imágenes de IA</figcaption>
+      </figure>
     </div>
   </section>
-
-  <CtaFinal
-    title="Mientras tanto, la primera conversación sigue abierta."
-    description="Si quieres avanzar con tu proyecto digital, podemos empezar por una revisión de tu punto de partida."
-    ctaPrimary={{ label: 'Solicitar diagnóstico', href: '/contacto/' }}
-    ctaSecondary={{ label: 'Ver método', href: '/metodo/' }}
-  />
+  <div class="help container-main">
+    <p>¿Te ayudamos a preparar <span class="text-serif">tu proyecto?</span></p>
+    <div class="links">
+      <a class="action" href="/contacto/">Cuéntanos tu idea <Icon name="arrow-up-right" size={20} /></a>
+      <a class="more" href="/metodo/">Ver método <Icon name="arrow-right" size={18} /></a>
+    </div>
+  </div>
 </BaseLayout>
 
+<script>
+  for (const guide of document.querySelectorAll<HTMLElement>('.guide')) {
+    const tasks = guide.querySelectorAll<HTMLInputElement>('input[type=checkbox]');
+    const count = guide.querySelector<HTMLElement>('[data-count]')!;
+    const cover = document.querySelector<HTMLElement>(`.book[href="#${guide.id}"]`)!;
+    const label = cover.querySelector<HTMLElement>('[data-label]')!;
+    const tally = cover.querySelector<HTMLElement>('[data-tally]')!;
+    const print = guide.querySelector<HTMLButtonElement>('[data-print]')!;
+
+    function update() {
+      const completed = [...tasks].filter(task => task.checked).length;
+      const done = completed === tasks.length;
+      count.textContent = done ? '¡Lista completa!' : `${completed} de ${tasks.length} hechas`;
+      label.textContent = done ? 'Completada' : completed ? 'Continuar' : 'Abrir guía';
+      tally.textContent = completed ? `${completed}/${tasks.length}` : '';
+      guide.style.setProperty('--progress', String(completed / tasks.length));
+    }
+
+    print.hidden = false;
+    print.addEventListener('click', () => window.print());
+    guide.addEventListener('change', update);
+    window.addEventListener('pageshow', update);
+    update();
+  }
+</script>
+
 <style>
-  .resources-hero {
-    padding-block: clamp(3rem, 5vw, 4.5rem);
+  .library, .guide, .practice, .help {
+    --gap: clamp(2.5rem, 5vw, 4.8rem);
+    line-height: 1.48;
+    letter-spacing: -.015em;
   }
-
-  .resources-hero-content {
-    margin-top: 1.5rem;
+  .library, .guide { scroll-margin-top: 5.25rem; outline: none; }
+  .library { padding-block: .4rem var(--gap); }
+  .library :global(.breadcrumbs-link) { display: flex; align-items: center; min-width: 44px; min-height: 44px; color: #565555; }
+  .headline {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 25%;
+    align-items: center;
+    margin-block: 1rem 1.8rem;
+  }
+  h1 { font-size: clamp(1.95rem, 10.1vw, 5.9rem); line-height: 1.02; letter-spacing: -.066em; }
+  h1 span { color: #5836dc; font-size: 1.15em; letter-spacing: -.024em; white-space: nowrap; }
+  .pencil { width: 100%; max-width: 15rem; justify-self: end; }
+  .headline p { grid-column: 1 / -1; margin-top: 1.15rem; font-size: clamp(1.05rem, 1.6vw, 1.4rem); text-wrap: pretty; }
+  .shelf { display: grid; gap: 1rem; padding-left: .48rem; }
+  .shelf li { min-width: 0; --tilt: -2deg; }
+  .shelf li:nth-child(2) { --tilt: 1.5deg; }
+  .shelf li:nth-child(3) { --tilt: -1.3deg; }
+  .shelf li:nth-child(4) { --tilt: 1.9deg; }
+  .shelf li:nth-child(5) { --tilt: -1.8deg; }
+  .book {
+    display: grid;
+    position: relative;
+    align-items: center;
+    grid-template-columns: 25% 1fr auto;
+    gap: clamp(.55rem, 2.5vw, 1.25rem);
+    background-color: color-mix(in srgb, var(--accent) 49%, #fffef7);
+    border: 2px solid #111;
+    border-radius: .55rem;
+    box-shadow: 0 3px #fffef7, 0 5px #111, 1px 6px #111;
+    padding: .65rem .85rem .65rem 1.1rem;
+    min-height: 5.3rem;
+    transition: transform .22s ease, box-shadow .22s ease;
+  }
+  .book-title { font-size: clamp(1.13rem, 4.9vw, 1.7rem); font-weight: 700; line-height: 1.13; letter-spacing: -.043em; text-wrap: balance; }
+  .drawing { grid-area: 1 / 1; width: 100%; max-width: 6rem; }
+  .rings {
     display: flex;
     flex-direction: column;
-    gap: 1.25rem;
-    max-width: 880px;
+    position: absolute;
+    top: 12%;
+    bottom: 12%;
+    left: -.53rem;
+    justify-content: space-around;
+    align-items: center;
   }
-
-  .resources-hero-title {
-    font-size: clamp(2.4rem, 5vw, 4.5rem);
-    line-height: 1;
-    margin: 0;
+  .rings i {
+    width: .98rem;
+    height: .37rem;
+    background: white;
+    border: 2px solid;
+    border-radius: 12px;
+    box-shadow: 0 1px #111;
   }
-
-  .resources-hero-desc {
-    font-size: clamp(1.1rem, 1.4vw, 1.25rem);
-    line-height: 1.55;
-    color: var(--color-gray-medium);
-    max-width: 60ch;
+  .rings i:nth-child(even) { display: none; }
+  .open-label { display: flex; align-items: center; justify-content: space-between; gap: .5rem; font-size: .96rem; font-weight: 700; }
+  [data-label], [data-tally]:empty, [data-tally]:not(:empty) + :global(svg) { display: none; }
+  [data-tally] { font-variant-numeric: tabular-nums; }
+  .open-label :global(svg) { flex-shrink: 0; }
+  .library :global(a:focus-visible), .guide :is(a,button,input):focus-visible, .help a:focus-visible { outline: 3px solid #5030d0; outline-offset: 4px; }
+  .practice a:focus-visible { outline: 3px solid var(--color-lime); outline-offset: 4px; }
+  .guide:not(:target) { display: none; }
+  .guide { background: color-mix(in srgb, var(--accent) 18%, white); }
+  .sheet { display: grid; gap: 1.5rem; padding-block: 1.25rem 2rem; }
+  .context { display: contents; }
+  .guide-head { grid-row: 1; }
+  .signature, .notes { display: none; }
+  .back, .more, .learn, .action {
+    display: inline-flex;
+    width: fit-content;
+    align-items: center;
+    justify-content: center;
+    gap: .55rem;
+    min-height: 44px;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: -.015em;
+    line-height: 1.35;
+    scroll-margin-block: 6.5rem;
   }
-
-  .resources-notice-card {
-    padding: 2.5rem 2rem;
-    background: var(--color-white);
-    border: 1px solid rgba(17, 17, 17, 0.08);
-    border-radius: var(--radius-large);
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
+  :is(.back, .more, .learn, .action) :global(svg) { flex: none; }
+  .back, .more, .learn { text-decoration: underline; text-underline-offset: .26em; text-decoration-thickness: 1px; }
+  .back:hover, .more:hover, .learn:hover { text-decoration-thickness: 2px; }
+  .back { font-size: .94rem; }
+  .guide-head .back { text-decoration: none; }
+  .guide-head .back:hover { text-decoration: underline; }
+  h2 { font-size: clamp(2.25rem, 4.55vw, 4.1rem); line-height: 1.02; letter-spacing: -.059em; text-wrap: balance; }
+  .guide h2 { margin-top: .8rem; }
+  .example { display: grid; align-items: center; grid-template-columns: 22% 1fr; gap: 1.1rem; }
+  .example h3, .progress-row h3 { font-size: clamp(1.16rem, 1.5vw, 1.38rem); line-height: 1.22; letter-spacing: -.035em; }
+  .example p { margin-top: .55rem; font-size: 1rem; text-wrap: pretty; }
+  .learn { justify-content: flex-start; }
+  .tasks { grid-row: 2; min-width: 0; }
+  .progress { background: inherit; padding-block: .32rem .48rem; }
+  .progress-row, .readout { display: flex; align-items: center; gap: .4rem; }
+  .progress-row { justify-content: space-between; }
+  .readout { flex: none; min-height: clamp(2.4rem, 4vw, 3.1rem); }
+  .stamp { display: none; width: clamp(2.4rem, 4vw, 3.1rem); height: auto; transform: rotate(8deg); }
+  .tasks:not(:has(input:not(:checked))) .stamp { display: block; }
+  [data-count] { font-size: .93rem; font-weight: 700; }
+  .track { height: .45rem; background: #1112; border-radius: 1rem; margin-top: .5rem; overflow: hidden; }
+  .track span { display: block; height: 100%; background: #111; transform: scaleX(var(--progress,0)); transform-origin: left center; transition: transform .22s ease; }
+  .tasks li { border-bottom: 1px solid #1113; }
+  .tasks label { display: flex; align-items: flex-start; gap: .9rem; padding: 1rem 0; cursor: pointer; }
+  .tasks input {
+    flex: none;
+    appearance: none;
+    display: grid;
+    place-items: center;
+    margin-top: .1rem;
+    width: 1.55rem;
+    height: 1.55rem;
+    border-radius: .36rem;
+    background: white;
+    border: 2px solid #111;
+    scroll-margin-block: 11rem;
   }
+  .tasks input:checked { background: var(--color-lime); }
+  .tasks input:checked::after { content: ''; width: .76rem; height: .46rem; border: solid #111; border-width: 0 0 3px 3px; transform: translateY(-.1rem) rotate(-45deg); }
+  .tasks strong { display: block; font-size: clamp(1.08rem, 1.35vw, 1.22rem); line-height: 1.32; letter-spacing: -.025em; }
+  .tasks label span span { display: block; margin-top: .28rem; font-size: 1rem; color: #38373d; text-wrap: pretty; }
+  .tools, .links { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem 1.6rem; margin-top: 1.5rem; }
+  .action { background: var(--color-black); color: white; padding: .93rem 1.42rem; text-align: center; border-radius: 4rem; transition: transform .18s ease; }
+  .action[hidden] { display: none; }
+  .action:hover { transform: translateY(-3px); }
+  .hint { margin-top: .95rem; font-size: .85rem; max-width: 60ch; color: #48454c; }
+  @media (scripting: none) { .track { display: none; } }
+  .workshop { background-color: #171618; color: white; }
+  .practice { padding-block: var(--gap); display: grid; align-items: center; gap: 2rem; }
+  .practice h2 span { color: var(--color-lime); font-size: 1.14em; margin-left: .07em; }
+  .practice p { margin-top: 1.2rem; font-size: clamp(1.06rem, 1.5vw, 1.32rem); max-width: 46ch; text-wrap: pretty; }
+  .practice .action { color: #111; background: var(--color-lime); }
+  .practice figure { max-width: 31rem; margin-inline: auto; }
+  .practice figure :global(svg text) { font-size: 24px; }
+  .practice figcaption { color: #d3d1db; font-size: .8rem; text-align: center; margin-top: .85rem; }
+  .help { padding-block: var(--gap); }
+  .help p { font-size: clamp(1.9rem, 3.2vw, 3rem); max-width: 17em; font-weight: 700; line-height: 1.1; letter-spacing: -.045em; }
+  .help p span { font-size: 1.14em; margin-left: .06em; white-space: nowrap; }
 
-  .resources-notice-card svg {
-    color: var(--color-primary);
+  @media screen and (min-height: 540px) {
+    .progress { position: sticky; top: 4.5rem; z-index: 1; }
+    .tasks { background: color-mix(in srgb, var(--accent) 18%, white); }
   }
-
-  .resources-notice-card h2 {
-    font-size: 1.6rem;
-    margin: 0;
+  @media screen and (min-height: 540px) and (min-width: 1024px) {
+    .progress { top: 5.25rem; }
   }
-
-  .resources-notice-card p {
-    color: var(--color-gray-medium);
-    line-height: 1.6;
-    margin: 0;
-    max-width: 60ch;
+  @media (max-width: 419px) {
+    .progress-row h3 { font-size: 1rem; }
+    .readout { gap: .15rem; }
+    [data-count] { font-size: .82rem; }
+    .stamp { width: 2rem; }
   }
-
-  .resources-notice-cta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    margin-top: 0.5rem;
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .stamp { animation: stamp .28s cubic-bezier(.22,1,.36,1); }
+    @keyframes stamp { from { transform: scale(1.16) rotate(-6deg); opacity: .4; } }
+  }
+  @media (min-width: 520px) {
+    [data-label] { display: inline; }
+  }
+  @media (min-width: 520px) and (max-width: 919px) {
+    .shelf { max-width: 45rem; margin-inline: auto; }
+    .book { grid-template-columns: 19% 1fr auto; padding: .8rem 1.4rem; }
+  }
+  @media (min-width: 680px) {
+    .headline { grid-template-columns: minmax(0, 1fr) 19%; margin-block: 1rem 2.8rem; }
+    h1 { font-size: clamp(2.85rem, 6.9vw, 6.15rem); }
+    h1 span { margin-left: .065em; }
+    .pencil { grid-column: 2; grid-row: 1 / 3; }
+    .headline p { grid-column: 1; margin-top: .9rem; }
+    .practice { grid-template-columns: 1.25fr 1fr; }
+    .tasks { background: white; border: 2px solid #111; border-radius: 1.2rem; box-shadow: .24rem .28rem #111; padding: clamp(1.3rem, 2.4vw, 2.4rem); }
+  }
+  @media (min-width: 920px) {
+    .headline { margin-bottom: clamp(3rem, 4vw, 4rem); }
+    .library { padding-bottom: clamp(4rem, 6.9vw, 7rem); }
+    .shelf { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(1.18rem, 2.1vw, 2.4rem); padding-inline: .5rem; }
+    .book {
+      transform: rotate(var(--tilt));
+      grid-template-columns: 1fr;
+      grid-template-rows: 2.45em 1fr auto;
+      height: 100%;
+      padding: 1.22em .58em .47em;
+      gap: .45em;
+      font-size: clamp(1.1rem, 2.04vw, 1.9rem);
+      border-radius: .36em;
+      box-shadow: 0 4px #fffef7, 0 6px #111, 0 9px #fffef7, 0 11px #111, 2px 13px #111;
+    }
+    .rings { inset: -.5em 9% auto; flex-direction: row; }
+    .rings i, .rings i:nth-child(even) { display: block; width: .32em; height: .93em; border-width: 2px; box-shadow: .04em .065em #111; }
+    .book-title { font-size: 1em; line-height: 1.08; letter-spacing: -.05em; }
+    .drawing { grid-area: auto; max-width: none; transition: transform .24s ease; }
+    .open-label { border-top: 1.5px solid #111; padding-top: .55rem; font-size: clamp(.85rem, 1.2vw, 1.05rem); }
+    .open-label :global(svg) { width: 1.35em; }
+    .book:is(:hover, :focus-visible) { transform: translateY(-.5rem); box-shadow: 0 4px #fffef7, 0 6px #111, 0 9px #fffef7, 0 11px #111, 2px 13px #111, .14rem 1.65rem 1.3rem #1112; }
+    .book:is(:hover, :focus-visible) .drawing { transform: rotate(-4deg) scale(1.045); }
+    .sheet { grid-template-columns: minmax(0, .76fr) minmax(0, 1.24fr); grid-template-rows: auto 1fr; align-items: start; gap: 0 clamp(2.4rem, 5vw, 5.2rem); padding-block: clamp(2.25rem, 3.8vw, 3.85rem); }
+    .context { display: block; }
+    .tasks { grid-area: 1 / 2 / 3; }
+    .example { display: block; margin-block: 1.8rem 1rem; }
+    .example > span { display: block; width: 48%; max-width: 12.5rem; margin-bottom: 1.45rem; }
+    .example p { font-size: clamp(1.06rem, 1.4vw, 1.22rem); }
+    .practice { grid-template-columns: 1.2fr 1fr; }
+    .help { display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
+    .help .links { flex: none; margin: 0; }
+  }
+  @media (forced-colors: active) {
+    .tasks input { appearance: auto; }
+    .tasks input:checked::after { display: none; }
+  }
+  @media print {
+    @page { margin: 12mm; }
+    :global(body.page-resources) { background: white; }
+    :global(.page-resources #site-header), :global(.page-resources #pie), .workshop, .help, .tools, .hint,
+    .back, .learn, .track, .library { display: none; }
+    /* Al imprimir desde las portadas se obtiene un cuaderno por hoja. */
+    :global(main:not(:has(.guide:target))) .guide { display: block; }
+    .guide { background: white; color: black; }
+    .guide + .guide { break-before: page; }
+    .sheet, .context, .tasks, .signature, .notes { display: block; }
+    .sheet { padding: .3cm; }
+    .signature { font-weight: 700; font-size: 11pt; }
+    .tasks { padding: 0; border: 0; box-shadow: none; }
+    .progress { padding: 0; }
+    .readout { min-height: 0; }
+    .stamp { width: .89cm; print-color-adjust: exact; }
+    .example { display: grid; grid-template-columns: 2.6cm auto; margin-block: .6cm; }
+    .example > span { width: 100%; margin: 0; }
+    .guide h2 { font-size: 25pt; }
+    .guide h3, .tasks strong { font-size: 13pt; }
+    .example p, .tasks label span span, [data-count] { font-size: 11pt; }
+    .tasks li { break-inside: avoid; }
+    .tasks label { padding-block: .34cm; }
+    .tasks input { print-color-adjust: exact; }
+    .notes { margin-top: .75cm; break-inside: avoid; }
+    .notes div { height: 1.05cm; border-bottom: 1px solid #999; }
   }
 </style>

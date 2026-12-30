@@ -1,147 +1,50 @@
 ---
-import SectionHeading from '@components/ui/SectionHeading.astro';
-import { homeScenarios, homeMethod, homeCombinations, homeFaqs } from '@data/home';
+import { Image } from 'astro:assets';
+import studio from '../../assets/gomgora-alcala.webp';
+import Faq from '@components/common/Faq.astro';
+import Switcher from '@components/demos/Switcher.astro';
+import Button from '@components/ui/Button.astro';
+import GuideArt from '@components/ui/GuideArt.astro';
+import Icon from '@components/ui/Icon.astro';
+import { homeMethod, homeFaqs } from '@data/home';
+import { navigation } from '@data/navigation';
+import { guides } from '@data/resources';
 import { services } from '@data/services';
 import ServiceSpotlight from './ServiceSpotlight.astro';
-import Icon from '@components/ui/Icon.astro';
-import Button from '@components/ui/Button.astro';
-import Faq from '@components/common/Faq.astro';
+
+const entries = Object.values(services);
+const { compare } = navigation.services;
 ---
 
-<section class="home-scenarios section-spacing" aria-labelledby="scenarios-title">
+<section id="servicios" aria-labelledby="services-title" tabindex="-1">
   <div class="container-main">
-    <SectionHeading
-      eyebrow="Identifica tu momento"
-      title="Cuando cada canal trabaja por separado, el negocio pierde fuerza."
-      serifAccent="trabaja por separado"
-      as="h2"
-      description="Una web sin Google, una campaña sin página de destino, reseñas sin responder. El problema casi nunca es la falta de acciones: es la falta de conexión entre ellas."
-    />
-
-    <ul class="scenarios-grid">
-      {homeScenarios.map((scenario) => {
-        const service = services[scenario.service];
-        return (
-          <li class="scenario-card" style={`--sc:${service.colorHex}`}>
-            <span class="scenario-number">{scenario.label}</span>
-            <div class="scenario-body">
-              <h3 class="scenario-title">{scenario.title}</h3>
-              <p class="scenario-desc">{scenario.description}</p>
-              <a href={service.href} class="scenario-link">
-                <span class="scenario-tag" style={`background:color-mix(in srgb, ${service.colorHex} 14%, transparent);color:${service.colorHex}`}>
-                  {service.name}
-                </span>
-                <Icon name="arrow-up-right" size={18} />
-              </a>
-            </div>
-          </li>
-        );
-      })}
-    </ul>
+    <h2 id="services-title">Prueba nuestros <span class="text-serif">servicios.</span></h2>
+    <Switcher name="muestra" label="Servicio que quieres probar" options={['Web', 'Tienda', 'Redes', 'Mapa', 'Vídeo']}>
+      {entries.map(service => <ServiceSpotlight service={service} />)}
+    </Switcher>
+    <a class="more" href={compare.href}>{compare.label} <Icon name="arrow-up-right" size={20} /></a>
   </div>
 </section>
 
-<section class="home-services section-spacing" aria-labelledby="services-title">
-  <div class="container-main">
-    <SectionHeading
-      eyebrow="Cinco soluciones para cinco momentos"
-      title="Cinco soluciones con un mismo objetivo"
-      serifAccent="un mismo objetivo"
-      as="h2"
-      description="Cada solución reúne capacidades que normalmente se contratan por separado y las organiza alrededor de un objetivo empresarial concreto."
-    />
+<section class="home-method container-main" aria-labelledby="method-title">
+  <div class="method-intro">
+    <h2 id="method-title">Cómo trabajamos <span class="text-serif">contigo.</span></h2>
+    <a class="more" href="/metodo/">Ver el método <Icon name="arrow-up-right" size={20}/></a>
   </div>
-  <div class="container-main">
-    {Object.values(services).map((service, index) => (
-      <ServiceSpotlight
-        service={{
-          name: service.name,
-          descriptor: service.descriptor,
-          href: service.href,
-          colorHex: service.colorHex,
-        }}
-        index={index + 1}
-        reverse={index % 2 === 1}
-        highlight={service.tagline}
-        problem={service.problem}
-        ctaPrimary={`Descubrir ${service.name}`}
-        ctaSecondary="Ver el alcance"
-      />
-    ))}
-  </div>
-</section>
-
-<section class="home-help section-spacing" aria-labelledby="help-title">
-  <div class="container-main home-help-grid">
-    <div class="home-help-content">
-      <SectionHeading
-        eyebrow="¿No sabes por dónde empezar?"
-        title="No tienes que saber qué solución contratar."
-        serifAccent="saber qué solución"
-        as="h2"
-        description="En la primera conversación revisamos qué quieres conseguir, qué está funcionando, dónde se pierden oportunidades y qué puede aprovecharse. La arquitectura de servicios sirve para ordenar nuestra oferta, no para trasladarte la responsabilidad de diagnosticar tu negocio."
-      />
-      <div class="home-help-actions">
-        <Button href="/contacto/" variant="dark" size="lg">Quiero saber por dónde empezar</Button>
-        <Button href="/metodo/" variant="secondary" size="lg">Ver cómo trabajamos</Button>
-      </div>
-    </div>
-    <div class="home-help-points">
-      <ul>
+  <div class="method-body">
+    <a class="print" href="/gomgora/">
+      <Image src={studio} widths={[440, 720, 1000, 1400]} sizes="(min-width: 1440px) 545px, (min-width: 850px) 41vw, (min-width: 540px) 460px, 85vw"
+        format="webp" quality={82} loading="lazy"
+        alt="Dos personas diseñan una web con vistas al castillo de Alcalá de Guadaíra." />
+      <span>Conoce a Gomgora <Icon name="arrow-up-right" size={25} /></span>
+    </a>
+    <ol class="steps">
+      {homeMethod.map(step => (
         <li>
-          <Icon name="check" size={20} />
-          <span>No recomendaremos empezar por redes si la empresa todavía no tiene clara su oferta.</span>
-        </li>
-        <li>
-          <Icon name="check" size={20} />
-          <span>No propondremos publicidad si la página de destino no está preparada.</span>
-        </li>
-        <li>
-          <Icon name="check" size={20} />
-          <span>No construiremos una tienda sin revisar antes la operativa para atender los pedidos.</span>
-        </li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section class="home-combinations section-spacing" aria-labelledby="combinations-title">
-  <div class="container-main">
-    <SectionHeading
-      eyebrow="Las soluciones pueden trabajar juntas"
-      title="Cuando los problemas no respetan divisiones."
-      serifAccent="no respetan divisiones"
-      as="h2"
-      description="El trabajo por fases es una decisión, no una consecuencia. Cada combinación responde a una dependencia real entre áreas."
-    />
-    <div class="combinations-grid">
-      {homeCombinations.map((combo, index) => (
-        <article class="combination-card">
-          <span class="combination-number">{String(index + 1).padStart(2, '0')}</span>
-          <h3 class="combination-title">{combo.title}</h3>
-          <p class="combination-desc">{combo.description}</p>
-        </article>
-      ))}
-    </div>
-  </div>
-</section>
-
-<section class="home-method section-spacing" aria-labelledby="method-title">
-  <div class="container-main">
-    <SectionHeading
-      eyebrow="Nuestro método"
-      title="Entender, priorizar, construir y mejorar."
-      serifAccent="priorizar"
-      as="h2"
-      description="Cinco pasos que aplicamos a cada proyecto. Sin exceso de metodología: un proceso claro que se adapta a cada negocio."
-    />
-    <ol class="method-list">
-      {homeMethod.map((step) => (
-        <li class="method-step">
-          <span class="method-number">{step.number}</span>
+          <span aria-hidden="true">{step.number}</span>
           <div>
-            <h3 class="method-title-step">{step.title}</h3>
-            <p class="method-desc">{step.description}</p>
+            <h3>{step.title}</h3>
+            <p>{step.description}</p>
           </div>
         </li>
       ))}
@@ -149,273 +52,172 @@ import Faq from '@components/common/Faq.astro';
   </div>
 </section>
 
-<section class="home-faq section-spacing" aria-labelledby="home-faq-title">
-  <div class="container-main home-faq-inner">
-    <SectionHeading
-      eyebrow="Preguntas frecuentes"
-      title="Resolvemos las dudas habituales."
-      serifAccent="dudas habituales"
-      as="h2"
-      description="Sobre proceso, alcance, plazos y lo que Gomgora puede y no puede prometer."
-    />
-    <Faq items={homeFaqs} />
+<section class="home-guides" aria-labelledby="guides-title">
+  <div class="container-main guides-inner">
+    <div>
+      <h2 id="guides-title">Guías para <span class="text-serif">tu negocio.</span></h2>
+      <p>¿Tienes todo listo para abrir tu tienda online? ¿Está al día tu ficha de Google? Elige una de las cinco guías, marca cada tarea y guarda tu lista en PDF.</p>
+    </div>
+    <nav class="notebooks" aria-label="Guías prácticas">
+      {entries.map((service, i) => (
+        <a class="notebook" href={`/recursos/#${guides[service.key].id}`} aria-label={guides[service.key].title}
+          style={`--accent:${service.colorHex}; --i:${i-2}`}>
+          <span class="rings" aria-hidden="true">{Array.from({ length: 5 }, () => <i />)}</span>
+          <GuideArt kind={service.key} />
+          <span class="guide-label" aria-hidden="true">{guides[service.key].title}</span>
+        </a>
+      ))}
+    </nav>
+    <Button href="/recursos/" iconName="arrow-up-right">Ver las cinco guías</Button>
+  </div>
+</section>
+
+<section class="home-faq container-main" aria-labelledby="faq-title">
+  <div class="faq-head">
+    <h2 id="faq-title">Preguntas <span class="text-serif">frecuentes.</span></h2>
+    <svg class="talk" viewBox="0 0 310 196" width="310" height="196" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <g transform="rotate(9 201 120)">
+        <path d="M167 74h76q33 0 33 33v13q0 32-32 32h-4v24l-29-24h-44q-32 0-32-32v-13q0-33 32-33Z" fill="#111" transform="translate(-3 5)"/>
+        <path d="M167 74h76q33 0 33 33v13q0 32-32 32h-4v24l-29-24h-44q-32 0-32-32v-13q0-33 32-33Z" fill="#c8ff4d"/>
+        <path d="M192 111h1m19 0h1m19 0h1" stroke-width="10"/>
+      </g>
+      <g transform="rotate(-10 116 84)">
+        <path d="M83 25h56q43 0 43 43v11q0 42-43 42h-30l-40 29 4-30Q37 114 37 78V67q0-42 46-42Z" transform="translate(-4 6)" fill="#111"/>
+        <path d="M83 25h56q43 0 43 43v11q0 42-43 42h-30l-40 29 4-30Q37 114 37 78V67q0-42 46-42Z" fill="#917aff"/>
+        <path d="M94 61c0-22 34-22 34-2 0 14-18 10-18 22m0 14v1" stroke="white" stroke-width="9"/>
+      </g>
+      <path d="M26 55 8 44m28-3L26 21m252 57 13-13m-5 30 18-3"/>
+      <path d="M222 13q0 20-20 20 20 0 20 20 0-20 20-20-20 0-20-20Z" fill="#f6b73c"/>
+    </svg>
+  </div>
+  <Faq items={homeFaqs} />
+</section>
+
+<section class="home-end" aria-labelledby="contact-title">
+  <div class="container-main end-inner">
+    <div>
+      <h2 id="contact-title">¿Por dónde <span class="text-serif">empezamos?</span></h2>
+      <p>Cuéntanos qué quieres conseguir. Te ayudamos a elegir el servicio y te explicamos qué incluye, cuánto cuesta y cuánto tiempo lleva.</p>
+      <p class="note">Primera conversación sin compromiso. Trabajamos desde Sevilla y también a distancia.</p>
+    </div>
+    <svg width="145" height="82" viewBox="0 0 145 82" class="swoop" fill="none" stroke="var(--color-lime)" stroke-linecap="round" stroke-linejoin="round" stroke-width="4" aria-hidden="true">
+      <path d="M5 34c41 67 91 2 65-19-24-20-56 58 66 40m-23-20 25 19-21 22"/>
+    </svg>
+    <Button href={navigation.cta.href} variant="dark" iconName="arrow-up-right" size="lg">{navigation.cta.label}</Button>
   </div>
 </section>
 
 <style>
-  .home-scenarios,
-  .home-services,
-  .home-help,
-  .home-combinations,
-  .home-method,
-  .home-faq {
-    position: relative;
-  }
-
-  .home-services {
-    background: var(--color-white);
-  }
-
-  .scenarios-grid {
-    list-style: none;
-    margin: 3rem 0 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 1rem;
-  }
-
-  .scenario-card {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    padding: 1.5rem 1.5rem 1.25rem;
-    border-radius: var(--radius-large);
-    background: var(--color-white);
-    border: 1px solid rgba(17, 17, 17, 0.08);
-    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms;
-  }
-
-  .scenario-card:hover {
-    transform: translateY(-2px);
-    border-color: var(--sc);
-  }
-
-  .scenario-number {
-    font-family: var(--font-editorial);
-    font-size: 1.6rem;
-    color: var(--sc);
-    line-height: 1;
-  }
-
-  .scenario-title {
-    font-size: 1.15rem;
-    margin: 0 0 0.4rem;
-    line-height: 1.3;
-  }
-
-  .scenario-desc {
-    color: var(--color-gray-medium);
-    font-size: 0.95rem;
-    line-height: 1.55;
-    margin-bottom: 0.5rem;
-  }
-
-  .scenario-link {
+  section { --pad: clamp(3rem, 6vw, 6.1rem); }
+  h2 { font-size: clamp(2.25rem, 4.65vw, 4.4rem); line-height: 1.04; letter-spacing: -.06em; word-spacing: .05em; text-wrap: balance; }
+  h2 span { color: #5836dc; font-size: 1.2em; letter-spacing: -.025em; }
+  .more {
     display: inline-flex;
+    width: fit-content;
     align-items: center;
-    gap: 0.6rem;
-    color: var(--color-black);
-    transition: color 180ms ease;
-  }
-
-  .scenario-link:hover {
-    color: var(--sc);
-  }
-
-  .scenario-tag {
-    display: inline-flex;
-    align-items: center;
-    padding: 0.4rem 0.75rem;
-    border-radius: var(--radius-pill);
-    font-size: 0.75rem;
+    gap: .45rem;
+    min-height: 44px;
     font-weight: 700;
-    letter-spacing: 0.05em;
+    font-size: 1rem;
+    line-height: 1.3;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: .26em;
   }
-
-  @media (min-width: 700px) {
-    .scenarios-grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-
-  @media (min-width: 1100px) {
-    .scenarios-grid {
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.25rem;
-    }
-  }
-
-  .home-help {
-    background: var(--color-black);
-    color: var(--color-off-white);
-    border-radius: 0;
-  }
-
-  .home-help-grid {
+  .more:hover { text-decoration-thickness: 2px; }
+  section :global(:is(a, summary)) { scroll-margin-block: 6rem; }
+  section :global(:is(a, summary):focus-visible) { outline: 3px solid #5029cf; outline-offset: 4px; }
+  #servicios :global(a:focus-visible), .home-end :global(a:focus-visible) { outline-color: var(--color-lime); }
+  #servicios { background: #171618; color: white; scroll-margin-top: 5.2rem; padding-block: clamp(2.25rem, 4vw, 4rem) var(--pad); outline: none; }
+  #servicios :global(input) { scroll-margin-block: 6rem; }
+  .method-intro { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .65rem 1rem; }
+  #servicios .container-main { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; gap: clamp(1.3rem, 2.4vw, 2.3rem); }
+  #servicios .more { justify-self: center; }
+  #services-title span, #contact-title span { color: var(--color-lime); }
+  #servicios :global([data-switch="muestra"] > .choices) { margin-inline: 0; max-width: none; margin-bottom: clamp(1.8rem, 3.6vw, 3.6rem); }
+  #servicios :global([name="muestra"] + span) { font-size: clamp(.78rem, 1.5vw, 1.12rem); }
+  .home-method, .home-faq { padding-block: var(--pad); }
+  .method-body { display: grid; align-items: center; gap: 2rem; margin-top: clamp(1.5rem, 3.5vw, 3.5rem); }
+  .print { display: block; position: relative; justify-self: center; width: min(91%, 29rem); border: 2px solid #111; padding: 2.5% 2.5% 0; border-radius: .5rem; transform: rotate(-3deg); background: white; box-shadow: .24rem .28rem #111; }
+  .print img { width: 100%; height: auto; }
+  .print::after { content: ''; position: absolute; width: 28%; height: 8%; background: #c8ff4dd9; top: -3%; left: 36%; transform: rotate(7deg); }
+  .print span { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .8rem .35rem; font-size: clamp(1.12rem, 1.6vw, 1.45rem); font-weight: 700; line-height: 1.3; letter-spacing: -.036em; }
+  .steps li { border-top: 1px solid #15151540; display: grid; grid-template-columns: 2.4rem 1fr; gap: 1rem; padding-block: 1.18rem; }
+  .steps li:last-child { padding-bottom: 0; }
+  .steps li > span { font-size: 2.4rem; color: #5836dc; font-family: var(--font-editorial); font-style: italic; line-height: 1; letter-spacing: -.03em; }
+  .steps h3 { font-size: clamp(1.25rem, 1.8vw, 1.55rem); letter-spacing: -.04em; }
+  .steps p { font-size: clamp(1rem, 1.27vw, 1.12rem); line-height: 1.45; color: #37353b; margin-top: .35rem; max-width: 54ch; text-wrap: pretty; }
+  .home-guides { background: #e7e1ff; }
+  .guides-inner { display: grid; gap: 1.6rem; align-items: center; padding-block: var(--pad); }
+  .guides-inner p, .end-inner p { margin-top: 1.2rem; font-size: clamp(1.04rem, 1.42vw, 1.32rem); line-height: 1.48; letter-spacing: -.015em; max-width: 48ch; text-wrap: pretty; }
+  .guides-inner :global(.btn) { justify-self: start; }
+  .notebooks { display: flex; justify-content: center; align-items: center; width: min(95%, 36rem); margin: 0 auto; aspect-ratio: 2.36; }
+  .notebook {
+    position: relative;
+    flex: none;
+    width: 24%;
+    margin-inline: -2.85%;
+    padding: 1.3% 1.45% 0;
+    background: color-mix(in srgb, var(--accent) 49%, #fffef7);
+    border: 2px solid #111;
+    border-radius: 6%;
+    box-shadow: 0 3px #fffef7,0 5px #111,1px 7px #111;
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 2.5rem;
     align-items: center;
+    aspect-ratio: .75;
+    transform: translateY(calc(var(--i) * var(--i) * 2.4%)) rotate(calc(var(--i) * 8deg));
   }
-
-  .home-help-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    margin-top: 1.5rem;
+  .notebook:is(:hover, :focus-visible) { z-index: 1; transform: translateY(-6%); }
+  .guide-label { position: absolute; top: 100%; margin-top: .5rem; left: 50%; transform: translateX(-50%); display: none; white-space: nowrap; padding: .55rem .85rem; border-radius: 2rem; background: #111; color: white; font-size: .9rem; font-weight: 650; line-height: 1.35; }
+  .notebook:first-child .guide-label { left: 0; transform: none; }
+  .notebook:nth-last-child(-n+2) .guide-label { left: auto; right: 0; transform: none; }
+  .notebook:is(:hover, :focus-visible) .guide-label { display: block; }
+  .rings { position: absolute; display: flex; justify-content: space-evenly; top: -5%; left: 2%; right: 2%; height: 15%; }
+  .rings i { width: 5.5%; height: 100%; background: white; border: 1.5px solid #111; box-shadow: 0 1px #111; border-radius: 1rem; }
+  .home-faq { display: grid; align-items: start; gap: 1.4rem; }
+  .talk { display: none; }
+  .home-faq :global(.faq-question) { font-size: clamp(1.02rem, 1.38vw, 1.26rem); font-weight: 700; letter-spacing: -.022em; }
+  .home-faq :global(.faq-answer) { color: #39383d; }
+  .home-faq :global(.faq-item[open] .faq-question) { color: #5836dc; }
+  .home-end { color: white; background: #171618; }
+  .end-inner { display: grid; gap: 1.7rem; align-items: center; justify-items: start; padding-block: var(--pad); }
+  .end-inner p { max-width: 58ch; }
+  .end-inner .note { max-width: none; font-size: .94rem; color: #cecbd4; }
+  .swoop { display: none; }
+  @media (max-width: 699px) {
+    #services-title { font-size: clamp(1.52rem, 7.55vw, 2.4rem); }
+    .method-intro h2 { max-width: 11em; }
+    .method-body { margin-top: 1rem; gap: 2.6rem; }
   }
-
-  .home-help-points ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
+  @media (min-width: 700px) {
+    #servicios .container-main { grid-template-columns: minmax(0, 1fr) auto; }
+    #servicios :global([data-switch="muestra"]) { grid-column: 1 / -1; }
+    #servicios .more { grid-area: 1 / 2; }
+    .guides-inner { grid-template-columns: 1.05fr 1fr; column-gap: 4vw; }
+    .notebooks { grid-area: 1 / 2 / 3; }
+    .home-faq { grid-template-columns: .78fr 1.22fr; gap: clamp(2rem, 5vw, 5rem); }
+    .faq-head { position: sticky; top: 8rem; }
+    .talk { display: block; margin-top: 2rem; width: min(75%, 17.5rem); }
+    .end-inner { grid-template-columns: 1fr auto; }
   }
-
-  .home-help-points li {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.75rem;
-    font-size: 1.05rem;
-    line-height: 1.5;
-    color: rgba(255, 255, 255, 0.88);
+  @media (min-width: 850px) {
+    .method-body { grid-template-columns: .91fr 1.09fr; gap: 6vw; }
+    .print { width: 96%; max-width: 35rem; }
+    .steps li { grid-template-columns: 3.3rem 1fr; padding-block: 1.28rem; }
+    .steps li > span { font-size: 3rem; }
+    .steps li:first-child { border: 0; padding-top: 0; }
+    .steps li:last-child { padding-bottom: 0; }
   }
-
-  .home-help-points svg {
-    color: var(--color-lime);
-    flex-shrink: 0;
-    margin-top: 0.2rem;
+  @media (min-width: 1120px) {
+    .end-inner { grid-template-columns: minmax(0, 1fr) 11% auto; gap: 3.4vw; }
+    .swoop { display: block; }
   }
-
-  @media (min-width: 900px) {
-    .home-help-grid {
-      grid-template-columns: 1.2fr 1fr;
-      gap: 4rem;
-    }
-  }
-
-  .combinations-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 1rem;
-    margin-top: 2.5rem;
-  }
-
-  .combination-card {
-    padding: 1.5rem 1.5rem 1.4rem;
-    border-radius: var(--radius-large);
-    background: var(--color-white);
-    border: 1px solid rgba(17, 17, 17, 0.08);
-    display: flex;
-    flex-direction: column;
-    gap: 0.6rem;
-  }
-
-  .combination-number {
-    font-family: var(--font-editorial);
-    font-size: 1.4rem;
-    color: var(--color-primary);
-    line-height: 1;
-  }
-
-  .combination-title {
-    font-size: 1.1rem;
-    margin: 0;
-  }
-
-  .combination-desc {
-    color: var(--color-gray-medium);
-    font-size: 0.95rem;
-    line-height: 1.55;
-    margin: 0;
-  }
-
-  @media (min-width: 800px) {
-    .combinations-grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-
-  @media (min-width: 1100px) {
-    .combinations-grid {
-      grid-template-columns: repeat(3, 1fr);
-    }
-  }
-
-  .method-list {
-    list-style: none;
-    margin: 2.5rem 0 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
-  }
-
-  .method-step {
-    display: flex;
-    align-items: flex-start;
-    gap: 1.5rem;
-    padding: 1.5rem;
-    background: var(--color-white);
-    border-radius: var(--radius-large);
-    border: 1px solid rgba(17, 17, 17, 0.08);
-  }
-
-  .method-number {
-    font-family: var(--font-editorial);
-    font-size: clamp(2.2rem, 3.5vw, 3rem);
-    color: var(--color-primary);
-    line-height: 1;
-  }
-
-  .method-title-step {
-    font-size: 1.25rem;
-    margin: 0 0 0.4rem;
-  }
-
-  .method-desc {
-    color: var(--color-gray-medium);
-    font-size: 0.95rem;
-    line-height: 1.55;
-    margin: 0;
-  }
-
-  @media (min-width: 900px) {
-    .method-list {
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1.25rem;
-    }
-  }
-
-  @media (min-width: 1100px) {
-    .method-list {
-      grid-template-columns: repeat(5, 1fr);
-    }
-  }
-
-  .home-faq-inner {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 2.5rem;
-  }
-
-  @media (min-width: 1000px) {
-    .home-faq-inner {
-      grid-template-columns: 360px 1fr;
-      gap: 4rem;
+  @media (prefers-reduced-motion: no-preference) {
+    .print { transition: transform .24s ease; }
+    .print:is(:hover, :focus-visible) { transform: rotate(0); }
+    .notebook { transition: transform .22s ease; }
+    .guides-inner:has(.btn:is(:hover,:focus-visible)) .notebook {
+      transform: translateX(calc(var(--i) * 11%)) rotate(calc(var(--i) * 5deg));
     }
   }
 </style>

@@ -37,7 +37,7 @@ const {
           </Button>
         )}
         {ctaSecondary && (
-          <Button href={ctaSecondary.href} variant={tone === 'dark' ? 'secondary' : 'secondary'} size="lg">
+          <Button href={ctaSecondary.href} variant="secondary" size="lg">
             {ctaSecondary.label}
           </Button>
         )}
@@ -55,6 +55,8 @@ const {
     background: var(--color-black);
     color: var(--color-off-white);
   }
+
+  .cta-dark :global(.btn-secondary) { color: inherit; border-color: currentColor; }
 
   .cta-light {
     background: var(--color-off-white);

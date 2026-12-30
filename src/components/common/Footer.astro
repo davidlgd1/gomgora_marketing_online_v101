@@ -1,311 +1,330 @@
 ---
+import GomgoraLogo from '@components/ui/GomgoraLogo.astro';
+import Icon from '@components/ui/Icon.astro';
+import ServiceArt from '@components/ui/ServiceArt.astro';
+import { siteConfig } from '@config/site';
+import { contactInfo } from '@data/contact';
 import { navigation } from '@data/navigation';
 import { services } from '@data/services';
-import { siteConfig } from '@config/site';
-import Icon from '@components/ui/Icon.astro';
 
 const year = new Date().getFullYear();
 const currentPath = Astro.url.pathname;
+const { email, phones, whatsappUrl, social } = contactInfo;
+const networks = [
+  { label: 'Instagram', icon: 'instagram', href: social.instagram },
+  { label: 'LinkedIn', icon: 'linkedin', href: social.linkedin },
+] as const;
 ---
 
-<footer class="site-footer">
-  <div class="container-main site-footer-inner">
-    <div class="site-footer-top">
-      <div class="site-footer-brand">
-        <a href="/" class="site-footer-logo" aria-label="Gomgora - Inicio">
-          <svg width="38" height="38" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-            <rect width="64" height="64" rx="14" fill="var(--color-off-white)"/>
-            <path d="M18 18 L18 46 M18 18 L36 18 C44 18 44 32 36 32 L18 32 M40 32 L48 46" stroke="var(--color-black)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-          <span>Gomgora</span>
+<footer class="site-footer" id="pie">
+  <div class="contact-strip">
+    <div class="container-main contact-links">
+      <a class="email" href={`mailto:${email}`}>
+        <svg class="envelope" viewBox="0 0 118 92" width="118" height="92" stroke="#111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true">
+          <g transform="rotate(-10 57 47)">
+            <path d="M17 37 56 10 99 37v45H17Z" fill="#111" />
+            <path d="M21 33 60 6l42 27v45H21Z" fill="#6c4dff" />
+            <g class="letter">
+              <rect x="31" y="13" width="60" height="48" rx="4" fill="#fffdf3" />
+              <path d="M61 46C34 31 52 16 61 28 70 16 88 31 61 46Z" fill="#ff6257" stroke-width="2.5" />
+            </g>
+            <path d="M21 33 62 62l40-29v45H21Z" fill="#9d8aff" />
+            <path d="M21 78 56 52q5-4 10 0l36 26Z" fill="#6c4dff" />
+            <path d="M33 73 52 59" stroke="white" />
+          </g>
+          <path d="m3 24 11 4M16 8l7 10M5 41l7-1M97 5q0 11 12 12-10 1-12 11-2-10-12-11 11-2 12-12Z" fill="#fffdf3" />
+        </svg>
+        <span>{email}</span>
+        <Icon name="arrow-up-right" size={44} strokeWidth={2} />
+      </a>
+      <a class="call" href={`tel:${phones[0].replace(/\s/g, '')}`}>
+        <Icon name="phone" size={21} strokeWidth={2} /> {phones[0]}
+      </a>
+      <a class="whatsapp" href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+        <Icon name="whatsapp" size={21} /> WhatsApp <Icon name="arrow-up-right" size={18} />
+      </a>
+    </div>
+  </div>
+
+  <div class="container-main">
+    <div class="footer-grid">
+      <div class="signature">
+        <a href="/" class="logo" aria-label={`${siteConfig.name}, volver al inicio`}>
+          <GomgoraLogo inverse />
         </a>
-        <p class="site-footer-tagline">
-          Estrategia, diseño web, contenido, SEO local y vídeos para que la presencia digital de tu negocio
-          <span class="text-serif">trabaje en una sola dirección</span>.
+        <p>Diseño web y marketing digital desde
+          <span class="text-serif site-footer-address">{siteConfig.address}</span>
         </p>
-        <ul class="site-footer-contact">
-          <li>
-            <a href={`tel:${siteConfig.phones[0].replace(/\s/g, '')}`}>
-              <Icon name="phone" size={16} />
-              <span>{siteConfig.phones[0]}</span>
-            </a>
-          </li>
-          <li>
-            <a href={`mailto:${siteConfig.email}`}>
-              <Icon name="mail" size={16} />
-              <span>{siteConfig.email}</span>
-            </a>
-          </li>
-          <li>
-            <span class="site-footer-address">
-              <Icon name="map-pin" size={16} />
-              <span>{siteConfig.address.city}, {siteConfig.address.province}</span>
-            </span>
-          </li>
-        </ul>
+        <div class="postcard">
+          <img src="/ilustraciones/alcala.svg" width="432" height="228" loading="lazy" decoding="async" alt="Ilustración del castillo de Alcalá de Guadaíra y el puente sobre el río al atardecer." />
+          <div class="postmark">
+            <svg viewBox="0 0 152 94" width="152" height="94" fill="none" aria-hidden="true">
+              <path d="M67 39C43 48 29 24 3 35M67 50C43 59 29 35 3 46M67 61C43 70 29 46 3 57" stroke="#111" stroke-width="3" stroke-linecap="round" />
+              <circle cx="105" cy="47" r="44" fill="var(--color-lime)" stroke="#111" stroke-width="3"/>
+              <circle cx="105" cy="47" r="38" stroke="#111" stroke-width="1.5" />
+              <path d="M99 70h12m-6-6v12M76 32h6m46 0h6" stroke="#111" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <span>Desde <strong class="text-serif">{siteConfig.foundedYear}</strong></span>
+          </div>
+        </div>
       </div>
 
-      <div class="site-footer-nav">
-        <div class="site-footer-col">
-          <p class="eyebrow">Soluciones</p>
+      <nav class="services" aria-label="Servicios en el pie de página">
+        <h2 class="eyebrow">Servicios</h2>
+        <ul>
+          {Object.values(services).map(service => (
+            <li>
+              <a href={service.href} style={`--accent:${service.colorHex}`} aria-current={currentPath === service.href ? 'page' : undefined}>
+                <span class="art"><ServiceArt service={service.key} /></span>
+                <span class="service-name">{service.descriptor}<small>{service.name}</small></span>
+                <Icon name="arrow-up-right" size={20} />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <div class="more">
+        <nav class="agency" aria-label="Agencia">
+          <h2 class="eyebrow">Agencia</h2>
           <ul>
-            {Object.values(services).map((service) => (
+            {navigation.agency.map(item => (
+              <li><a href={item.href} aria-current={currentPath === item.href ? 'page' : undefined}>{item.label}</a></li>
+            ))}
+          </ul>
+        </nav>
+        <div class="social">
+          <h2 class="eyebrow">Síguenos</h2>
+          <ul>
+            {networks.map(network => network.href && (
               <li>
-                <a
-                  href={service.href}
-                  class="site-footer-link"
-                  aria-current={currentPath === service.href ? 'page' : undefined}
-                >
-                  <span class="site-footer-link-name">{service.name}</span>
-                  <span class="site-footer-link-desc">{service.descriptor}</span>
+                <a href={network.href} target="_blank" rel="noopener noreferrer">
+                  <Icon name={network.icon} size={19} />
+                  {network.label}
+                  <Icon name="arrow-up-right" size={16} />
                 </a>
               </li>
             ))}
           </ul>
         </div>
-
-        <div class="site-footer-col">
-          <p class="eyebrow">Agencia</p>
-          <ul class="site-footer-list">
-            <li><a href="/metodo/" class="site-footer-text-link">Método</a></li>
-            <li><a href="/gomgora/" class="site-footer-text-link">Gomgora</a></li>
-            <li><a href="/recursos/" class="site-footer-text-link">Recursos</a></li>
-            <li><a href="/contacto/" class="site-footer-text-link">Contacto</a></li>
-          </ul>
-
-          <p class="eyebrow site-footer-eyebrow-secondary">Síguenos</p>
-          <ul class="site-footer-social">
-            {siteConfig.social.instagram && (
-              <li>
-                <a href={siteConfig.social.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram de Gomgora">
-                  <Icon name="instagram" size={18} />
-                  <span>Instagram</span>
-                </a>
-              </li>
-            )}
-            {siteConfig.social.linkedin && (
-              <li>
-                <a href={siteConfig.social.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn de Gomgora">
-                  <Icon name="linkedin" size={18} />
-                  <span>LinkedIn</span>
-                </a>
-              </li>
-            )}
-          </ul>
-        </div>
       </div>
     </div>
 
-    <div class="site-footer-bottom">
-      <p class="site-footer-legal">
-        © {year} {siteConfig.legalName}. {siteConfig.address.street}, {siteConfig.address.postalCode} {siteConfig.address.city}, {siteConfig.address.province}.
-      </p>
-      <ul class="site-footer-legal-links">
-        {navigation.legal.map((item) => (
-          <li>
-            <a
-              href={item.href}
-              aria-current={currentPath === item.href ? 'page' : undefined}
-            >
-              {item.label}
-            </a>
-          </li>
+    <div class="bottom">
+      <p>© {year} {siteConfig.legalName}</p>
+      <nav class="legal" aria-label="Información legal">
+        {navigation.legal.map(item => (
+          <a href={item.href} aria-current={currentPath === item.href ? 'page' : undefined}>{item.label}</a>
         ))}
-      </ul>
+      </nav>
+      <a class="up" href="#arriba">Volver arriba <span><Icon name="arrow-right" size={21} /></span></a>
     </div>
   </div>
 </footer>
 
 <style>
   .site-footer {
+    --paper: var(--color-off-white);
+    --muted: #b8b8b6;
+    --rule: #373737;
     background: var(--color-black);
-    color: var(--color-off-white);
-    padding-block: clamp(4rem, 7vw, 6.5rem) 2rem;
-    margin-top: 0;
+    color: var(--paper);
+    line-height: 1.35;
+    scroll-margin-top: 76px;
   }
-
-  .site-footer-top {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 3rem;
-    padding-bottom: 3rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-  }
-
-  .site-footer-brand {
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
-    max-width: 460px;
-  }
-
-  .site-footer-logo {
+  a {
     display: inline-flex;
     align-items: center;
-    gap: 0.6rem;
-    font-size: 1.2rem;
-    font-weight: 700;
-    color: var(--color-off-white);
-    letter-spacing: -0.02em;
-  }
-
-  .site-footer-tagline {
-    color: rgba(255, 255, 255, 0.78);
-    line-height: 1.55;
-  }
-
-  .site-footer-contact {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 0.55rem;
-  }
-
-  .site-footer-contact a,
-  .site-footer-address {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    color: rgba(255, 255, 255, 0.78);
-    font-size: 0.9rem;
-    transition: color 180ms ease;
-  }
-
-  .site-footer-contact a:hover {
-    color: var(--color-off-white);
-  }
-
-  .site-footer-nav {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 2rem;
-  }
-
-  .site-footer-col .eyebrow {
-    color: rgba(255, 255, 255, 0.55);
-    margin-bottom: 0.85rem;
-  }
-
-  .site-footer-col ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-  }
-
-  .site-footer-link {
-    display: flex;
-    flex-direction: column;
-    gap: 0.1rem;
-    padding-block: 0.35rem;
-    color: var(--color-off-white);
-    border-radius: var(--radius-small);
-  }
-
-  .site-footer-link:hover .site-footer-link-name {
-    color: var(--color-lime);
-  }
-
-  .site-footer-link[aria-current='page'] .site-footer-link-name {
-    color: var(--color-lime);
-  }
-
-  .site-footer-link-name {
+    min-height: 44px;
     font-weight: 600;
-    font-size: 0.95rem;
-    transition: color 180ms ease;
+    letter-spacing: -.025em;
+    gap: .55rem;
+    scroll-margin-top: 6rem;
   }
-
-  .site-footer-link-desc {
-    font-size: 0.78rem;
-    color: rgba(255, 255, 255, 0.55);
-  }
-
-  .site-footer-list a {
-    display: inline-block;
-    padding-block: 0.3rem;
-    color: var(--color-off-white);
-    font-size: 0.95rem;
-  }
-
-  .site-footer-list a:hover {
-    color: var(--color-lime);
-  }
-
-  .site-footer-eyebrow-secondary {
-    margin-top: 1.5rem;
-  }
-
-  .site-footer-social {
-    flex-direction: row !important;
-    flex-wrap: wrap;
-    gap: 0.6rem !important;
-  }
-
-  .site-footer-social a {
-    display: inline-flex;
+  a:focus-visible { outline: 3px solid var(--color-lime); outline-offset: 4px; }
+  a :global(svg) { flex-shrink: 0; }
+  ul { list-style: none; }
+  .eyebrow { color: var(--muted); font-size: .79rem; letter-spacing: .11em; margin: 0 0 .55rem; }
+  .contact-strip { color: var(--color-black); background: var(--color-lime); }
+  .contact-links {
+    display: grid;
+    grid-template-columns: 1fr auto;
     align-items: center;
-    gap: 0.4rem;
-    padding: 0.4rem 0.75rem;
-    border: 1px solid rgba(255, 255, 255, 0.18);
+    padding-block: 1.45rem;
+    gap: .85rem .5rem;
+  }
+  .contact-links a:focus-visible { outline-color: #111; }
+  .email {
+    grid-column: 1 / -1;
+    justify-self: start;
+    gap: .28em;
+    font-size: clamp(1.38rem, 8.35vw - 3.5px, 3.75rem);
+    line-height: 1.15;
+    font-weight: 700;
+    letter-spacing: -.067em;
+  }
+  .envelope { width: 1.68em; overflow: visible; }
+  .email :global(svg:last-child) { width: .87em; }
+  .call { justify-self: start; font-size: clamp(.95rem, 3.9vw, 1.2rem); font-weight: 700; white-space: nowrap; gap: .48em; }
+  .whatsapp {
+    background: var(--color-black);
+    color: white;
+    padding: .8rem 1rem;
+    gap: .45rem;
     border-radius: var(--radius-pill);
-    font-size: 0.85rem;
-    color: var(--color-off-white);
-    transition: background-color 180ms ease, border-color 180ms ease;
+    font-size: .9rem;
+    font-weight: 700;
   }
-
-  .site-footer-social a:hover {
-    background: rgba(255, 255, 255, 0.06);
-    border-color: rgba(255, 255, 255, 0.32);
+  .footer-grid { display: grid; gap: 1.75rem; padding-block: 2rem 1.5rem; }
+  .signature { display: grid; grid-template-columns: 52% 1fr; align-items: center; min-width: 0; }
+  .logo { justify-self: start; font-size: clamp(1.42rem, 6.95vw, 2rem); }
+  .signature p { grid-column: 1 / -1; font-size: clamp(.96rem, 1.34vw, 1.15rem); letter-spacing: -.025em; margin-top: .8rem; }
+  .site-footer-address {
+    display: block;
+    font-size: 1.56em;
+    color: var(--color-lime);
+    letter-spacing: -.015em;
   }
-
-  .site-footer-bottom {
-    padding-top: 2rem;
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
+  .postcard {
+    grid-area: 1 / 2;
+    width: 98%;
+    position: relative;
+    transform: rotate(-4deg);
   }
-
-  .site-footer-legal {
-    font-size: 0.8rem;
-    color: rgba(255, 255, 255, 0.55);
+  .postcard img { width: 88%; }
+  .postmark {
+    position: absolute;
+    top: -8%;
+    right: 0;
+    width: max(5rem, 48%);
+    color: #111;
+    transform: rotate(14deg);
+    container-type: inline-size;
   }
-
-  .site-footer-legal-links {
-    list-style: none;
-    margin: 0;
-    padding: 0;
+  .postmark svg { width: 100%; }
+  .postmark span {
+    display: grid;
+    justify-items: center;
+    place-content: center;
+    position: absolute;
+    inset: 0 0 7% 38%;
+    font-size: 7.4cqw;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    line-height: 1.06;
+  }
+  .postmark strong { font-size: 2.45em; line-height: .96; letter-spacing: -.03em; }
+  .services li + li { border-top: 1px solid var(--rule); }
+  .services a {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: .85rem;
+    padding-block: .45rem;
+  }
+  .art {
+    display: grid;
+    place-items: center;
+    width: 2.88rem;
+    height: 2.88rem;
+    border-radius: .82rem;
+    background: color-mix(in srgb, var(--accent) 23%, white);
+  }
+  .art :global(svg) { width: 93%; }
+  .service-name { line-height: 1.2; font-size: clamp(.96rem, 1.3vw, 1.13rem); font-weight: 700; }
+  .service-name small { display: block; font-size: .83rem; font-weight: 500; color: var(--muted); margin-top: .24rem; letter-spacing: -.01em; }
+  .services a > :global(svg), .social a :global(svg:last-child) { color: var(--muted); }
+  .more { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .more a { font-size: 1rem; }
+  .social a { gap: .45rem; }
+  .bottom {
+    border-top: 1px solid var(--rule);
     display: flex;
     flex-wrap: wrap;
-    gap: 1rem 1.5rem;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding-block: .9rem 1.4rem;
+    font-size: .84rem;
+    color: var(--muted);
   }
-
-  .site-footer-legal-links a {
-    font-size: 0.8rem;
-    color: rgba(255, 255, 255, 0.7);
+  .bottom p { order: 3; flex-basis: 100%; }
+  .legal { display: grid; justify-items: start; }
+  .legal a { letter-spacing: -.01em; font-weight: 500; }
+  .up { flex-direction: column-reverse; gap: .5rem; color: white; font-size: .9rem; }
+  .up span {
+    display: grid;
+    place-items: center;
+    height: 44px;
+    width: 44px;
+    border-radius: 50%;
+    color: var(--color-black);
+    background: var(--color-lime);
+    transform: rotate(-90deg);
   }
-
-  .site-footer-legal-links a:hover,
-  .site-footer-legal-links a[aria-current='page'] {
-    color: var(--color-off-white);
+  .footer-grid a:is(:hover, :focus-visible), .bottom a:is(:hover, :focus-visible), a[aria-current="page"] { color: var(--color-lime); }
+  a[aria-current="page"] { text-decoration: underline; text-underline-offset: .26em; }
+  .contact-links a:not(.whatsapp):hover { text-decoration: underline; text-decoration-thickness: .055em; text-underline-offset: .13em; }
+  .whatsapp:hover { background: #392599; }
+  .services a:is(:hover, :focus-visible) > :global(svg) { color: currentColor; }
+  @media (max-width: 359px) {
+    .whatsapp { padding: .65rem .82rem; gap: .35rem; }
+    .whatsapp :global(svg:last-child) { display: none; }
+    .services a { gap: .65rem; }
+    .social a { font-size: .93rem; }
   }
-
-  @media (min-width: 768px) {
-    .site-footer-top {
-      grid-template-columns: 1.2fr 2fr;
-      gap: 4rem;
+  @media (min-width: 540px) {
+    .signature p { grid-column: 1; margin-top: .4rem; }
+    .postcard { grid-row: 1 / 3; }
+    .postmark { top: 3%; width: 39%; }
+  }
+  @media (min-width: 580px) {
+    .legal { display: flex; flex-wrap: wrap; column-gap: 1.3rem; }
+    .up { flex-direction: row; gap: .75rem; }
+  }
+  @media (min-width: 720px) {
+    .contact-links { grid-template-columns: 1fr auto auto; column-gap: 1.1rem; padding-block: 2rem; }
+    .email { grid-column: auto; font-size: 4.1vw; }
+    .call { font-size: 1rem; }
+    .footer-grid { grid-template-columns: 1fr 1.2fr; gap: 2rem; padding-block: 2.6rem 2rem; }
+    .signature { display: block; }
+    .signature p { margin-block: 1rem 2rem; }
+    .postcard { width: min(94%, 22rem); margin: .6rem 0 .5rem 1%; }
+    .eyebrow { margin-bottom: .85rem; }
+    .services a { padding-block: .58rem; }
+    .more { grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 1.8rem; }
+    .more ul { display: flex; flex-wrap: wrap; column-gap: 1rem; }
+    .more a { font-size: .94rem; }
+    .bottom { padding-block: 1.2rem 1.7rem; }
+  }
+  @media (min-width: 980px) {
+    .contact-links { column-gap: clamp(1.75rem, 3.5vw, 4rem); padding-block: clamp(2rem, 3vw, 3.25rem); }
+    .email { font-size: min(4.5vw, 4.25rem); }
+    .call { font-size: clamp(1.12rem, 1.6vw, 1.45rem); }
+    .whatsapp { padding: 1rem 1.38rem; font-size: 1rem; gap: .6rem; }
+    .footer-grid {
+      grid-template-columns: 1fr 1.15fr .55fr;
+      gap: clamp(2.4rem, 6vw, 6.5rem);
+      padding-block: clamp(3rem, 5vw, 5rem) clamp(2.4rem, 4vw, 4rem);
     }
-    .site-footer-nav {
-      grid-template-columns: 1.4fr 1fr;
+    .logo { font-size: clamp(2rem, 3.1vw, 2.9rem); }
+    .signature p { margin-block: 1.15rem 1.75rem; }
+    .services a { padding-block: .6rem; gap: 1rem; }
+    .art { width: 3rem; height: 3rem; }
+    .more { grid-column: auto; display: flex; flex-direction: column; justify-content: start; gap: 1.85rem; }
+    .more ul { display: block; }
+    .more a { font-size: 1.05rem; }
+    .bottom { padding-block: 1.35rem; }
+    .bottom p { order: 0; flex-basis: auto; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .letter, .postcard, .art, .services a > :global(svg), .email :global(svg:last-child), .up span {
+      transition: transform .24s cubic-bezier(.22, 1, .36, 1);
     }
-    .site-footer-bottom {
-      flex-direction: row;
-      align-items: center;
-      justify-content: space-between;
-    }
+    .email:is(:hover, :focus-visible) .letter { transform: translateY(-9px); }
+    .email:is(:hover, :focus-visible) :global(svg:last-child), .services a:is(:hover, :focus-visible) > :global(svg) { transform: translate(2px,-2px); }
+    .services a:is(:hover, :focus-visible) .art { transform: rotate(-8deg) scale(1.08); }
+    .postcard:hover { transform: rotate(-1deg); }
+    .up:is(:hover, :focus-visible) span { transform: translateY(-3px) rotate(-90deg); }
   }
 </style>

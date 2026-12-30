@@ -1,0 +1,143 @@
+---
+import Icon from '@components/ui/Icon.astro';
+import { workshopPhotos } from '@data/demo';
+import Switcher from './Switcher.astro';
+const pictures = ['fachada', 'interior', 'coleccion'] as const;
+const steps = ['Búsqueda', 'Ficha', 'Ruta'];
+---
+<Switcher name="mapa" label="Pasos para encontrar el taller" options={steps} initial={1}>
+  {steps.map((_, index) => (
+    <div class="result">
+      {index === 1 ? <>
+        <div class="showroom" aria-live="polite">
+          {pictures.map((photo, i) => <img hidden={i !== 0} width="620" height="620" src={`/demos/${photo}.webp`} loading="lazy" alt={workshopPhotos[photo]}/>)}
+          <div class="thumbnails" role="radiogroup" aria-label="Fotos de la ficha">
+            {pictures.map((photo, i) => <label>
+              <input type="radio" name="foto-taller" checked={i === 0} value={photo} aria-label={workshopPhotos[photo]}/>
+              <img src={`/demos/${photo}.webp`} width="50" height="50" loading="lazy" alt=""/>
+            </label>)}
+          </div>
+        </div>
+        <div class="place">
+          <strong>Taller de cerámica</strong>
+          <p>Vajillas artesanales · Recogida en tienda</p>
+        </div>
+        <div class="actions">
+          <button type="button" data-step="2"><Icon name="map-pin" size={18}/>Cómo llegar</button>
+          <button type="button" data-info="horario" aria-expanded="false" aria-controls="horario"><Icon name="clock" size={18}/>Horario</button>
+          <button type="button" data-info="llamada" aria-expanded="false" aria-controls="llamada"><Icon name="phone" size={18}/>Llamar</button>
+        </div>
+        <div aria-live="polite">
+          <div id="horario" class="notice" hidden>
+            <p>Lunes a viernes · 10:00 a 19:00</p>
+            <p>Sábado · 10:00 a 14:00</p>
+            <p>Domingo · Cerrado</p>
+          </div>
+          <div id="llamada" class="notice" hidden>
+            <b>Llamada de prueba al taller</b>
+            <p>En una ficha real se abriría el teléfono para llamar al negocio.</p>
+          </div>
+        </div>
+      </> : <>
+        {index === 0 && <p class="search"><Icon name="map-pin"/>Cerámica cerca de mí</p>}
+        <div class="plan" aria-hidden="true">
+        <svg viewBox="0 0 500 222" width="500" height="222" fill="none">
+          <rect width="500" height="222" fill="#ede9df"/>
+          <path fill="#badf9b" d="M265 24H382V103H265Z M75 133l45-17 23 67-47 15Z M410 172h90v50h-90Z"/>
+          <path stroke="#92d7ee" stroke-width="36" d="M170-20Q252 51 203 112T193 260"/>
+          <g stroke="white" stroke-width="8">
+            <path d="M-20 55L222-26M-20 108L191 43M-20 164L182 98M-20 236L167 171M31-10L119 240M100-12L179 222M-6 125L38 229"/>
+            <path d="M235 20H515M221 62H261M385 62H510M178 108H526M223 166H520M260 205H529M260-15V240M333 108V229M388-10V231M461 0V230"/>
+          </g>
+          <path d="M0 224L162 166H500" stroke="white" stroke-width="18"/>
+          <path d="M0 224L162 166H500" stroke="#f8d090" stroke-width="10"/>
+          <g fill="#7fb982">
+            {[[281,46],[312,70],[350,45],[367,82],[113,152],[436,190]].map(([x,y]) => <circle cx={x} cy={y} r="9" />)}
+          </g>
+          {index === 2 && <path class="route" pathLength="1" stroke="#1b40ae" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" d="M60 86L95 190 162 166H260V108H388V62"/>}
+          <circle cx="60" cy="86" r="22" fill="#5788e8" fill-opacity=".26"/>
+          <circle cx="60" cy="86" r="10" stroke="white" stroke-width="4" fill="#1b40ae"/>
+          <g transform="translate(388 62)">
+            <ellipse cy="2" rx="14" ry="4" fill="#173629" opacity=".22"/>
+            <path d="M0 0Q-22-20-22-33a22 22 0 1 1 44 0Q22-20 0 0Z" fill="#126945" stroke="white" stroke-width="3"/>
+            <circle cy="-33" r="8" fill="white"/>
+          </g>
+        </svg>
+        <span>Mapa ilustrativo</span>
+        </div>
+        <div class="info">
+          <img src="/demos/fachada.webp" alt="" width="68" height="68" loading="lazy"/>
+          <div>
+            <strong>{index === 0 ? 'Taller de cerámica' : 'Cómo llegar al taller'}</strong>
+            <p>{index === 0 ? 'Tienda de artesanía' : 'Cruza el puente y sigue la calle del parque hasta la puerta azul.'}</p>
+          </div>
+          <button type="button" data-step="1">{index === 0 ? 'Ver ficha' : 'Volver a la ficha'}</button>
+        </div>
+      </>}
+    </div>
+  ))}
+</Switcher>
+<script>
+  for (const map of document.querySelectorAll<HTMLElement>('[data-switch="mapa"]')) {
+    const tabs = map.querySelectorAll<HTMLInputElement>('[name=mapa]');
+    const images = map.querySelectorAll<HTMLImageElement>('.showroom > img');
+    const choices = map.querySelectorAll<HTMLInputElement>('[name=foto-taller]');
+    const controls = map.querySelectorAll<HTMLButtonElement>('[data-info]');
+    const updatePhoto = () => images.forEach((image, i) => { image.hidden = !choices[i].checked; });
+    choices.forEach(input => { input.onchange = updatePhoto; });
+    updatePhoto();
+    for (const button of map.querySelectorAll<HTMLButtonElement>('[data-step]')) {
+      button.onclick = () => {
+        const tab = tabs[Number(button.dataset.step)];
+        tab.click();
+        tab.focus();
+      };
+    }
+    for (const button of controls) {
+      button.onclick = () => {
+        controls.forEach(control => {
+          const show = control === button && control.getAttribute('aria-expanded') !== 'true';
+          control.setAttribute('aria-expanded', String(show));
+          map.querySelector<HTMLElement>('#' + control.dataset.info)!.hidden = !show;
+        });
+      };
+    }
+  }
+</script>
+<style>
+  .result { font-size: .92rem; }
+  .plan, .showroom { border-radius: 1rem; position: relative; overflow: hidden; }
+  .plan svg { width: 100%; height: auto; }
+  .plan span { position: absolute; bottom: .4rem; right: .4rem; border-radius: 1rem; background: white; font-size: .73rem; padding: .18rem .55rem; }
+  .showroom > img { width: 100%; height: clamp(178px, 42cqi, 240px); object-fit: cover; object-position: center 52%; }
+  .thumbnails { display: flex; flex-direction: column; gap: .45rem; position: absolute; right: .8rem; top: 50%; transform: translateY(-50%); }
+  label { position: relative; }
+  input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+  label img { border-radius: .65rem; width: clamp(44px, 10cqi, 54px); border: 2px solid white; box-shadow: 0 2px 6px #0005; }
+  input:checked + img { outline: 3px solid #134f3c; }
+  input:focus-visible + img { outline: 4px solid #5638e6; }
+  .info, .search, .actions, button { display: flex; align-items: center; gap: .65rem; }
+  .search { margin-bottom: .85rem; padding: .65rem 1rem; border-radius: 2rem; background: #e5f5ec; color: #0e4b38; font-weight: 700; }
+  .info, .place { margin-top: 1rem; }
+  .info img { width: 16%; border-radius: .75rem; }
+  .place strong, .info strong { font-size: clamp(1.15rem, 4.5cqi, 1.6rem); letter-spacing: -.035em; }
+  .place p, .info p { color: #555; }
+  .actions { margin-top: .9rem; gap: .4rem; }
+  button { flex: 1; min-height: 46px; gap: .4rem; justify-content: center; background: #e5f5ec; border-radius: 2rem; color: #114d38; font-weight: 700; font-size: .88rem; padding-inline: .5rem; }
+  .actions button:first-child { flex: 1.25; }
+  .info button { margin-left: auto; min-width: 6rem; padding: .5rem .85rem; }
+  button:first-child, button[aria-expanded=true], button:hover { color: white; background: #12563c; }
+  .notice { margin-top: .7rem; padding: .75rem 1rem; border-radius: .85rem; background: #edf6ef; }
+  @container (max-width: 393px) {
+    .actions button { flex-direction: column; padding: .6rem 0; font-size: .76rem; border-radius: .8rem; }
+    .info { flex-wrap: wrap; }
+    .info div { flex: 1; }
+    .info button { min-width: 100%; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .route { stroke-dasharray: 1; animation: directions 1.1s ease-out; }
+    @keyframes directions { from { stroke-dashoffset: 1; } }
+    .showroom > img:not([hidden]) { animation: photo .42s ease-out; }
+    @keyframes photo { from { transform: scale(1.04); opacity: .7; } }
+  }
+</style>

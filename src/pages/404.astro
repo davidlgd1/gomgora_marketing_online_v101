@@ -1,129 +1,158 @@
 ---
-import BaseLayout from '@layouts/BaseLayout.astro';
 import Button from '@components/ui/Button.astro';
+import Icon from '@components/ui/Icon.astro';
+import NotFoundArt from '@components/ui/NotFoundArt.astro';
+import ServiceArt from '@components/ui/ServiceArt.astro';
+import { comparison } from '@data/comparison';
+import { navigation } from '@data/navigation';
 import { services } from '@data/services';
+import editorial from '@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2?url';
+import bold from '@fontsource/manrope/files/manrope-latin-700-normal.woff2?url';
+import BaseLayout from '@layouts/BaseLayout.astro';
 
-const title = 'Página no encontrada | Gomgora';
-const description = 'La página que buscas no existe o se ha movido. Te ayudamos a encontrar lo que necesitas.';
+const title = 'Error 404 · Página no encontrada | Gomgora';
+const description = 'No encontramos la página que buscas. Vuelve al inicio, consulta los cinco servicios de Gomgora o contacta con nosotros.';
+const { compare } = navigation.services;
 ---
 
-<BaseLayout
-  title={title}
-  description={description}
-  pageType="legal"
->
-  <section class="not-found section-spacing">
-    <div class="container-main not-found-inner">
-      <p class="eyebrow">Error 404</p>
-      <h1 class="not-found-title">
-        Esta página <span class="text-serif">no existe</span> o se ha movido.
-      </h1>
-      <p class="not-found-desc">
-        Es posible que el contenido esté disponible desde otro lugar. Aquí tienes algunas rutas que pueden servirte.
-      </p>
+<BaseLayout title={title} description={description} pageType="not-found" noindex>
+  <Fragment slot="head">
+    {[bold, editorial].map(href => <link rel="preload" as="font" type="font/woff2" crossorigin="anonymous" href={href} />)}
+  </Fragment>
 
-      <div class="not-found-actions">
-        <Button href="/" variant="primary" size="lg">Volver al inicio</Button>
-        <Button href="/contacto/" variant="secondary" size="lg">Solicitar diagnóstico</Button>
+  <div class="container-main recovery">
+    <section class="missing" aria-labelledby="missing-title">
+      <div class="illustration"><NotFoundArt /></div>
+      <div class="message">
+        <h1 id="missing-title"><span class="sr-only">Error 404. </span>No encontramos <span class="text-serif">esta página.</span></h1>
+        <p>Puede que el enlace haya cambiado o que la dirección esté incompleta.</p>
+        <div class="actions">
+          <Button href="/" iconName="arrow-left" iconPosition="left">Volver al inicio</Button>
+          <a class="shortcut" href={navigation.cta.href}>Contactar <Icon name="arrow-up-right" size={20} /></a>
+        </div>
       </div>
+    </section>
 
-      <div class="not-found-grid">
-        {Object.values(services).map((service) => (
-          <a href={service.href} class="not-found-card" style={`--sc:${service.colorHex}`}>
-            <span class="not-found-dot" aria-hidden="true"></span>
-            <div>
-              <p class="eyebrow not-found-descriptor">{service.descriptor}</p>
-              <h3>{service.name}</h3>
-            </div>
-          </a>
+    <nav class="directory" aria-labelledby="directory-title">
+      <div class="heading">
+        <h2 id="directory-title">
+          <span class="long-title">¿Buscabas un servicio?</span>
+          <span class="short-title">{navigation.services.label}</span>
+        </h2>
+        <a class="shortcut" href={compare.href}>{compare.label} <Icon name="arrow-right" size={20} /></a>
+      </div>
+      <ul class="folders">
+        {Object.values(services).map(service => (
+          <li style={`--accent:${service.colorHex}`}>
+            <a class="folder" href={service.href}>
+              <svg class="folder-shape" aria-hidden="true" viewBox="0 0 240 140" preserveAspectRatio="none" fill="var(--paper)">
+                <path d="M1 128V12Q1 1 12 1H90Q98 1 103 8L112 20Q116 26 124 26H228Q239 26 239 37V128Q239 139 228 139H12Q1 139 1 128Z"
+                  stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke" />
+              </svg>
+              <span class="art"><ServiceArt service={service.key} /></span>
+              <span class="label">{comparison[service.key].label}</span>
+              <span class="brand"><span class="sr-only">Gomgora </span>{service.shortName}</span>
+              <span class="arrow"><Icon name="arrow-up-right" size={23} strokeWidth={2} /></span>
+            </a>
+          </li>
         ))}
-      </div>
-    </div>
-  </section>
+      </ul>
+    </nav>
+  </div>
 </BaseLayout>
 
 <style>
-  .not-found {
-    padding-block: clamp(4rem, 8vw, 7rem);
+  .recovery { --space: clamp(2.5rem, 4.6vw, 4.6rem); padding-bottom: var(--space); }
+  .missing { display: grid; align-items: center; gap: 1.2rem; padding-block: 1.5rem 2rem; }
+  .illustration { width: min(80%, 19rem); margin-inline: auto; }
+  h1 { font-size: clamp(2.15rem, 10.1vw, 4.25rem); letter-spacing: -.061em; word-spacing: .055em; line-height: 1.02; }
+  h1 .text-serif { display: block; color: #5836dc; font-size: 1.24em; letter-spacing: -.025em; word-spacing: normal; line-height: 1.02; }
+  .message p {
+    margin-top: clamp(1.05rem, 1.8vw, 1.8rem);
+    max-width: 39ch;
+    font-size: clamp(1.04rem, 1.54vw, 1.36rem);
+    letter-spacing: -.018em;
+    line-height: 1.45;
+    text-wrap: pretty;
   }
-
-  .not-found-inner {
-    max-width: 880px;
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-  }
-
-  .not-found-title {
-    font-size: clamp(2.6rem, 6vw, 5rem);
-    line-height: 0.98;
-    margin: 0;
-  }
-
-  .not-found-desc {
-    color: var(--color-gray-medium);
-    font-size: 1.1rem;
-    line-height: 1.55;
-    max-width: 60ch;
-  }
-
-  .not-found-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-  }
-
-  .not-found-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 0.75rem;
-    margin-top: 2rem;
-  }
-
-  .not-found-card {
-    display: flex;
+  .actions { display: flex; align-items: center; gap: clamp(.85rem, 2vw, 1.8rem); margin-top: clamp(1.25rem, 2vw, 2rem); flex-wrap: wrap; }
+  .actions :global(.btn) { font-size: 1rem; padding: 1rem 1.38rem; }
+  .shortcut {
+    display: inline-flex;
+    width: fit-content;
+    min-height: 44px;
+    gap: .55rem;
     align-items: center;
-    gap: 1rem;
-    padding: 1.25rem 1.5rem;
-    background: var(--color-white);
-    border: 1px solid rgba(17, 17, 17, 0.08);
-    border-radius: var(--radius-large);
-    color: var(--color-black);
-    transition: border-color 220ms ease, transform 220ms ease;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.3;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: .28em;
   }
-
-  .not-found-card:hover {
-    border-color: var(--sc);
-    transform: translateY(-2px);
+  .shortcut:hover { text-decoration-thickness: 2px; }
+  .recovery :global(a:focus-visible) { outline: 3px solid #5029cf; outline-offset: 4px; }
+  .recovery :global(a) { scroll-margin-block: 6rem; }
+  .directory { display: grid; gap: .75rem; border-top: 1.5px solid #111; padding-top: .75rem; }
+  .heading { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+  .long-title { display: none; }
+  h2 { font-size: clamp(1.44rem, 2.4vw, 2.1rem); line-height: 1.15; letter-spacing: -.048em; }
+  .folders { display: grid; gap: .6rem; }
+  .folder {
+    --paper: color-mix(in srgb, var(--accent) 25%, white);
+    display: grid;
+    grid-template-columns: 3.85rem 1fr auto;
+    align-items: center;
+    column-gap: .85rem;
+    padding: .5rem .85rem .5rem .55rem;
+    background: var(--paper);
+    border-radius: .82rem;
+    line-height: 1.2;
+    position: relative;
   }
-
-  .not-found-dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: var(--sc);
-    flex-shrink: 0;
+  .folder-shape { display: none; }
+  .art { grid-area: 1 / 1 / 3; }
+  .label { font-size: clamp(1.13rem, 2.7vw, 1.42rem); letter-spacing: -.04em; font-weight: 700; align-self: end; }
+  .brand { grid-area: 2 / 2; align-self: start; font-size: .88rem; font-weight: 600; margin-top: .2rem; }
+  .arrow { grid-area: 1 / 3 / 3; }
+  .folder:is(:hover, :focus-visible) { --paper: color-mix(in srgb, var(--accent) 44%, white); }
+  @media (prefers-reduced-motion: no-preference) {
+    .art, .arrow, .shortcut :global(svg) { transition: transform .21s ease-out; }
+    .folder:is(:hover, :focus-visible) .art { transform: translateY(-8%) rotate(-7deg); }
+    .folder:is(:hover, :focus-visible) .arrow { transform: translate(2px, -2px); }
+    .shortcut:hover :global(svg) { transform: translateX(3px); }
   }
-
-  .not-found-descriptor {
-    color: var(--sc);
-    margin: 0 0 0.2rem;
+  @media (max-width: 359px) {
+    .actions :global(.btn) { font-size: .93rem; padding-inline: .85rem; }
+    .shortcut { font-size: .94rem; gap: .3rem; }
   }
-
-  .not-found-card h3 {
-    font-size: 1.05rem;
-    margin: 0;
+  @media (min-width: 540px) {
+    .directory { gap: 1.35rem; padding-top: 1.25rem; }
+    .short-title { display: none; }
+    .long-title { display: inline; }
   }
-
-  @media (min-width: 700px) {
-    .not-found-grid {
-      grid-template-columns: repeat(2, 1fr);
+  @media (min-width: 720px) {
+    .missing { grid-template-columns: 1fr 1.06fr; gap: 2vw; padding-block: var(--space); }
+    .illustration { grid-area: 1 / 2; width: 100%; }
+    h1 { font-size: min(5.35vw, 4.92rem); }
+    .message p { max-width: 37ch; }
+  }
+  @media (min-width: 900px) {
+    .folders { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(.9rem, 1.5vw, 1.7rem); }
+    .folder {
+      grid-template-columns: 1fr auto;
+      grid-template-rows: 1fr auto;
+      aspect-ratio: 240 / 140;
+      background: none;
+      padding: 0 7% 7%;
+      column-gap: .24rem;
+      isolation: isolate;
     }
-  }
-
-  @media (min-width: 1100px) {
-    .not-found-grid {
-      grid-template-columns: repeat(3, 1fr);
-    }
+    .folder-shape { display: block; position: absolute; width: 100%; height: 100%; z-index: -1; }
+    .art { position: absolute; width: 40%; right: 5%; top: -3%; grid-area: auto; }
+    .brand { grid-area: 1 / 1; justify-self: start; margin-top: min(1.38vw, 1.28rem); font-size: clamp(.83rem, 1.1vw, 1rem); }
+    .label { grid-area: 2 / 1; font-size: clamp(1rem, 1.63vw, 1.52rem); }
+    .arrow { grid-area: 2 / 2; width: min(1.75vw, 1.65rem); }
+    .arrow :global(svg) { width: 100%; }
   }
 </style>

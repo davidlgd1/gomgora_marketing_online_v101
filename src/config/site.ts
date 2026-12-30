@@ -1,3 +1,6 @@
+const city = 'Alcalá de Guadaíra';
+const province = 'Sevilla';
+
 export const siteConfig = {
   name: 'Gomgora',
   legalName: 'Gomgora Marketing Online, S.L.',
@@ -9,12 +12,11 @@ export const siteConfig = {
   email: 'hola@gomgora.com',
   legalEmail: 'legal@gomgora.com',
   taxId: 'B75757120',
-  address: {
-    street: 'Escultor Diego de Siloe, 28',
-    postalCode: '41500',
-    city: 'Alcalá de Guadaíra',
-    province: 'Sevilla',
-    country: 'España',
+  address: `${city}, ${province}`,
+  postalAddress: {
+    '@type': 'PostalAddress',
+    addressLocality: city,
+    addressRegion: province,
   },
   phones: ['650 45 32 28', '646 753 270'],
   whatsapp: '34650453228',
@@ -24,9 +26,20 @@ export const siteConfig = {
     instagram: 'https://www.instagram.com/gomgora/',
     linkedin: 'https://www.linkedin.com/company/gomgora/',
   },
-  defaultOgImage: '/og-default.svg',
-  favicon: '/favicon.svg',
+  defaultOgImage: {
+    src: '/og-default.png?v=2',
+    width: 1200,
+    height: 630,
+    type: 'image/png',
+    alt: 'Gomgora, diseño web y marketing. El ordenador sonriente con los símbolos de diseño web, tiendas online, redes sociales, SEO local y vídeos.',
+  },
+  logo: '/logo-gomgora.png',
+  favicon: '/favicon.svg?v=2',
+  touchIcon: '/apple-touch-icon.png',
   foundedYear: 2018,
 } as const;
+
+// Solo se muestra en el aviso legal. El resto de la web usa siteConfig.address.
+export const legalAddress = `Escultor Diego de Siloe, 28, 41500 ${siteConfig.address}`;
 
 export type SiteConfig = typeof siteConfig;

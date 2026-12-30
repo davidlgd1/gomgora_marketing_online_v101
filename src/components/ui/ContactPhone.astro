@@ -1,0 +1,60 @@
+---
+const holes = Array.from({ length: 10 }, (_, i) => (i * 29 - 53) * Math.PI / 180);
+---
+<svg viewBox="0 0 448 228" width="448" height="228" aria-hidden="true" fill="none" stroke="#111" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <pattern id="phone-dots" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+      <circle cx="2.5" cy="2.5" r="1.15" stroke="none" fill="#111" />
+    </pattern>
+  </defs>
+  <ellipse cx="227" cy="209" rx="131" ry="9" fill="#111" stroke="none" />
+  <!-- Cable en espiral -->
+  <path stroke-width="5" d="M124 92C29 92 116 204 60 196 23 191 65 139 80 197 84 219 52 209 83 178 107 154 126 222 94 205 73 194 127 160 128 191 129 211 110 205 118 188L161 157" />
+  <g transform="rotate(-4 217 140)">
+    <!-- Carcasa y horquilla -->
+    <path d="M140 123L153 84Q157 78 166 81L178 100H251L263 80Q274 75 277 86L284 114 319 177V199Q319 209 305 209H127Q114 209 114 197V178Z" fill="#111"/>
+    <path class="enamel" d="M120 174L149 112 155 85Q157 77 165 80L177 96H247L258 81Q264 76 270 82L279 110 312 170Q317 177 315 189V195Q315 202 303 202H128Q116 202 116 192V182Z"/>
+    <path d="M131 164L149 119Q152 113 165 113H263" stroke="white" opacity=".8" />
+    <path d="M115 184Q116 188 130 188H300Q313 188 315 185V192Q315 202 304 202H125Q115 202 115 193Z" fill="url(#phone-dots)" stroke-width="2.5"/>
+    <path d="M277 107L307 168Q313 180 297 180H269Z" fill="url(#phone-dots)" stroke="none"/>
+    <!-- Disco -->
+    <g transform="translate(214 145) scale(1 .71)">
+      <circle cy="5" r="55" fill="#111" />
+      <circle r="55" fill="#fffdf3" />
+      {holes.map(angle => <circle cx={41 * Math.cos(angle)} cy={41 * Math.sin(angle)} r="7" fill="#111" />)}
+      <path d="M32 17L56 35 65 20 33 9Z" fill="#111" />
+      <circle r="26" class="enamel" />
+      <path d="M-11 5q11 14 22 0M-6-8v4M6-8v4" stroke-width="4" />
+    </g>
+    <!-- Auricular -->
+    <g class="handset">
+      <path d="M94 80C100 9 299 0 333 65L337 87Q337 104 285 103L263 93 256 73Q221 55 171 78L165 99Q144 112 102 103L93 96Z" fill="#111"/>
+      <path class="enamel" d="M93 73C95 28 158 21 205 19S313 24 327 58L333 78 263 85 255 65Q214 50 169 68L160 89 92 90Z"/>
+      <path d="M107 62Q122 35 183 32M192 31h9" stroke="white" stroke-width="5" />
+      <path d="M128 88Q149 43 210 45T306 78L267 85 255 65Q213 48 169 68L158 92Z" fill="url(#phone-dots)" stroke="none"/>
+      <path class="enamel" d="M89 82Q89 75 98 75H155Q167 75 167 84V94Q167 101 158 101H96Q87 101 88 93ZM260 75Q260 68 267 68H325Q336 68 336 77V87Q336 95 328 95H269Q260 95 260 88Z"/>
+      <path d="M99 84H125M270 77H293" stroke="white" />
+    </g>
+  </g>
+  <!-- Conversación -->
+  <g transform="rotate(9 373 62)">
+    <path d="M312 51C312 10 427 0 429 53 431 82 396 95 362 92L332 113 334 84Q313 76 312 51Z" fill="#111" />
+    <path d="M316 47C316 4 430 0 433 48 435 78 402 90 366 87L337 107 340 79Q317 71 316 47Z" fill="var(--color-lime)" />
+    {[351, 374, 397].map(x => <circle cx={x} cy="50" r="6" fill="#111" stroke="none"/>)}
+  </g>
+  <path d="M29 79Q50 78 54 48 56 74 79 78 57 81 53 107 51 84 29 79ZM353 156Q372 152 375 131 379 153 398 156 379 159 376 181 372 161 353 156Z" fill="#f6b73c" />
+  <path d="M68 29L86 42M99 12L103 27M65 47L77 50M337 129L346 116M346 137L361 130" stroke-width="4" />
+</svg>
+<style>
+  svg { width: 100%; }
+  .enamel { fill: var(--phone-color, var(--color-primary)); }
+  @media (prefers-reduced-motion: no-preference) {
+    .enamel { transition: fill .25s ease; }
+    .handset { transform-origin: 50% 30%; }
+    svg:hover .handset { animation: ring .45s ease-out; }
+  }
+  @keyframes ring {
+    25% { transform: translateY(-7px) rotate(3deg); }
+    60% { transform: translateY(-6px) rotate(-2deg); }
+  }
+</style>

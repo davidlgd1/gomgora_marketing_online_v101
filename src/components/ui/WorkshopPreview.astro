@@ -1,0 +1,114 @@
+---
+import type { ServiceKey } from '@data/services';
+import ServiceArt from './ServiceArt.astro';
+
+interface Props { service: ServiceKey }
+const { service } = Astro.props;
+---
+
+<div class="sample" aria-hidden="true">
+  {service === 'impulso' && (
+    <div class="paper web">
+      <div class="chrome"><i></i><i></i><i></i></div>
+      <img src="/demos/interior.webp" width="621" height="621" loading="lazy" alt="" />
+      <span>Taller de<br />cerámica</span>
+      <b></b>
+    </div>
+  )}
+  {service === 'escala' && (
+    <div class="paper shop">
+      <img src="/demos/taza-azul.webp" width="621" height="621" loading="lazy" alt="" />
+      <div><span>Taza<br />Ondas</span><i></i><i></i><i></i><b></b></div>
+    </div>
+  )}
+  {service === 'pulso' && (
+    <div class="paper post">
+      <div><i></i><b></b></div>
+      <img src="/demos/coleccion.webp" width="621" height="621" loading="lazy" alt="" />
+      <svg viewBox="0 0 70 14" stroke="#111" stroke-width="1.7" fill="none" stroke-linejoin="round">
+        <path d="M7 12Q-3 5 2 2 5 0 7 4 10 0 13 3 16 6 7 12Z" fill="#ff6257"/>
+        <path d="M26 2a5 5 0 1 1-4 8l-3 1 1-3a5 5 0 0 1 6-6ZM36 6l14-4-4 10-3-4-7-2 14-4"/>
+      </svg>
+    </div>
+  )}
+  {service === 'territorio' && (
+    <div class="paper local">
+      <svg viewBox="0 0 170 65" fill="none">
+        <path fill="#d9e8d1" d="M0 0h170v65H0z"/>
+        <path d="m0 8 108 52M15 66 66 1m11-8 87 85M0 46l172-29m-65 54 41-74" stroke="#fff" stroke-width="8"/>
+        <path d="M-4 49q44-4 48-18T111 9" stroke="#3178ff" stroke-width="4" />
+        <path d="M111 37q-27-33 0-35 27 2 0 35Z" fill="#45b978" stroke="#111" stroke-width="2.5"/>
+        <circle cx="111" cy="14" r="5" fill="#fff" stroke="#111" stroke-width="2"/>
+      </svg>
+      <div><img src="/demos/fachada.webp" width="621" height="621" loading="lazy" alt="" /><span>Taller de<br/>cerámica</span></div>
+    </div>
+  )}
+  {service === 'escena' && (
+    <div class="paper still">
+      <img src="/demos/pincel.webp" width="621" height="621" loading="lazy" alt="" />
+      <span></span>
+    </div>
+  )}
+  <span class="sticker"><ServiceArt service={service} /></span>
+</div>
+
+<style>
+  .sample {
+    position: relative;
+    container-type: inline-size;
+    width: 100%;
+    max-width: 22rem;
+    aspect-ratio: 1.65;
+    margin: auto;
+    font-weight: 700;
+    color: #141414;
+    line-height: 1.02;
+    letter-spacing: -.04em;
+  }
+  .paper {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 68%;
+    aspect-ratio: 1.5;
+    background: white;
+    border: max(1.5px, .86cqw) solid #111;
+    border-radius: 4cqw;
+    box-shadow: -.9cqw 1.32cqw #111;
+    transform: translate(-50%, -50%) rotate(-5deg);
+    overflow: hidden;
+  }
+  .sticker { width: 29%; position: absolute; bottom: 1%; right: 7%; transform: rotate(12deg); }
+  img { object-fit: cover; width: 100%; height: 100%; }
+  .paper span { font-size: 5.2cqw; }
+  i, b { display: inline-block; border-radius: 8cqw; background: var(--accent); }
+  .chrome, .post div { height: 17%; display: flex; align-items: center; gap: 1cqw; padding-inline: 3cqw; }
+  .chrome i { width: 2cqw; height: 2cqw; background: #111; }
+  .web img { width: 49%; height: 83%; margin-left: auto; }
+  .web span, .web b { position: absolute; top: 32%; left: 6%; }
+  .web span { font-family: var(--font-editorial); font-weight: 400; font-size: 7.3cqw; }
+  .web b { width: 24%; top: 73%; height: 9%; }
+  .shop { display: flex; align-items: center; padding: 3cqw; gap: 4cqw; transform: translate(-50%, -50%) rotate(5deg); }
+  .shop img { width: 50%; border-radius: 2cqw; }
+  .shop span { display: block; font-size: 5.6cqw; }
+  .shop i { width: 4.5cqw; height: 4.5cqw; margin: 3.2cqw 1.6cqw 2.2cqw 0; }
+  .shop i:nth-of-type(2) { background: #eb6242; }
+  .shop i:nth-of-type(3) { background: #399565; }
+  .shop b { display: block; width: 17cqw; height: 5cqw; background: #111; }
+  .post { width: 45%; aspect-ratio: .88; }
+  .post div i { width: 5cqw; height: 5cqw; }
+  .post div b { width: 14cqw; height: 1.8cqw; background: #111; }
+  .post img { height: 63%; }
+  .post svg { width: 56%; margin: 2.2cqw; }
+  .local { transform: translate(-50%, -50%) rotate(4deg); }
+  .local svg { height: 54%; width: 100%; }
+  .local div { display: flex; gap: 2.9cqw; padding: 2cqw; align-items: center; height: 46%; }
+  .local img { width: 32%; border-radius: 1.6cqw; }
+  .still { background: #111; border-block-width: 4cqw; border-radius: 2cqw; overflow: visible; }
+  .still::before, .still::after {
+    content: ''; position: absolute; inset: auto 0 103%; height: 1.8cqw;
+    background: repeating-linear-gradient(90deg, transparent 0 2cqw, white 2cqw 5cqw, transparent 5cqw 6cqw);
+  }
+  .still::after { top: 103%; bottom: auto; }
+  .still span { position: absolute; inset: 20% 39%; background: #fff; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+</style>

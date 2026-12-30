@@ -1,0 +1,303 @@
+---
+import Button from '@components/ui/Button.astro';
+import Icon from '@components/ui/Icon.astro';
+import ServiceArt from '@components/ui/ServiceArt.astro';
+import StudioFace from '@components/ui/StudioFace.astro';
+import { contactInfo, contactQuestions } from '@data/contact';
+import { services } from '@data/services';
+---
+
+<form id="contact-form" method="post" action={contactInfo.formspreeEndpoint} aria-labelledby="form-title" data-email={contactInfo.email}>
+  <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp-field" />
+
+  <fieldset class="chooser">
+    <legend id="form-title">¿Qué necesitas?</legend>
+    <div class="choices">
+      {Object.values(services).map(service => (
+        <label class="choice" style={`--accent:${service.colorHex}`}>
+          <input type="radio" name="solucion" value={service.key} required aria-describedby="error-service" data-color={service.colorHex} />
+          <span class="art"><ServiceArt service={service.key} /></span>
+          <span class="caption">{contactQuestions[service.key].label}</span>
+          <span class="sr-only"> · {service.name}</span>
+          <span class="tick"><Icon name="check" size={14} strokeWidth={3} /></span>
+        </label>
+      ))}
+      <label class="choice unsure">
+        <input type="radio" name="solucion" value="no_definido" required aria-describedby="error-service" />
+        <span class="question" aria-hidden="true">?</span>
+        <span class="caption">{contactQuestions.no_definido.label}</span>
+        <span class="tick"><Icon name="check" size={14} strokeWidth={3} /></span>
+      </label>
+    </div>
+    <p class="error" id="error-service"></p>
+  </fieldset>
+
+  <p class="sr-only" aria-live="polite" id="question-update"></p>
+  {Object.entries(contactQuestions).map(([key, questions]) => (
+    <fieldset class="questions" data-questions={key} hidden={key !== 'no_definido'} disabled={key !== 'no_definido'}>
+      <legend class="sr-only">Sobre tu proyecto · {questions.label}</legend>
+      <div class="row">
+        {[
+          { name: 'situacion', label: questions.situation, options: questions.situations },
+          { name: 'objetivo', label: questions.goal, options: questions.goals },
+        ].map(field => (
+          <div class="field">
+            <label for={`${key}-${field.name}`}>{field.label}</label>
+            <div class="select">
+              <select id={`${key}-${field.name}`} name={field.name} required aria-describedby={`error-${key}-${field.name}`}>
+                <option value="">Elige una opción</option>
+                {field.options.map(option => <option>{option}</option>)}
+                <option>{field.name === 'situacion' ? 'Otra situación' : 'Otro objetivo'}</option>
+                <option>Necesito orientación</option>
+              </select>
+              <Icon name="chevron-down" size={18} />
+            </div>
+            <p class="error" id={`error-${key}-${field.name}`}></p>
+          </div>
+        ))}
+      </div>
+      <div class="field">
+        <label for={`${key}-mensaje`}>{questions.message} <span>(opcional)</span></label>
+        <textarea name="mensaje" id={`${key}-mensaje`} rows="3" placeholder={questions.example}></textarea>
+      </div>
+    </fieldset>
+  ))}
+
+  <div class="details">
+    <div class="row">
+      <div class="field">
+        <label for="nombre">Tu nombre</label>
+        <input name="nombre" id="nombre" type="text" autocomplete="name" required minlength="2" aria-describedby="error-name" />
+        <p class="error" id="error-name"></p>
+      </div>
+      <div class="field">
+        <label for="empresa">Empresa <span>(opcional)</span></label>
+        <input name="empresa" id="empresa" type="text" autocomplete="organization" />
+      </div>
+    </div>
+    <div class="row">
+      <fieldset id="reply" hidden>
+        <legend>¿Cómo te respondemos?</legend>
+        <div class="switch">
+          <label><input type="radio" name="canal" value="correo" checked /><Icon name="mail" size={17} /> Correo</label>
+          <label><input type="radio" name="canal" value="telefono" /><Icon name="phone" size={17} /> Teléfono</label>
+        </div>
+      </fieldset>
+      <div class="field" data-channel="correo">
+        <label for="correo">Correo electrónico</label>
+        <input id="correo" name="correo" type="email" autocomplete="email" required aria-describedby="error-email" />
+        <p class="error" id="error-email"></p>
+      </div>
+      <div class="field" data-channel="telefono" hidden>
+        <label for="telefono">Teléfono</label>
+        <input id="telefono" name="telefono" type="tel" autocomplete="tel" inputmode="tel" required disabled aria-describedby="error-phone" />
+        <p class="error" id="error-phone"></p>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <label class="consent">
+      <input type="checkbox" name="consentimiento" required aria-describedby="error-consent" />
+      <span>Acepto la <a href="/politica-privacidad/">política de privacidad</a> y autorizo el uso de mis datos para responder a esta consulta.</span>
+    </label>
+    <p class="error" id="error-consent"></p>
+  </div>
+
+  <div class="actions">
+    <Button type="submit" variant="primary" iconName="arrow-up-right" size="lg" id="contact-submit">
+      <span data-submit-label>Enviar consulta</span>
+    </Button>
+    <p>Primera conversación sin compromiso.</p>
+  </div>
+  <div id="form-status" role="status" aria-live="polite" aria-atomic="true" tabindex="-1" data-tone="idle">
+    <svg class="receipt" viewBox="0 0 124 110" width="124" height="110" stroke="#111" fill="none" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <g transform="rotate(-8 61 55)">
+        <path d="M14 48 59 12l45 36v50H14Z" fill="#111"/>
+        <path d="M18 44 63 9l45 35v49H18Z" fill="#795aff"/>
+        <g class="letter">
+          <rect x="29" y="12" width="68" height="64" rx="14" fill="var(--color-lime)"/>
+          <path d="M36 28q0-9 10-9h8" stroke="white" stroke-width="3"/>
+          <g transform="translate(63 39)"><StudioFace expression="smile"/></g>
+        </g>
+        <path d="M18 44 63 76l45-32v49H18Z" fill="#a58dff"/>
+        <path d="M18 93 56 65q7-6 14 0l38 28Z" fill="#6c4dff"/>
+        <path d="M32 87 50 74" stroke="#fff"/>
+      </g>
+      <path d="M3 32l10 3M14 18l6 9m84-17q0 12 12 12-12 0-12 12 0-12-12-12 12 0 12-12Z" fill="#ffbf3e" stroke-width="3.2"/>
+    </svg>
+    <div><strong>¡Gracias! Hemos recibido tu consulta.</strong> <span data-message></span></div>
+  </div>
+</form>
+
+<script>
+  import { initContactForm } from '@utils/contactForm';
+
+  const form = document.querySelector<HTMLFormElement>('#contact-form');
+  if (form) initContactForm(form);
+</script>
+
+<style>
+  form {
+    grid-area: form;
+    --gap: 1.15rem;
+    --line: #d7d7d4;
+    display: grid;
+    gap: var(--gap);
+    background: white;
+    padding: 1.35rem 1rem 1.5rem;
+    border-radius: 1.4rem;
+    border: 1px solid #e3e3df;
+    min-width: 0;
+    line-height: 1.4;
+    font-size: .94rem;
+    letter-spacing: -.012em;
+  }
+  [hidden] { display: none !important; }
+  .hp-field { position: absolute; left: -10000px; width: 1px; height: 1px; }
+  fieldset, .field, .details, .row, .select { min-width: 0; }
+  label, legend { font-weight: 700; }
+  label span, .actions p { font-weight: 500; color: #585860; }
+  #form-title { font-size: clamp(1.65rem, 2.45vw, 2.25rem); letter-spacing: -.055em; line-height: 1.15; padding: 0; }
+  .choices { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .45rem; margin-top: 1.15rem; }
+  .choice, .switch label {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    cursor: pointer;
+    line-height: 1.2;
+    border-radius: .9rem;
+  }
+  .choice {
+    background: color-mix(in srgb, var(--accent) 18%, white);
+    flex-direction: column;
+    padding: .8rem .1rem;
+    font-size: clamp(.78rem, 1.04vw, .96rem);
+    gap: .45rem;
+    letter-spacing: -.025em;
+  }
+  .choice span { font-weight: 700; color: #111; }
+  .art { width: min(78%, 5rem); }
+  .unsure { --accent: #b7b7ad; }
+  .question { display: grid; place-items: center; font-size: 1.45rem; width: 1.45em; height: 1.45em; border-radius: 50%; border: 2px solid; }
+  .tick {
+    display: grid;
+    place-items: center;
+    background: #111;
+    border-radius: 50%;
+    position: absolute;
+    top: .32rem;
+    right: .32rem;
+    width: 1.22rem;
+    height: 1.22rem;
+    opacity: 0;
+  }
+  .tick :global(svg) { color: white; }
+  input[type="radio"] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; z-index: 1; }
+  .choice:has(:checked) { background: color-mix(in srgb, var(--accent) 30%, white); box-shadow: inset 0 0 0 2px #111, 0 3px 0 #111; }
+  .choice:has(:checked) .tick { opacity: 1; }
+  .choice:has(:focus-visible), .switch label:has(:focus-visible) { outline: 3px solid #5132d7; outline-offset: 3px; z-index: 2; }
+  .row, .questions, .details { display: grid; gap: var(--gap); }
+  .details { border-top: 1px solid var(--line); padding-top: var(--gap); }
+  .row { align-items: start; }
+  .field label, #reply legend { display: block; margin-bottom: .42rem; }
+  .field :is(input, select, textarea) {
+    display: block;
+    appearance: none;
+    width: 100%;
+    border: 1px solid #91918f;
+    border-radius: .74rem;
+    background: white;
+    padding: .72rem .85rem;
+    min-height: 2.95rem;
+    font: inherit;
+    line-height: 1.4;
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: -.01em;
+    outline-offset: 2px;
+  }
+  input, textarea, select, button { scroll-margin-block: 7rem; }
+  .field textarea { resize: vertical; min-height: 5rem; }
+  .field select:invalid, textarea::placeholder { color: #56565c; }
+  .select { position: relative; }
+  .select select { cursor: pointer; padding-right: 2rem; text-overflow: ellipsis; }
+  .select :global(svg) { position: absolute; right: .78rem; top: 50%; transform: translateY(-50%); pointer-events: none; }
+  .switch { display: grid; grid-template-columns: 1fr 1fr; background: #efefec; border-radius: .75rem; padding: 3px; }
+  .switch label { min-height: 44px; gap: .4rem; border-radius: .6rem; font-size: .87rem; }
+  .switch label:has(:checked) { background: #111; color: white; }
+  .consent, .actions { display: flex; align-items: center; gap: .75rem; }
+  .consent { cursor: pointer; min-height: 44px; font-size: .88rem; line-height: 1.45; }
+  .consent span { color: #414146; }
+  .consent a { text-decoration: underline; text-underline-offset: .15em; font-weight: 700; }
+  .consent input { flex: none; width: 1.25rem; height: 1.25rem; cursor: pointer; accent-color: #111; }
+  .actions { flex-wrap: wrap; gap: .75rem 1.15rem; }
+  .actions p { font-size: .86rem; text-wrap: balance; }
+  form :global(#contact-submit:disabled) { opacity: .7; cursor: default; }
+  #form-status[data-tone="idle"], .error:empty,
+  #form-status:not([data-tone="success"]) :is(.receipt, strong) { display: none; }
+  .error { margin-top: .35rem; font-size: .88rem; font-weight: 600; }
+  .field [aria-invalid="true"], .consent [aria-invalid="true"] { outline: 2px solid #a1202d; }
+  #form-status { padding: .95rem; line-height: 1.5; border-radius: .75rem; background: #f1f0eb; font-weight: 600; overflow-wrap: anywhere; }
+  #form-status[data-tone="error"], .error { color: #981629; }
+  #form-status[data-tone="error"] { background: #ffedeb; }
+  #form-status[data-tone="success"] {
+    display: flex;
+    align-items: center;
+    gap: clamp(.65rem, 1.5vw, 1.25rem);
+    background: #e4fabb;
+    color: #111;
+    font-weight: 500;
+    scroll-margin-block: 6rem;
+  }
+  #form-status strong { display: block; font-size: clamp(1.05rem, 1.48vw, 1.25rem); letter-spacing: -.03em; line-height: 1.3; margin-bottom: .28rem; }
+  .receipt { flex: none; width: clamp(3.35rem, 16%, 5.35rem); height: auto; }
+  @media (prefers-reduced-motion: no-preference) {
+    .letter { animation: reveal-letter .38s cubic-bezier(.22,1,.36,1); }
+    @keyframes reveal-letter { from { transform: translateY(14px); } }
+  }
+
+  @media (max-width: 625px), (min-width: 960px) and (max-width: 1080px) {
+    .choice:not(.unsure) .caption { min-height: 2.4em; display: grid; align-items: center; text-wrap: balance; }
+  }
+  @media (max-width: 559px) {
+    form { margin-inline: -.6rem; }
+    .choice { justify-content: space-between; padding-inline: .15rem; }
+    .unsure .caption { min-height: 2.4em; display: grid; align-items: center; }
+    .questions > .field label { min-height: 2.8em; display: flex; align-content: end; flex-wrap: wrap; column-gap: .3em; }
+    .question { margin: auto; }
+    .actions { flex-direction: column; }
+    .actions :global(.btn) { width: 100%; }
+  }
+  @media (min-width: 560px) {
+    form { --gap: 1rem; padding: clamp(1.5rem, 2.4vw, 2.3rem); border-radius: 1.85rem; }
+    .choices { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(.5rem, .8vw, .8rem); margin-top: 1.4rem; }
+    .choice { padding-block: 1rem .9rem; }
+    .unsure { background: transparent; position: absolute; bottom: calc(100% + clamp(1rem, 1.4vw, 1.3rem)); right: 0; min-height: 44px; flex-direction: row; font-size: .89rem; padding: 0 .4rem; }
+    .unsure .caption { text-decoration: underline; text-underline-offset: 3px; }
+    .unsure .question { font-size: .85rem; border-width: 1.5px; }
+    .unsure:has(:checked) { background: #eeeae7; box-shadow: inset 0 0 0 2px; padding-inline: .8rem; }
+    .unsure:has(:checked) .question { visibility: hidden; }
+    .unsure .tick { inset: auto auto auto .8rem; }
+    .row { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1rem; }
+    .field :is(input, select, textarea) { font-size: .95rem; }
+    .field :is(input, select) { height: 3.125rem; }
+    .actions p { flex: 1; }
+  }
+  @media (hover: hover) {
+    .choice:not(.unsure):hover .art { transform: translateY(-3px) rotate(-6deg); }
+    .choice:has(:checked):hover .art { transform: translateY(-2px); }
+    .unsure:hover, .switch label:hover:not(:has(:checked)) { background: #e2e2de; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .art, .choice, .tick { transition: transform .2s, background-color .2s, opacity .2s; }
+    .questions:not([hidden]) { animation: reveal .22s ease-out; }
+  }
+  @keyframes reveal { from { opacity: .65; transform: translateY(3px); } }
+  @media (forced-colors: active) {
+    .choice, .switch label { border: 1px solid; }
+    .choice:has(:checked), .switch label:has(:checked) { outline: 3px solid Highlight; outline-offset: -4px; }
+  }
+</style>

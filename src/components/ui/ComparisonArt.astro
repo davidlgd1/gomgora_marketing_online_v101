@@ -1,0 +1,38 @@
+<svg viewBox="0 0 202 118" width="202" height="118" fill="none" stroke="#111" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <g transform="rotate(-8 104 61)">
+    <path d="M56 52 73 18c6-11 38-4 36 11l-2 37m13-30 6-14c4-12 37-6 39 5l4 45" fill="#111"/>
+    <path d="M71 24c6-12 35-5 36 8l-1 25-48-5Zm53 3c6-12 36-8 39 6l4 23-50-4Z" fill="#a694ff"/>
+    <path d="M49 50Q89 18 143 44l-9 37-63 2Z" fill="#111"/>
+    <path d="M80 48q21-13 50 0l-3 15q-23-8-43 0Z" fill="#c8ff4d"/>
+    <path d="M34 59 59 30c13-14 48 0 43 23l-5 21Z" fill="#7655ff"/>
+    <path d="M114 57 125 35c10-15 38-9 44 6l11 32Z" fill="#7655ff"/>
+    <path d="m52 47 10-10m67 5 5-6" stroke="white" stroke-width="3"/>
+    <g class="lenses">
+      {[64, 146].map((x, i) => (
+        <g transform={`translate(${x} 71)`}>
+          <circle r="35.5" cy="3" fill="#111"/>
+          <circle class="rim" r="35.5" fill={i === 0 ? 'var(--left-lens, #917aff)' : 'var(--right-lens, #917aff)'}/>
+          <circle r="26.5" fill="var(--color-lime)"/>
+          <g class="pupil" stroke="none" fill="#111">
+            <ellipse rx="7.5" ry="15"/>
+          </g>
+          <path d="M-19-9q3-8 12-11" stroke="white" stroke-width="3.8"/>
+          <path d={i === 0 ? 'm-16 7-2 5m7-4-2 5' : 'm15 7-2 5m7-6-2 5'} stroke="#ff6257" stroke-width="2.6"/>
+        </g>
+      ))}
+    </g>
+    <circle cx="105" cy="61" r="7" fill="#c8ff4d"/>
+  </g>
+  <path d="m15 50 12 3M26 30l9 11m14-20 1 11m124 2 9-9m-3 22 13-3" stroke="var(--glints, #111)"/>
+  <path d="M20 74q0 13 13 14-13 1-13 15Q19 89 6 88q13-1 14-14Z" fill="#c8ff4d" stroke-width="3"/>
+  <path d="M174 81q0 10 11 11-11 1-11 12-1-11-11-12 10-1 11-11Z" fill="#ff6257" stroke-width="3"/>
+</svg>
+
+<style>
+  svg { width: 100%; height: auto; overflow: visible; }
+  @media (prefers-reduced-motion: no-preference) {
+    .rim { transition: fill .2s ease-out; }
+    .pupil { transition: transform .2s ease-out; transform: translate(var(--look-x, 0), var(--look-y, 0)); }
+    svg:hover .pupil { transform: translate(8px, -2px); }
+  }
+</style>

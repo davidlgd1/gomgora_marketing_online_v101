@@ -1,0 +1,83 @@
+---
+import type { navigation } from '@data/navigation';
+
+interface Props {
+  kind: typeof navigation.legal[number]['key'];
+}
+
+const { kind } = Astro.props;
+---
+<svg viewBox="0 0 310 224" width="310" height="224" fill="none" stroke="#111" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  {kind === 'notice' && <>
+    <g transform="rotate(-10 140 110)">
+      <rect x="61" y="23" width="145" height="177" rx="12" fill="#111"/>
+      <rect x="67" y="17" width="145" height="177" rx="12" fill="#c8ff4d"/>
+      <path d="M92 30h104v147H81V41q0-11 11-11Z" fill="white"/>
+      <rect x="108" y="9" width="64" height="29" rx="7" fill="#111"/>
+      <rect x="110" y="6" width="64" height="28" rx="7" fill="#a894ff"/>
+      <path d="M128 19h27M99 81h78m-78 15h64m-64 15h36"/>
+      <path d="M100 58h40" stroke="#6c4dff" stroke-width="10"/>
+      <path d="M92 148c21-6 28-29 17-28-14 3-10 48 7 28 8-11 6-16 5-15-5 5-5 22 5 15 3-2 4-5 6-4s4 4 8 4h13" stroke-width="3.3"/>
+      <path d="M96 161h80" stroke-width="3"/>
+    </g>
+    <g transform="rotate(39 206 103)">
+      <rect x="187" y="25" width="39" height="130" rx="5" fill="#111"/>
+      <path d="M187 153l20 38 19-38Z" fill="#111"/>
+      <rect x="190" y="17" width="39" height="132" rx="5" fill="#795dff"/>
+      <path d="M190 38V25q0-10 10-10h19q10 0 10 10v13Z" fill="#ff856f"/>
+      <path d="M190 37h39v14h-39Z" fill="white"/>
+      <path d="M190 147l19 37 20-37-10-6-10 6-10-6Z" fill="#ffe1be"/>
+      <path d="M203 172h12l-6 12Z" fill="#111"/>
+      <path d="M201 62v67" stroke="white" stroke-width="5"/>
+      <path d="M218 52v87" stroke-width="3"/>
+    </g>
+    <path d="M37 69 20 64M41 54 25 35M52 39 47 22m203 102 18 2m-24 11 13 10"/>
+    <path d="M246 160q1 18 18 19-17 1-18 20-2-18-19-20 17-1 19-19Z" fill="#c8ff4d"/>
+  </>}
+  {kind === 'privacy' && <>
+    <g transform="rotate(-10 138 107)">
+      <rect x="33" y="48" width="188" height="128" rx="15" fill="#111"/>
+      <rect x="38" y="41" width="188" height="128" rx="15" fill="white"/>
+      <path d="M38 69V56q0-15 15-15h158q15 0 15 15v13Z" fill="#c8ff4d"/>
+      <path d="M56 56h1m11 0h1m11 0h1" stroke-width="6"/>
+      <rect x="55" y="87" width="61" height="64" rx="8" fill="#d9d0ff"/>
+      <path d="M62 149q3-24 23-24t24 24Z" fill="#7655ff"/>
+      <circle cx="85" cy="111" r="13" fill="white"/>
+      <path d="M134 98h54m-54 15h38m-38 15h21"/>
+    </g>
+    <g transform="rotate(10 214 136)">
+      <path d="M171 115V84a41 41 0 0 1 82 0v30h-20V84a21 21 0 0 0-42 0v31Z" fill="#111"/>
+      <path d="M175 110V80a41 41 0 0 1 82 0v30h-19V80a22 22 0 0 0-44 0v30Z" fill="white"/>
+      <rect x="153" y="104" width="115" height="94" rx="15" fill="#111"/>
+      <rect x="158" y="97" width="115" height="94" rx="15" fill="#795dff"/>
+      <path d="M171 122v-5q0-8 9-8h14" stroke="#dcd5ff" stroke-width="5"/>
+      <path d="M208 146a14 14 0 1 1 15 0l5 22h-25Z" fill="#c8ff4d"/>
+    </g>
+    <path d="m247 30 9-15m4 27 21-10m-9 24h16M55 36 42 21m28 8-4-15"/>
+    <path d="M74 163q1 18 19 20-18 1-19 20-1-19-19-20 18-2 19-20Z" fill="#c8ff4d"/>
+  </>}
+  {kind === 'cookies' && <>
+    <g transform="rotate(7 159 99)">
+      <rect x="80" y="36" width="183" height="135" rx="12" fill="#111"/>
+      <rect x="85" y="29" width="183" height="135" rx="12" fill="white"/>
+      <path d="M85 58V41q0-12 12-12h159q12 0 12 12v17Z" fill="#997fff"/>
+      <path d="M102 44h1m12 0h1m12 0h1" stroke-width="6"/>
+      <path d="M168 79h78m-65 14h45"/>
+      <rect x="175" y="111" width="65" height="31" rx="16" fill="#c8ff4d"/>
+      <circle cx="224" cy="126.5" r="10" fill="white" stroke-width="3.5"/>
+    </g>
+    <path d="M111 67c-32-3-69 17-74 57a68 68 0 1 0 136 9q-23-1-25-24-24 0-24-24-11-3-13-18Z" fill="#111"/>
+    <path d="M116 60c-32-3-69 17-74 57a68 68 0 1 0 136 9q-23-1-25-24-24 0-24-24-11-3-13-18Z" fill="#ffbd45"/>
+    <path d="M55 112q7-31 42-39" stroke="#fff1bc" stroke-width="7"/>
+    <path d="M55 155q48 51 108-3" stroke="#e88924" stroke-width="7"/>
+    <path d="m90 91 12-3 6 10-9 9-11-6ZM69 128l9-5 8 6-4 12-12-2Zm45-8 9-7 11 6-4 13-13 1Zm-16 35 13-6 6 9-6 9-12-2Zm45-11 5-5 6 5-3 7-7-1Z" fill="#432b25" stroke-width="3"/>
+    <path d="M72 106h.2M98 126h.2m33 26h.2m-48 5h.2M146 84h.2m10-21h.2m-19-20h.2" stroke-width="6"/>
+    <path d="M207 120l3 68 18-15 16 31 16-8-16-29 24-4Z" fill="#111"/>
+    <path d="M211 116l5 64 16-13 15 30 14-7-15-30 24-2Z" fill="#fff"/>
+    <path d="m43 76-17-6m27-8L40 46m26 5-4-19m213 92 15-7m-12 20 13 2"/>
+    <path d="M171 178q1 13 15 14-14 1-15 15-1-14-15-15 14-1 15-14Z" fill="#c8ff4d"/>
+  </>}
+</svg>
+<style>
+  svg { width: 100%; height: auto; overflow: visible; }
+</style>

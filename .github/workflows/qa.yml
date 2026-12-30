@@ -1,4 +1,4 @@
-name: Accesibilidad de Mesa
+name: QA de Gomgora y Mesa
 on:
   pull_request:
   push:
@@ -13,6 +13,7 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 22
+          cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: npm run qa
@@ -20,7 +21,7 @@ jobs:
         if: always()
         continue-on-error: true
         with:
-          name: mesa-accesibilidad
+          name: gomgora-mesa-accesibilidad
           path: |
             playwright-report/
             test-results/

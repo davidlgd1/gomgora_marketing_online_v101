@@ -191,7 +191,10 @@ Antes de realizar cambios relevantes, el agente debe revisar los documentos en e
 4. `/docs/IDENTIDAD_VISUAL.md`
 5. `/docs/REDIRECCIONES.md`
 6. Archivo correspondiente de `/contenido`
-7. Código existente relacionado con la tarea
+7. [memoria.md](memoria.md) para recuperar decisiones vigentes, cambios y pendientes de gomgora.com y [propuestas.md](propuestas.md) para registrar las ideas sin implementar
+8. Código existente relacionado con la tarea
+
+Al cerrar una intervención con cambios o decisiones relevantes, actualizar la misma memoria y añadir una entrada fechada. Distinguir propuestas, acuerdos, implementación local y publicación verificada. Si el código o las instrucciones actuales difieren de una entrada antigua, dejar constancia de la evolución.
 
 No se debe comenzar a programar basándose únicamente en el prompt del usuario si ya existe documentación específica en el repositorio.
 
@@ -1037,5 +1040,45 @@ Cada decisión debe contribuir a que el visitante:
 
 El agente debe construir una web moderna y memorable, pero nunca a costa de la claridad, el rendimiento, la accesibilidad o el objetivo comercial.
 
+## Comprobación de servicios y contacto
+
+Ejecutar `npm run qa` para tipos, compilación y Playwright con axe, o `npm run qa:a11y` sobre el build ya generado. Las pruebas bloquean ante infracciones en inicio, menú, preguntas, comparativa, cinco servicios y validación de contacto en Chromium de escritorio y móvil emulado. No se envían formularios. Revisar resultados incompletos en los adjuntos JSON del informe HTML.
+
+Las pruebas del taller ficticio cubren el cambio entre servicios, boceto y vistas de tres sectores, zoom, selección de acabados, cantidades, carrito lateral, calendario con carruseles y encuestas, fotos, horarios y acciones simuladas del mapa, además de la reproducción bajo demanda de tres estilos de anuncio y dos variantes de producto en 3D. Los ejemplos no representan un encargo real. Mantener el carrito sin pagos ni envíos y el mapa sin geolocalización.
+
+En Método y Nosotros, el mismo control comprueba las cinco fases del taller, los botones de avance y retroceso, la navegación con teclado, los desplegables y el acceso a los servicios. Al cambiar las fases, mantener la posición de los controles y comprobar que el selector de pasos sigue siendo utilizable con JavaScript desactivado.
+
+En Contacto, comprobar la selección desde las cinco fichas, la opción general, las preguntas de cada servicio, los borradores y ambos canales de respuesta. Las pruebas de envío de `tests/services.spec.ts` solo usan datos ficticios y una ruta local interceptada. Revisar el estado de error y el reintento sin contactar con Formspree.
+
+En el pie de página, el mismo control comprueba la postal, los cinco servicios, la página activa y la vuelta al inicio con teclado. También revisa el tamaño de los enlaces en móvil, tableta y escritorio. Los destinos de correo, teléfono, WhatsApp y redes sociales se verifican sin abrirlos.
+
+En la cabecera, mantener las cinco fichas ilustradas accesibles al abrir el menú una sola vez. Las pruebas cubren la navegación con flechas y tabulador, el cierre con Escape o al pulsar fuera, el servicio activo, la comparativa, el acceso a las demos y la navegación básica sin JavaScript. Comprobar también el espacio y los objetivos táctiles antes y después del cambio de menú a 1024 px.
+
+En la comparativa de servicios, comprobar las cinco filas, los tres criterios en móvil y las diez parejas del taller ficticio. Verificar que la recomendación y los enlaces corresponden a la selección y que el presupuesto abre Contacto con el servicio elegido. Sin JavaScript deben seguir disponibles los criterios, las fichas y los cinco ejemplos.
+
+En las fichas individuales, comprobar las tres entregas ilustradas de cada servicio, la lista de tareas, las preguntas y el presupuesto con el servicio elegido. Probar cada fase del taller con el teclado y comprobar que la imagen y el ejemplo se corresponden con la opción activa. El proceso y los desplegables deben seguir funcionando sin JavaScript. Las pruebas de `npm run qa` cubren estas interacciones y los enlaces a servicios relacionados.
+
+En Aviso legal, Privacidad y Cookies, `npm run qa` comprueba el índice, el foco de cada destino bajo la cabecera, la apertura y el cierre en móvil, la lectura sin JavaScript y los enlaces entre documentos. Mantener el domicilio completo exclusivamente en Aviso legal. La revisión de accesibilidad y de enlaces no sustituye la revisión jurídica.
+
+En Recursos, `npm run qa` comprueba las cinco portadas, la navegación por teclado, los enlaces al servicio correspondiente y el progreso al cambiar de guía. También verifica la impresión de una guía o de la colección completa y el acceso a las listas y casillas sin JavaScript. Los ejemplos corresponden al taller ficticio de las demos.
+
+En la página 404, `npm run qa` comprueba una dirección inexistente, el estado HTTP en la vista previa de Astro, los enlaces al inicio y a los servicios, el menú, el teclado y el acceso sin JavaScript. Al revisar Nginx, verificar también una ruta inexistente en el servidor estático. La plantilla personalizada debe conservar el estado 404 y las redirecciones confirmadas deben seguir devolviendo 301.
+
+En Inicio, `npm run qa` revisa los cinco accesos con teclado y movimiento reducido, los enlaces al método y al equipo, las cinco guías, el acordeón de preguntas y el acceso a Contacto. El acceso a los servicios y la selección de demos también se prueban sin JavaScript.
+
+Reservar el ordenador completo para Inicio y las imágenes de los enlaces compartidos de la marca y de sus cinco servicios. Al modificar sus gestos en otras páginas, comprobar la mirada de la lupa y los prismáticos con teclado y movimiento reducido, los colores de cada pareja, las fases primera y última de Método y la naranja del portátil en Nosotros. Verificar el sello de Recursos al completar y desmarcar tareas y al imprimir. La carta de Contacto debe aparecer solo al confirmarse el envío. Simular las respuestas en las pruebas.
+
+El logotipo aprobado es la pantalla inclinada de la propuesta A, compartida entre la cabecera y el pie mediante `GomgoraLogo.astro`. El guiño de 350 ms se reserva para el puntero o el foco de teclado en la cabecera. Respetar el movimiento reducido y conservar el enlace accesible a Inicio en ambas variantes. La prueba «Marca» comprueba también la nitidez del nombre, el retorno al reposo y los iconos estáticos.
+
+Al cambiar la imagen general para redes y WhatsApp, conservar el ordenador, los cinco símbolos, el nombre y la actividad dentro del recorte cuadrado central. Actualizar juntos `public/og-default.svg`, su exportación PNG de 1200 × 630 y la versión en `src/config/site.ts`.
+
+Cada ficha de servicio usa su propia escena en `public/og/<clave>.svg` y la exportación PNG del mismo nombre. Mantener el color y los objetos de ese servicio, con la marca y el mensaje dentro de los 630 px centrales. Revisar el texto alternativo en `src/data/services.ts`. El comparador usa `public/og/comparar.svg` y su PNG con los prismáticos y los cinco símbolos. La prueba «Imagen al compartir» comprueba las ocho imágenes distintas del build y sus metadatos en Inicio, el comparador, las cinco fichas y Nosotros.
+
+Los títulos y las descripciones para compartir Inicio, el comparador y los cinco servicios se editan en `src/data/social.ts`. La propiedad `social` de `BaseLayout` se aplica a Open Graph y Twitter Cards. Mantener separados el título HTML y la descripción SEO. La prueba «Textos al compartir» revisa esa separación. Las páginas sin texto social propio conservan el título completo y la descripción de la página al compartir.
+
+Inicio, el comparador y las cinco fichas usan el menú común `src/components/ui/ShareMenu.astro`. Mostrar el mismo título e imagen que en las etiquetas sociales. Usar la URL pública de cada página, sin parámetros ni fragmentos, y dejar que el visitante elija el destinatario. Conservar la copia manual sin JavaScript o si falla el portapapeles. Las pruebas «Compartir» verifican los destinos sin enviar mensajes. El WhatsApp de la cabecera sigue siendo para contactar con Gomgora. Verificar que en escritorio el ordenador de Inicio deja espacio al desplegable y en móvil se mantiene accesible el enlace para comparar dos servicios.
+
 ## Comprobaciones de Mesa
+
+Las pruebas de Mesa y de la web corporativa comparten `playwright.config.ts` y `.github/workflows/qa.yml`. Para ejecutar solo las pruebas de Mesa sobre un build vigente, usar `npm run qa:a11y -- --project=mesa`.
 Ejecutar `npm run qa` para tipos, compilación y pruebas de las dos rutas de Mesa. Sobre un build existente, `npm run qa:a11y` comprueba Chromium a 320, 390 y 1440 px, enlaces recíprocos, teclado, metadatos y reglas automáticas WCAG A/AA. Son bloqueantes las infracciones automáticas. Revisar los resultados incompletos de axe en el informe de Playwright y complementar con lector de pantalla. CI conserva los informes cuando la cuota lo permite.

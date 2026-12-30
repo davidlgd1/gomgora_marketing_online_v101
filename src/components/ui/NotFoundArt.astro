@@ -1,0 +1,79 @@
+---
+import StudioFace from '@components/ui/StudioFace.astro';
+
+const four = 'M85 0H147L68 120H107V79H162V120H185V170H162V218H107V170H0V128Z';
+const digits = [
+  { position: 'translate(34 62) rotate(-10 92 109)', color: 'var(--color-primary)' },
+  { position: 'translate(454 53) rotate(9 92 109)', color: 'var(--color-coral)' },
+];
+---
+<svg class="search-art" viewBox="0 0 680 385" width="680" height="385" aria-hidden="true"
+  stroke="#111" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+  {digits.map(({ position, color }) => (
+    <g transform={position}>
+      <path d={four} transform="translate(-6 10)" fill="#111" />
+      <path d={four} fill={color} />
+      <path d="M92 13h28m-37 14L27 113" stroke="#fff" stroke-width="4.5" />
+    </g>
+  ))}
+
+  <path d="M597 301c-5 72-139 75-154 12-10-43 43-34 24 6-24 51-154 74-226 5-29-28-53-19-64-4"
+    stroke-width="4" stroke-dasharray="8 12" />
+  <g transform="translate(331 153)">
+    <g transform="rotate(-39)">
+      <path d="M-17 88v71h34V88" fill="white" />
+      <rect x="-28" y="126" width="53" height="125" rx="22" fill="#111" />
+      <rect x="-21" y="120" width="50" height="124" rx="21" fill="var(--color-lime)" />
+      <path d="M-21 145h50M-10 161v58" stroke-width="4.5" />
+    </g>
+    <circle cx="-5" cy="8" r="115" fill="#111" />
+    <circle r="114" fill="#b9a8ff" />
+    <circle r="91" fill="#111" />
+    <circle cx="-3.5" cy="4" r="86" fill="var(--color-lime)" stroke="none" />
+    <path d="M-88-49Q-68-87-27-97M-13-100l7-1" stroke="white" />
+    <path d="M-74-11q5-22 22-36m94 109q14-9 22-26" stroke="white" stroke-width="6" />
+    <g transform="translate(-3 10) rotate(-8) scale(2.78)">
+      <StudioFace expression="search"/>
+    </g>
+  </g>
+
+  <path d="M30 80 13 69M47 64 34 39M69 54l-1-18M623 53l17-20m-1 35 25-8M298 294l-14 18m37-15-3 15" />
+  <path d="M455 9q0 25-24 26 24 1 24 26 1-25 25-26-24-1-25-26Z" fill="#ffcf54" stroke-width="4.5" />
+  <path d="M40 265q0 19-17 19 17 0 17 19 1-19 18-19-17 0-18-19Z" fill="var(--color-lime)" stroke-width="4.5" />
+  <path d="M633 306v21m-10.5-10.5h21M204 31v18m-9-9h18" stroke-width="4.5" />
+  <g transform="rotate(-17 148 330)">
+    <path d="M115 304v70l18-15 13 28 17-8-13-28 25-3Z" fill="#111" transform="translate(-3 -10)"/>
+    <path d="M115 304v70l18-15 13 28 17-8-13-28 25-3Z" fill="white" transform="translate(1 -15)"/>
+  </g>
+</svg>
+
+<style>
+  .search-art { width: 100%; }
+  @media (prefers-reduced-motion: no-preference) {
+    .search-art :global(.pupils) { transform: translate(var(--look-x, -2px), var(--look-y, 1px)); transition: transform 140ms ease-out; }
+  }
+</style>
+
+<script>
+  const art = document.querySelector<SVGSVGElement>('.search-art');
+  const main = art?.closest('main');
+  if (art && main) {
+    const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+    const look = (x: number, y: number) => {
+      const box = art.getBoundingClientRect();
+      const dx = x - (box.left + box.width * 331 / 680);
+      const dy = y - (box.top + box.height * 153 / 385);
+      const distance = Math.max(50, Math.hypot(dx, dy));
+      art.style.setProperty('--look-x', `${4 * dx / distance}px`);
+      art.style.setProperty('--look-y', `${3 * dy / distance}px`);
+    };
+    main.addEventListener('pointermove', event => {
+      if (motion.matches && event.pointerType === 'mouse') look(event.clientX, event.clientY);
+    });
+    main.addEventListener('focusin', event => {
+      if (!motion.matches || !(event.target instanceof HTMLAnchorElement)) return;
+      const link = event.target.getBoundingClientRect();
+      look(link.left + link.width / 2, link.top + link.height / 2);
+    });
+  }
+</script>

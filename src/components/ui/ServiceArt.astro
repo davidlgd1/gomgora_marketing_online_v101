@@ -1,0 +1,44 @@
+---
+import type { ServiceKey } from '@data/services';
+interface Props { service: ServiceKey }
+const { service } = Astro.props;
+---
+<svg viewBox="0 0 120 96" width="120" height="96" fill="var(--accent)" stroke="#111" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+  {service === 'impulso' && <g transform="rotate(-10 60 48)">
+    <rect x="14" y="15" width="83" height="60" rx="8" fill="#111"/>
+    <rect x="18" y="11" width="83" height="60" rx="8"/>
+    <path d="M18 28H101M26 20h1m6 0h1m6 0h1"/>
+    <path d="M33 42h24m-24 9h15" stroke="white" stroke-width="5"/>
+    <path d="M64 37l4 44 12-13 9 19 10-5-10-19 18-2Z" fill="white"/>
+  </g>}
+  {service === 'escala' && <g transform="rotate(10 60 48)">
+    <path d="M20 31h75l8 53H12Z" fill="#111"/>
+    <path d="M30 26h66l12 54H21Z"/>
+    <path d="M45 37V24a16 16 0 0 1 32 0v13" fill="none"/>
+    <path d="M47 54q15 24 33 0" fill="none" stroke="white" stroke-width="5"/>
+    <path d="M90 10v17m-9-9h18"/>
+  </g>}
+  {service === 'pulso' && <g transform="rotate(-9 60 48)">
+    <path d="M21 21h82v48H65L41 87l1-18H21Z" fill="#111"/>
+    <rect x="20" y="12" width="87" height="53" rx="23"/>
+    <path d="M63 56C19 28 54 15 63 31 76 12 104 31 63 56Z" fill="white"/>
+    <path d="M9 10l8 7M4 28h9M27 3l2 8"/>
+  </g>}
+  {service === 'territorio' && <g>
+    <ellipse cx="57" cy="79" rx="42" ry="9" fill="#111"/>
+    <ellipse cx="57" cy="76" rx="33" ry="6" fill="white"/>
+    <path d="M57 77C45 63 22 44 30 23 43-9 98 7 86 41 82 53 69 67 57 77Z"/>
+    <circle cx="58" cy="33" r="12" fill="white"/>
+    <path d="M94 51l10-6m-9 15h13M19 48l-8-7"/>
+  </g>}
+  {service === 'escena' && <g transform="rotate(-7 60 48)">
+    <rect x="17" y="35" width="82" height="50" rx="6" fill="#111"/>
+    <rect x="21" y="31" width="82" height="50" rx="6"/>
+    <path d="M21 31l-2-14 81-9 2 14Z" fill="white"/>
+    <path d="M30 17l10 10m10-12 10 10M70 13l10 10M89 11l10 9" stroke-width="6"/>
+    <path d="M53 42v28l25-14Z" fill="white"/>
+  </g>}
+</svg>
+<style>
+  svg { display: block; width: 100%; height: auto; }
+</style>

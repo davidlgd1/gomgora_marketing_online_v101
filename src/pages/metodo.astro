@@ -1,16 +1,23 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
 import Breadcrumbs from '@components/common/Breadcrumbs.astro';
-import SectionHeading from '@components/ui/SectionHeading.astro';
+import AgencyPrinciples from '@components/sections/AgencyPrinciples.astro';
+import AgencyServices from '@components/sections/AgencyServices.astro';
 import CtaFinal from '@components/sections/CtaFinal.astro';
+import MethodScene from '@components/sections/MethodScene.astro';
+import Icon from '@components/ui/Icon.astro';
 import { homeMethod } from '@data/home';
-import { services } from '@data/services';
 import { siteConfig } from '@config/site';
 
-const title = 'Método Gomgora: entender, priorizar, construir y mejorar';
-const description =
-  'El método de Gomgora para proyectos de marketing digital: cinco pasos que aplicamos a cada cliente, desde el diagnóstico inicial hasta la optimización basada en datos reales.';
-
+const title = 'Cómo trabajamos en Gomgora | Nuestro método en cinco pasos';
+const description = 'Descubre cómo preparamos un proyecto de diseño web y marketing en Gomgora, desde la primera conversación hasta las mejoras tras el lanzamiento.';
+const examples = [
+  'El taller recibe muchas preguntas sobre qué tazas hay disponibles. Revisamos cómo las muestra en internet.',
+  'Proponemos empezar por un catálogo que muestre los colores y explique cómo recoger un pedido.',
+  'Diseñamos la página de cada taza con fotos, acabados e instrucciones para pedirla. El taller revisa el borrador.',
+  'Publicamos el catálogo y probamos en el móvil que se pueda elegir una taza y contactar con el taller.',
+  'Si siguen llegando dudas sobre la recogida, probamos a poner el horario junto al botón de pedido.',
+];
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
@@ -20,361 +27,159 @@ const jsonLd = {
   ],
 };
 ---
-
-<BaseLayout
-  title={title}
-  description={description}
-  pageType="method"
-  jsonLd={jsonLd}
->
-  <section class="method-hero section-spacing">
+<BaseLayout title={title} description={description} pageType="method" jsonLd={jsonLd}>
+  <section class="method" aria-labelledby="method-title">
     <div class="container-main">
       <Breadcrumbs items={[{ label: 'Inicio', href: '/' }, { label: 'Método' }]} />
-      <div class="method-hero-content">
-        <p class="eyebrow">Método Gomgora</p>
-        <h1 class="method-hero-title">
-          Una forma de trabajar <span class="text-serif">aplicable</span> a cualquier proyecto.
-        </h1>
-        <p class="method-hero-desc">
-          Cinco pasos que repetimos en cada proyecto porque funcionan. Diagnóstico, prioridad, producción, activación y aprendizaje. Sin pasos de relleno y sin procesos rígidos que no se adapten al negocio.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <section class="method-steps section-spacing" aria-labelledby="steps-title">
-    <div class="container-main">
-      <SectionHeading
-        eyebrow="Los cinco pasos"
-        title="Entender, priorizar, construir y mejorar."
-        serifAccent="priorizar"
-        as="h2"
-        description="El método no garantiza resultados que no podemos medir. Pero garantiza que cada decisión parte de información verificada y termina en un entregable revisable."
-      />
-      <ol class="method-list-full">
-        {homeMethod.map((step, index) => (
-          <li class="method-step-full">
-            <div class="method-step-head">
-              <span class="method-step-number">{step.number}</span>
-              <h2 class="method-step-title">{step.title}</h2>
+      <div class="journey">
+        <h1 id="method-title">Tu proyecto,<br/><span class="text-serif">paso a paso.</span></h1>
+        <div class="track" role="radiogroup" aria-label="Los cinco pasos del método">
+          {homeMethod.map((step, i) => (
+            <label>
+              <input type="radio" name="fase" value={step.number} checked={i === 0} aria-label={`Paso ${i+1} de ${homeMethod.length}. ${step.title}`}/>
+              <span class="point">{step.number}</span>
+              <span class="label">{step.title}</span>
+            </label>
+          ))}
+        </div>
+        <div class="chapters" aria-live="polite" aria-atomic="true">
+          {homeMethod.map((step,i) => (
+            <div class="chapter">
+              <div class="step-copy">
+                <h2><span>{step.number}</span> {step.title}</h2>
+                <p>{step.description}
+                  {i === 0 && ' Si vemos que no podemos ayudarte, te lo decimos desde el principio.'}
+                  {i === 3 && ' Si lo hemos acordado, configuramos también la medición de resultados.'}
+                </p>
+              </div>
+              <figure>
+                <MethodScene phase={i}/>
+                <figcaption>
+                  <span class="eyebrow">Taller de cerámica · Ejemplo ficticio</span>
+                  <p>{examples[i]}</p>
+                </figcaption>
+              </figure>
             </div>
-            <p class="method-step-desc">{step.description}</p>
-            {index === 0 && (
-              <p class="method-step-note">Si esta conversación no encaja, lo diremos antes de avanzar.</p>
-            )}
-            {index === 3 && (
-              <p class="method-step-note">La medición se configura cuando forma parte del alcance acordado.</p>
-            )}
-          </li>
-        ))}
-      </ol>
-    </div>
-  </section>
-
-  <section class="method-tools section-spacing" aria-labelledby="tools-title">
-    <div class="container-main">
-      <SectionHeading
-        eyebrow="Tecnología al servicio del negocio"
-        title="Menos es más, especialmente en producción."
-        serifAccent="menos es más"
-        as="h2"
-        description="Una web comercial no necesita acumular herramientas para parecer avanzada. Necesita cargar rápido, funcionar correctamente y reducir riesgos innecesarios."
-      />
-      <div class="tools-grid">
-        <article class="tool-card">
-          <h3>Webs corporativas: Astro + TypeScript</h3>
-          <p>Priorizamos arquitecturas estáticas con HTML, CSS y JavaScript mínimo. Resultado: sitios rápidos, accesibles y fáciles de mantener.</p>
-        </article>
-        <article class="tool-card">
-          <h3>Ecommerce: WooCommerce cuando toca</h3>
-          <p>Una tienda necesita funciones operativas que una web corporativa no requiere. WooCommerce se utiliza porque responde a esa necesidad concreta, no por preferencia.</p>
-        </article>
-        <article class="tool-card">
-          <h3>Sin backend innecesario</h3>
-          <p>Evitamos bases de datos, paneles, plugins y dependencias cuando no aportan una función necesaria. La superficie de ataque se reduce y la mantenibilidad mejora.</p>
-        </article>
-        <article class="tool-card">
-          <h3>Despliegue reproducible</h3>
-          <p>Docker y pipelines de build deterministas para que cada cambio pueda revisarse, validarse y revertirse sin sorpresas.</p>
-        </article>
+          ))}
+        </div>
+        <div class="controls" hidden>
+          <button type="button" class="prev" aria-label="Paso anterior" disabled><Icon name="arrow-left" size={22}/></button>
+          <button type="button" class="next"><span>Siguiente paso</span><Icon name="arrow-right" size={22}/></button>
+        </div>
       </div>
     </div>
   </section>
-
-  <section class="method-scope section-spacing" aria-labelledby="scope-title">
-    <div class="container-main method-scope-inner">
-      <SectionHeading
-        eyebrow="Lo que no hacemos"
-        title="Las líneas rojas también son parte del método."
-        serifAccent="rojas"
-        as="h2"
-        description="Tan importante es definir lo que Gomgora hace como aclarar lo que no promete. Esta es la parte del método que aparece en cada propuesta."
-      />
-      <ul class="scope-list">
-        <li>No compramos reseñas ni seguidores.</li>
-        <li>No fabricamos testimonios con actores o avatares.</li>
-        <li>No garantizamos primeras posiciones, contactos o ventas.</li>
-        <li>No incluimos urgencia o escasez ficticia en mensajes.</li>
-        <li>No añadimos palabras clave al nombre comercial de forma artificial.</li>
-        <li>No publicamos como clientes reales a quienes no lo son.</li>
-        <li>No gestionamos campañas de pago desde un servicio que no las incluye.</li>
-        <li>No sustituimos al equipo del cliente en la atención a la comunidad.</li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="method-services section-spacing" aria-labelledby="method-services-title">
-    <div class="container-main">
-      <SectionHeading
-        eyebrow="Las cinco soluciones que aplican el método"
-        title="Un mismo proceso, cinco puntos de partida."
-        serifAccent="cinco puntos"
-        as="h2"
-        description="El método es transversal. Cada solución Gomgora lo aplica desde su propio alcance, manteniendo la coherencia entre diagnóstico, propuesta y entrega."
-      />
-      <div class="method-services-grid">
-        {Object.values(services).map((service) => (
-          <a href={service.href} class="method-service-card" style={`--sc:${service.colorHex}`}>
-            <span class="method-service-dot" aria-hidden="true"></span>
-            <div>
-              <h3 class="method-service-name">{service.name}</h3>
-              <p class="method-service-descriptor">{service.descriptor}</p>
-            </div>
-            <span class="method-service-cta">Ver alcance</span>
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <CtaFinal
-    title="El primer paso siempre es una conversación."
-    description="Cuéntanos en qué punto se encuentra tu negocio. Te ayudaremos a identificar la siguiente prioridad sin compromiso."
-    ctaPrimary={{ label: 'Solicitar diagnóstico', href: '/contacto/' }}
-    ctaSecondary={{ label: 'Ver soluciones', href: '/soluciones/' }}
-  />
+  <AgencyPrinciples method />
+  <AgencyServices />
+  <CtaFinal title="¿Por dónde empezamos?" description="Cuéntanos qué quieres conseguir y vemos juntos qué conviene hacer primero."
+    ctaPrimary={{ label: 'Hablar con Gomgora', href: '/contacto/' }}
+    ctaSecondary={{ label: 'Conocer al equipo', href: '/gomgora/' }} />
 </BaseLayout>
-
+<script>
+  const journey = document.querySelector<HTMLElement>('.journey');
+  if (journey && CSS.supports('selector(:has(*))')) {
+    const controls = journey.querySelector<HTMLElement>('.controls')!;
+    const phases = [...journey.querySelectorAll<HTMLInputElement>('[name=fase]')];
+    const previous = controls.querySelector<HTMLButtonElement>('.prev')!;
+    const next = controls.querySelector<HTMLButtonElement>('.next')!;
+    const current = () => phases.findIndex(phase => phase.checked);
+    const update = () => {
+      previous.disabled = current() === 0;
+      next.querySelector('span')!.textContent = current() === phases.length - 1 ? 'Volver al paso 1' : 'Siguiente paso';
+    };
+    next.onclick = () => phases[(current() + 1) % phases.length].click();
+    previous.onclick = () => {
+      phases[current() - 1]?.click();
+      if (previous.disabled) next.focus({ preventScroll: true });
+    };
+    journey.addEventListener('change', update);
+    update();
+    controls.hidden = false;
+  }
+</script>
 <style>
-  .method-hero {
-    padding-block: clamp(3rem, 5vw, 4.5rem);
+  .method { background: #171618; color: var(--color-off-white); padding-block: clamp(.55rem,1.3vw,1.25rem) clamp(2.4rem,4vw,4rem); }
+  .method :global(.breadcrumbs-list), .method :global(.breadcrumbs-link), .method :global(.breadcrumbs-sep) { color: #ceced0; }
+  .method :global(.breadcrumbs-link) { display: inline-flex; min-height: 44px; align-items: center; }
+  .method :global(.breadcrumbs-current) { color: #fff; }
+  .method :global(.breadcrumbs-link:hover) { color: var(--color-lime); }
+  .journey { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: 'title' 'track' 'text' 'controls' 'scene'; margin-top: 1rem; }
+  h1 { grid-area: title; font-size: clamp(2.9rem, 11.6vw, 5.2rem); letter-spacing: -.06em; word-spacing: .025em; line-height: 1; }
+  h1 span { color: var(--color-lime); font-size: 1.15em; letter-spacing: -.03em; }
+  .track { grid-area: track; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .4rem; margin-block: 1.6rem; }
+  label { position: relative; display: flex; align-items: center; justify-content: center; gap: .5rem; border-top: 2px solid #67656a; color: #d3d1d6; padding-top: .55rem; }
+  label:has(input:checked) { color: var(--color-lime); border-color: currentColor; }
+  input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; scroll-margin-block: 6rem; }
+  .point { display: grid; place-items: center; border-radius: 50%; width: 44px; height: 44px; border: 1px solid #706e72; font-weight: 700; font-size: .99rem; }
+  .label { display: none; }
+  input:checked + .point { background: var(--color-lime); color: var(--color-black); border-color: var(--color-lime); }
+  input:not(:checked):hover + .point { color: white; border-color: white; }
+  label:has(input:focus-visible), button:focus-visible, .method :global(a:focus-visible) { outline: 3px solid white; outline-offset: 4px; }
+  .chapters { display: contents; }
+  /* Las descripciones comparten la misma fila para que los controles no salten al cambiar de paso. */
+  .chapter { display: contents; visibility: hidden; }
+  .chapter figure { display: none; }
+  :is(.journey:has([value="01"]:checked) .chapter:nth-child(1),
+  .journey:has([value="02"]:checked) .chapter:nth-child(2),
+  .journey:has([value="03"]:checked) .chapter:nth-child(3),
+  .journey:has([value="04"]:checked) .chapter:nth-child(4),
+  .journey:has([value="05"]:checked) .chapter:nth-child(5)) {
+    visibility: visible;
+    & figure { display: block; }
   }
-
-  .method-hero-content {
-    margin-top: 1.5rem;
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
-    max-width: 880px;
+  .step-copy { grid-area: text; }
+  h2 { display: flex; align-items: baseline; gap: .7rem; font-size: clamp(1.55rem, 2.45vw, 2.5rem); letter-spacing: -.045em; line-height: 1.2; }
+  h2 span { font: italic 400 1.23em/1 var(--font-editorial); color: var(--color-lime); }
+  .step-copy p { margin-top: .8rem; color: #e4e3e7; max-width: 43ch; font-size: clamp(1rem, 1.43vw, 1.3rem); line-height: 1.55; }
+  .controls:not([hidden]) { display: flex; align-items: center; gap: .7rem; grid-area: controls; margin-top: 1.25rem; }
+  button { display: inline-flex; justify-content: center; align-items: center; border-radius: 2rem; min-height: 50px; min-width: 50px; font-size: .97rem; font-weight: 700; scroll-margin-block: 6rem; }
+  .prev { border: 1px solid #a9a9a9; }
+  .prev:disabled { opacity: .46; cursor: default; }
+  .next { background: var(--color-lime); color: #121214; padding: 0 1.25rem; gap: .9rem; }
+  button:enabled:hover { background: white; color: var(--color-black); }
+  figure { grid-area: scene; max-width: 640px; justify-self: center; width: 100%; align-self: center; margin-top: 1.65rem; }
+  figcaption { margin-top: .8rem; max-width: 48ch; text-align: center; margin-inline: auto; font-size: clamp(.94rem,1.22vw,1.08rem); line-height: 1.5; text-wrap: pretty; }
+  figcaption .eyebrow { display: block; font-size: clamp(.66rem, .9vw,.75rem); line-height: 1.4; color: #c3b4ff; margin-bottom: .6rem; }
+  @media (max-width: 619px) {
+    .journey { margin-top: .5rem; }
+    .track { margin-block: 1.3rem 1.2rem; }
+    .step-copy p { margin-top: .6rem; }
+    figure { margin-top: 1rem; }
+    .controls:not([hidden]) { margin-top: .95rem; }
   }
-
-  .method-hero-title {
-    font-size: clamp(2.6rem, 6vw, 5rem);
-    line-height: 0.98;
-    margin: 0;
+  @media (min-width: 620px) {
+    .label { display: block; font-size: clamp(.9rem, 1.37vw, 1.22rem); font-weight: 600; }
+    label { flex-direction: column; }
   }
-
-  .method-hero-desc {
-    font-size: clamp(1.1rem, 1.4vw, 1.3rem);
-    line-height: 1.55;
-    color: var(--color-gray-medium);
-    max-width: 60ch;
+  @media (min-width: 660px) and (max-width: 859px) {
+    h1 { font-size: 8vw; }
+    .journey { grid-template-areas: 'title scene' 'text scene' 'controls scene' 'track track'; grid-template-columns: 1fr 1.1fr; gap: 1.3rem; }
+    figure, .controls:not([hidden]) { margin: 0; }
+    .track { margin: 1rem 0 0; }
   }
-
-  .method-list-full {
-    list-style: none;
-    margin: 3rem 0 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 1.25rem;
-  }
-
-  .method-step-full {
-    padding: 2rem;
-    background: var(--color-white);
-    border-radius: var(--radius-large);
-    border: 1px solid rgba(17, 17, 17, 0.08);
-    display: flex;
-    flex-direction: column;
-    gap: 0.85rem;
-  }
-
-  .method-step-head {
-    display: flex;
-    align-items: center;
-    gap: 1.25rem;
-  }
-
-  .method-step-number {
-    font-family: var(--font-editorial);
-    font-size: clamp(2.4rem, 4vw, 3.2rem);
-    color: var(--color-primary);
-    line-height: 1;
-  }
-
-  .method-step-title {
-    font-size: 1.4rem;
-    margin: 0;
-  }
-
-  .method-step-desc {
-    color: var(--color-gray-medium);
-    line-height: 1.55;
-    margin: 0;
-  }
-
-  .method-step-note {
-    font-size: 0.9rem;
-    color: var(--color-primary);
-    background: color-mix(in srgb, var(--color-primary) 8%, transparent);
-    padding: 0.65rem 0.9rem;
-    border-radius: var(--radius-medium);
-    margin: 0;
-  }
-
-  @media (min-width: 900px) {
-    .method-list-full {
-      grid-template-columns: repeat(2, 1fr);
+  @media (min-width: 860px) {
+    .journey {
+      grid-template-areas: 'title scene' 'text scene' 'controls scene' 'track track';
+      grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
+      grid-template-rows: auto max-content auto auto;
+      column-gap: 4vw;
+      margin-top: clamp(.8rem, 1.3vw, 1.3rem);
     }
+    h1 { font-size: min(7.12vw, 6.5rem); align-self: end; padding-bottom: .35em; }
+    figure { margin-top: 0; }
+    .controls { align-self: start; margin-top: 1.6rem; }
+    .track { margin-block: clamp(1.7rem,2.7vw,2.5rem) 0; gap: 1rem; }
+    label { flex-direction: row; justify-content: flex-start; padding-top: 1.25rem; gap: .8rem; }
+    .step-copy p { min-height: 4.65em; }
+    figcaption p { min-height: 3em; }
   }
-
-  @media (min-width: 1100px) {
-    .method-list-full {
-      grid-template-columns: repeat(5, 1fr);
-    }
+  @supports not selector(:has(*)) {
+    .journey, .chapter, .chapter figure { display: block; visibility: visible; }
+    .chapter { margin-top: 3rem; }
+    .track { display: none; }
   }
-
-  .method-tools {
-    background: var(--color-white);
-  }
-
-  .tools-grid {
-    margin-top: 2.5rem;
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 1rem;
-  }
-
-  .tool-card {
-    padding: 1.5rem;
-    background: var(--color-off-white);
-    border-radius: var(--radius-large);
-    border: 1px solid rgba(17, 17, 17, 0.06);
-  }
-
-  .tool-card h3 {
-    font-size: 1.15rem;
-    margin: 0 0 0.5rem;
-  }
-
-  .tool-card p {
-    color: var(--color-gray-medium);
-    line-height: 1.55;
-    margin: 0;
-    font-size: 0.95rem;
-  }
-
-  @media (min-width: 800px) {
-    .tools-grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-
-  .method-scope {
-    background: var(--color-black);
-    color: var(--color-off-white);
-  }
-
-  .method-scope-inner {
-    display: flex;
-    flex-direction: column;
-    gap: 2rem;
-  }
-
-  .scope-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 0.6rem;
-  }
-
-  .scope-list li {
-    padding: 0.85rem 1.1rem;
-    border-left: 3px solid var(--color-lime);
-    background: rgba(255, 255, 255, 0.05);
-    border-radius: 0 var(--radius-medium) var(--radius-medium) 0;
-    color: rgba(255, 255, 255, 0.88);
-    line-height: 1.45;
-  }
-
-  @media (min-width: 700px) {
-    .scope-list {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-
-  .method-services-grid {
-    margin-top: 2.5rem;
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 1rem;
-  }
-
-  .method-service-card {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    padding: 1.25rem 1.5rem;
-    background: var(--color-white);
-    border: 1px solid rgba(17, 17, 17, 0.08);
-    border-radius: var(--radius-large);
-    color: var(--color-black);
-    transition: border-color 220ms ease, transform 220ms ease;
-  }
-
-  .method-service-card:hover {
-    border-color: var(--sc);
-    transform: translateY(-2px);
-  }
-
-  .method-service-dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: var(--sc);
-    flex-shrink: 0;
-  }
-
-  .method-service-name {
-    font-size: 1.05rem;
-    margin: 0;
-  }
-
-  .method-service-descriptor {
-    font-size: 0.85rem;
-    color: var(--color-gray-medium);
-    margin: 0.15rem 0 0;
-  }
-
-  .method-service-cta {
-    margin-left: auto;
-    color: var(--sc);
-    font-size: 0.85rem;
-    font-weight: 600;
-  }
-
-  @media (min-width: 800px) {
-    .method-services-grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-
-  @media (min-width: 1100px) {
-    .method-services-grid {
-      grid-template-columns: repeat(3, 1fr);
-    }
+  @media (prefers-reduced-motion: no-preference) {
+    .chapter figure { animation: lift .34s cubic-bezier(.16,1,.3,1); }
+    @keyframes lift { from { opacity: .5; transform: translateY(8px) rotate(1.2deg); } }
   }
 </style>

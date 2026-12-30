@@ -1,0 +1,27 @@
+---
+// Grupo SVG centrado en el origen para encajar en una carta, un sello o una escena.
+interface Props {
+  expression: 'smile' | 'wink' | 'curious' | 'happy' | 'search';
+}
+const { expression } = Astro.props;
+const looking = expression === 'search' || expression === 'curious';
+---
+<g data-expression={expression} fill="none" stroke="#111" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <g class="pupils">
+    {looking && <path d="M-18-15q4-5 10-4m14 3q5-2 10 2" stroke-width="2.25"/>}
+    {expression === 'happy' ? (
+      <path d="M-17-1q5-14 11 0M6-1q5-14 11 0"/>
+    ) : (
+      <>
+        <ellipse cx="-11" cy="-4" rx="3.7" ry="7.6" fill="#111" stroke="none"/>
+        {expression === 'wink'
+          ? <path d="M6-3q5-7 11 0"/>
+          : <ellipse cx="11" cy="-4" rx="3.7" ry="7.6" fill="#111" stroke="none"/>}
+      </>
+    )}
+  </g>
+  {expression === 'search'
+    ? <ellipse cx="-1" cy="12" rx="4" ry="5" fill="#111" stroke="none"/>
+    : <path d="M-14 8c5 12 23 12 28 0"/>}
+  <path d="m-20 4-2 4m6-4-2 4m36-4-2 4m6-4-2 4" stroke="var(--blush, #ff6257)" stroke-width="2.15"/>
+</g>

@@ -1,0 +1,349 @@
+---
+import Breadcrumbs from '@components/common/Breadcrumbs.astro';
+import Icon from '@components/ui/Icon.astro';
+import LegalArt from '@components/ui/LegalArt.astro';
+import { siteConfig } from '@config/site';
+import { navigation } from '@data/navigation';
+import editorial from '@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2?url';
+import body from '@fontsource/manrope/files/manrope-latin-400-normal.woff2?url';
+import bold from '@fontsource/manrope/files/manrope-latin-700-normal.woff2?url';
+import BaseLayout from '@layouts/BaseLayout.astro';
+
+interface Props {
+  documentType: typeof navigation.legal[number]['key'];
+  description: string;
+  intro: string;
+  contents: Record<string, string>;
+}
+
+const { documentType, description, intro, contents } = Astro.props;
+const current = navigation.legal.find(item => item.key === documentType);
+if (!current) throw new Error('Documento legal sin enlace en la navegación');
+const sections = Object.entries(contents);
+const splitAt = current.label.lastIndexOf(' ');
+const crumbs = [{ label: 'Inicio', href: '/' }, current];
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: crumbs.map((item, index) => ({
+    '@type': 'ListItem', position: index + 1, name: item.label, item: siteConfig.url + item.href,
+  })),
+};
+---
+<BaseLayout title={current.label} description={description} pageType="legal" jsonLd={jsonLd}>
+  <Fragment slot="head">
+    {[body, bold, editorial].map(href => <link rel="preload" as="font" type="font/woff2" crossorigin="anonymous" href={href} />)}
+  </Fragment>
+  <div class="legal-page container-main">
+    <Breadcrumbs items={crumbs} />
+    <header class="masthead">
+      <h1>{current.label.slice(0, splitAt)}{' '}<span class="text-serif">{current.label.slice(splitAt + 1)}</span></h1>
+      <div class="illustration"><LegalArt kind={current.key} /></div>
+      <p class="intro">{intro}</p>
+      <p class="date"><Icon name="clock" size={17} /> Última revisión en <time datetime="2026-01">enero de 2026</time></p>
+    </header>
+
+    <div class="reader">
+      <nav class="document-index" aria-label="Índice del documento">
+        <p class="contents-title">En esta página</p>
+        <button type="button" class="contents-toggle" aria-controls="sections" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M2 4h.3M7 4h11M2 10h.3M7 10h11M2 16h.3M7 16h11"/>
+          </svg>
+          Índice
+          <span class="position" aria-hidden="true"><span data-position>1</span> de {sections.length}</span>
+          <Icon name="chevron-down" size={20} strokeWidth={2} />
+        </button>
+        <ol id="sections">
+          {sections.map(([id, label], index) => (
+            <li>
+              <a href={'#' + id}>
+                <span class="number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                {label}
+                <Icon name="arrow-right" size={18} strokeWidth={2} />
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+
+      <article class="document" aria-label={current.label}>
+        <slot />
+        <p class="notice">Este texto tiene carácter informativo. Se recomienda su revisión por parte de un profesional jurídico para adaptarlo a la situación particular de la empresa.</p>
+      </article>
+    </div>
+
+    <nav class="related" aria-label="Otros documentos legales">
+      {navigation.legal.filter(item => item.key !== current.key).map(item => (
+        <a href={item.href}>
+          <span class="thumbnail"><LegalArt kind={item.key}/></span>
+          {item.label}
+          <Icon name="arrow-up-right" size={25} strokeWidth={2} />
+        </a>
+      ))}
+    </nav>
+  </div>
+</BaseLayout>
+
+<script>
+  const contents = document.querySelector<HTMLElement>('.document-index')!;
+  const toggle = contents.querySelector('button')!;
+  const position = contents.querySelector('[data-position]')!;
+  const list = contents.querySelector('ol')!;
+  const anchors = [...list.querySelectorAll('a')];
+  const headings = anchors.map(link => document.getElementById(link.hash.slice(1))!);
+  const close = () => toggle.setAttribute('aria-expanded', 'false');
+
+  toggle.addEventListener('click', () => {
+    const opening = toggle.getAttribute('aria-expanded') !== 'true';
+    toggle.setAttribute('aria-expanded', String(opening));
+    if (opening && list.getBoundingClientRect().bottom > window.innerHeight) {
+      contents.scrollIntoView({ block: 'start', behavior: 'instant' });
+    }
+  });
+  list.addEventListener('click', event => {
+    if (event.target instanceof Element && event.target.closest('a')) close();
+  });
+  contents.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+      close();
+      toggle.focus();
+    }
+  });
+  for (const type of ['focusin', 'pointerdown']) {
+    document.addEventListener(type, event => {
+      if (event.target instanceof Node && !contents.contains(event.target)) close();
+    });
+  }
+
+  let active = -1;
+  let frame = 0;
+  function updateSection() {
+    frame = 0;
+    const edge = parseFloat(getComputedStyle(headings[0]).scrollMarginTop) + 2;
+    let index = 0;
+    while (index + 1 < headings.length && headings[index + 1].getBoundingClientRect().top <= edge) index++;
+    if (active === index) return;
+    anchors[active]?.removeAttribute('aria-current');
+    active = index;
+    const link = anchors[index];
+    link.setAttribute('aria-current', 'location');
+    position.textContent = String(index + 1);
+    if (!toggle.offsetHeight && list.scrollHeight > list.clientHeight && !list.matches(':focus-within')) {
+      const row = link.getBoundingClientRect();
+      const bounds = list.getBoundingClientRect();
+      if (row.top < bounds.top) list.scrollTop += row.top - bounds.top;
+      if (row.bottom > bounds.bottom) list.scrollTop += row.bottom - bounds.bottom;
+    }
+  }
+  function queueUpdate() {
+    if (!frame) frame = requestAnimationFrame(updateSection);
+  }
+  window.addEventListener('scroll', queueUpdate, { passive: true });
+  window.addEventListener('resize', queueUpdate);
+  document.fonts.ready.then(queueUpdate);
+  updateSection();
+</script>
+
+<style>
+  .legal-page {
+    --header: 4.5rem;
+    --jump: calc(var(--header) + 1.5rem);
+    --ink: #5736d5;
+    --rule: #cecec7;
+    --gap: clamp(2.1rem, 3.8vw, 3.4rem);
+    padding-block: .45rem var(--gap);
+    line-height: 1.5;
+    letter-spacing: -.012em;
+  }
+  .legal-page :global(.breadcrumbs-link) { display: flex; align-items: center; min-height: 44px; min-width: 44px; color: #535157; }
+  .legal-page :global(:is(a, button):focus-visible) { outline: 3px solid var(--ink); outline-offset: 3px; }
+  .masthead {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 30%;
+    align-items: center;
+    padding-block: 1.2rem 1.8rem;
+  }
+  h1 { font-size: clamp(2.4rem, 11vw, 4.5rem); line-height: .99; letter-spacing: -.06em; text-wrap: balance; }
+  h1 span { color: var(--ink); font-size: 1.13em; letter-spacing: -.038em; margin-left: .045em; }
+  .illustration { justify-self: end; width: 100%; max-width: 20rem; }
+  .intro {
+    grid-column: 1 / -1;
+    font-size: clamp(1.06rem, 1.62vw, 1.42rem);
+    line-height: 1.48;
+    letter-spacing: -.023em;
+    max-width: 53ch;
+    margin-top: 1.3rem;
+    text-wrap: pretty;
+  }
+  .date { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .25em; align-items: center; margin-top: 1rem; font-size: .88rem; font-weight: 500; color: #504e54; }
+  .date :global(svg) { margin-right: .25em; }
+  .date time { font-weight: 700; }
+  .document-index { font-size: .97rem; }
+  .contents-title { font-weight: 700; font-size: 1.24rem; letter-spacing: -.03em; margin-bottom: .85rem; }
+  .contents-toggle { display: none; }
+  #sections { margin-inline: -.8rem; }
+  .document-index a, .contents-toggle {
+    gap: .8rem;
+    align-items: center;
+    line-height: 1.35;
+    padding: .5rem .85rem;
+    min-height: 46px;
+    border-radius: .7rem;
+    font-weight: 600;
+    color: #39383d;
+  }
+  .document-index a { display: flex; transition: background-color .18s ease; }
+  .number { font-size: .84em; font-weight: 500; font-variant-numeric: tabular-nums; min-width: 1.4em; }
+  .document-index a :global(svg) { margin-left: auto; opacity: 0; flex: none; }
+  @media (hover: hover) {
+    .document-index a:hover { background: #e7e6df; }
+  }
+  .document-index a[aria-current] { color: var(--color-black); font-weight: 700; background: var(--color-lime); }
+  .document-index a[aria-current] :global(svg) { opacity: 1; }
+  .legal-page .document-index a:focus-visible { outline-offset: -3px; }
+  .reader { border-top: 1px solid var(--rule); padding-block: var(--gap); }
+  .document {
+    counter-reset: chapter;
+    overflow-wrap: anywhere;
+    max-width: var(--content-max);
+    font-size: clamp(1.04rem, 1.32vw, 1.125rem);
+    line-height: 1.72;
+    color: #343338;
+    margin: 2rem auto 0;
+  }
+  .document :global(section) { counter-increment: chapter; }
+  .document :global(section + section) {
+    border-top: 1px solid var(--rule);
+    margin-top: var(--gap);
+    padding-top: var(--gap);
+  }
+  .document :global(h2) {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    color: var(--color-black);
+    font-size: clamp(1.55rem, 2.45vw, 2.15rem);
+    text-wrap: pretty;
+    letter-spacing: -.042em;
+    margin-bottom: 1.05rem;
+    line-height: 1.16;
+    scroll-margin-top: var(--jump);
+  }
+  .document :global(h2)::before {
+    content: counter(chapter, decimal-leading-zero);
+    color: var(--ink);
+    font-size: .56em;
+    font-weight: 700;
+    letter-spacing: -.02em;
+    margin-right: .72em;
+    margin-top: .5em;
+  }
+  .document :global(h2:focus-visible) { outline-offset: 6px; }
+  .document :global(p) { text-wrap: pretty; }
+  .document :global(p + p), .document :global(ul), .document :global(a + p) { margin-top: .9rem; }
+  .document :global(ul:not(.browsers)) { list-style: disc; padding-left: 1.2em; }
+  .document :global(ul:not(.browsers) li + li) { margin-top: .62rem; }
+  .document :global(li::marker) { color: var(--ink); }
+  .document :global(strong) { color: var(--color-black); font-weight: 700; }
+  .document :global(dl) { margin-block: 1rem 0; line-height: 1.5; }
+  .document :global(dl div) { padding-block: .65rem; }
+  .document :global(dl div + div) { border-top: 1px solid #1111111f; }
+  .document :global(dt) { color: #535158; font-size: .88em; font-weight: 500; margin-bottom: .2rem; }
+  .document :global(dd) { font-weight: 600; color: var(--color-black); }
+  .document :global(a) {
+    display: inline-flex;
+    width: fit-content;
+    min-height: 44px;
+    align-items: center;
+    gap: .65rem;
+    color: var(--ink);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: .21em;
+    text-decoration-thickness: 1px;
+    scroll-margin-top: var(--jump);
+  }
+  .document :global(a svg) { flex-shrink: 0; }
+  .document :global(a:hover) { text-decoration-thickness: 2px; color: var(--color-black); }
+  .document :global(.document-link) { display: flex; max-width: 100%; margin-top: .4rem; line-height: 1.4; }
+  .document :global(.browsers) { display: grid; column-gap: 2rem; }
+  .document :global(.browsers a) { border-bottom: 1px solid var(--rule); width: 100%; justify-content: space-between; min-height: 3.3rem; text-decoration: none; }
+  .document :global(.browsers a:hover) { border-color: currentColor; }
+  .notice { margin-top: var(--gap); border-left: 3px solid var(--color-primary); padding-left: 1rem; color: #514e55; font-size: .9rem; line-height: 1.6; }
+  .related { display: grid; border-top: 1px solid var(--rule); padding-top: 1.6rem; }
+  .related a {
+    display: flex;
+    align-items: center;
+    gap: clamp(.55rem, 1.6vw, 1.45rem);
+    font-weight: 700;
+    font-size: clamp(1.05rem, 2vw, 1.75rem);
+    letter-spacing: -.04em;
+    padding-block: .8rem;
+    line-height: 1.16;
+  }
+  .related a:hover { color: var(--ink); }
+  .related a > :global(svg) { flex: none; margin-left: auto; }
+  .thumbnail { flex: none; width: clamp(3.55rem, 8.5vw, 7rem); transition: transform .22s ease; }
+  .related a:hover .thumbnail { transform: rotate(-6deg); }
+  @media (width < 680px) {
+    h1 { text-wrap: wrap; }
+  }
+  @media (min-width: 520px) {
+    .document :global(dl div) { display: grid; grid-template-columns: 31% minmax(0, 1fr); align-items: baseline; gap: .6rem; padding-block: .85rem; }
+    .document :global(dt) { margin: 0; }
+    .document :global(dl div:has(a)) { padding-block: .35rem; }
+    .document :global(.browsers) { grid-template-columns: 1fr 1fr; }
+  }
+  @media (min-width: 680px) {
+    .masthead { grid-template-columns: minmax(0,1fr) 26%; padding-block: 1.4rem var(--gap); align-content: center; }
+    .illustration { grid-column: 2; grid-row: 1 / 4; place-self: center; }
+    h1 { font-size: clamp(2.8rem, 6.85vw, 6.3rem); }
+    .intro, .date { grid-column: 1; margin-right: 1.2rem; }
+    .date { margin-top: 1.25rem; }
+    .related { grid-template-columns: 1fr 1fr; column-gap: 6vw; }
+  }
+  @media screen and (width < 920px) {
+    .reader { padding-top: 0; }
+    .document-index { max-width: var(--content-max); margin-inline: auto; padding-block: .8rem; }
+  }
+  @media screen and (width < 920px) and (scripting: enabled) {
+    .document-index { position: sticky; top: var(--header); scroll-margin-top: var(--header); background: var(--color-off-white); z-index: 3; border-bottom: 1px solid var(--rule); padding-block: .55rem; }
+    .contents-title { display: none; }
+    .contents-toggle { display: flex; width: 100%; color: var(--color-black); font-weight: 700; padding-inline: .3rem; }
+    .position { margin-left: auto; font-size: .85em; font-weight: 600; background-color: var(--color-lime); padding: .2rem .65rem; border-radius: 2rem; }
+    .contents-toggle[aria-expanded=true] :global(svg:last-child) { transform: rotate(180deg); }
+    .contents-toggle[aria-expanded=false] + ol { display: none; }
+    #sections {
+      position: absolute;
+      inset: 100% 0 auto;
+      margin: 0;
+      padding: .5rem;
+      background: var(--color-off-white);
+      border: 1px solid var(--rule);
+      box-shadow: 0 10px 24px #1112;
+      border-radius: 0 0 1rem 1rem;
+      max-height: calc(100dvh - var(--header) - 5rem);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+    .document { --jump: calc(var(--header) + 5.2rem); }
+  }
+  @media (min-width: 920px) {
+    .reader { display: grid; grid-template-columns: minmax(16rem, 27%) minmax(0, 1fr); column-gap: 9%; align-items: start; }
+    .document-index { position: sticky; top: calc(var(--header) + 1.5rem); padding-inline: .8rem; }
+    #sections { max-height: calc(100dvh - var(--header) - 5rem); overflow-y: auto; scrollbar-width: thin; }
+    .document { margin: 0; width: 100%; }
+  }
+  @media (min-width: 1024px) { .legal-page { --header: 5.25rem; } }
+  @media print {
+    :global(.page-legal #site-header), :global(.page-legal #pie), .legal-page :global(.breadcrumbs),
+    .related, .document-index, .illustration { display: none; }
+    .reader, .masthead { display: block; padding-block: 1rem; }
+    .legal-page { padding: 0; }
+    .document { font-size: 11pt; max-width: none; margin: 0; }
+    h1 { font-size: 32pt; }
+    .document :global(h2) { font-size: 16pt; break-after: avoid; }
+    .document :global(section + section) { margin-top: 1rem; padding-top: 1rem; }
+    .document :global(dl div), .document :global(li), .notice { break-inside: avoid; }
+  }
+</style>

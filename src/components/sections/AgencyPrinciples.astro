@@ -1,0 +1,76 @@
+---
+import Icon from '@components/ui/Icon.astro';
+interface Props { method?: boolean }
+const { method = false } = Astro.props;
+const principles = [
+  {
+    title: 'Recomendaciones con fundamento',
+    copy: 'Antes de proponer una campaña, revisamos si la web explica bien lo que vendes y si resulta fácil contactar contigo. Si conviene empezar por ahí, te lo decimos.',
+  },
+  {
+    title: 'Reseñas y testimonios auténticos',
+    copy: 'No compramos reseñas ni seguidores. Solo presentamos como clientes a quienes lo son y pedimos permiso para mostrar su trabajo. Nunca usamos actores o avatares para fingir testimonios.',
+  },
+  {
+    title: 'Resultados que puedes comprobar',
+    copy: 'Te explicamos qué podemos medir y qué significan los datos. No prometemos primeras posiciones en Google ni un número fijo de contactos o ventas.',
+  },
+  {
+    title: 'Mensajes fieles a tu negocio',
+    copy: 'Respetamos el nombre comercial de tu negocio en Google, sin añadir palabras clave artificiales. Solo anunciamos plazos y unidades limitadas cuando son reales.',
+  },
+];
+const project = [
+  {
+    title: 'Qué incluye la propuesta',
+    copy: 'Dejamos por escrito qué vamos a entregar, quién se ocupa de cada tarea, los plazos y el presupuesto. Gestionamos campañas de pago solo si están incluidas. La atención a tu comunidad sigue en manos de tu equipo.',
+  },
+  {
+    title: 'Cómo elegimos la tecnología',
+    copy: 'Para una web corporativa usamos Astro y TypeScript. Para gestionar un catálogo, pagos y pedidos solemos elegir WooCommerce. Evitamos paneles, bases de datos y extensiones que luego tendrías que mantener sin necesitarlos.',
+  },
+  {
+    title: 'Cómo publicamos los cambios',
+    copy: 'Revisamos cada versión antes de publicarla. En las webs que preparamos con Docker podemos reproducir la versión aprobada y volver a la anterior si surge un problema.',
+  },
+];
+const items = method ? [...project, ...principles.slice(1)] : principles;
+---
+<section class="principles" aria-labelledby="principles-title">
+  <div class="container-main split">
+    <div>
+      <h2 id="principles-title">
+        {method ? <>Antes de <span class="text-serif">empezar</span></> : <>Lo que puedes <span class="text-serif">esperar de nosotros</span></>}
+      </h2>
+      <p class="lead">{method
+        ? 'Acordamos contigo el trabajo, los plazos y la forma de revisar cada entrega.'
+        : 'Queremos que entiendas qué te recomendamos, por qué y cómo sabremos si está funcionando.'}</p>
+    </div>
+    <div class="list">
+      {items.map((item, index) => (
+        <details name="principio" open={index === 0}>
+          <summary>{item.title}<span aria-hidden="true"><Icon name="plus" size={23} /></span></summary>
+          <p>{item.copy}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  .principles { background: var(--color-off-white); padding-block: clamp(3.5rem, 7vw, 7rem); }
+  .split { display: grid; gap: 2rem; }
+  h2 { font-size: clamp(2.25rem, 4.5vw, 4.35rem); letter-spacing: -.055em; line-height: 1; text-wrap: balance; }
+  h2 span { display: block; color: #5c3de0; font-size: 1.13em; }
+  p { color: #49474c; font-size: clamp(1rem, 1.25vw, 1.1rem); line-height: 1.6; }
+  .lead { max-width: 40ch; margin-top: 1.4rem; }
+  .list { border-top: 1px solid #bcbab9; }
+  details { border-bottom: 1px solid #bcbab9; }
+  summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; cursor: pointer; min-height: 64px; padding: 1rem 0; font-weight: 700; font-size: clamp(1.08rem, 1.55vw, 1.45rem); letter-spacing: -.028em; line-height: 1.26; list-style: none; scroll-margin-top: 6rem; }
+  summary::-webkit-details-marker { display: none; }
+  summary span { display: grid; flex: none; border: 1px solid #c1c0c2; width: 36px; aspect-ratio: 1; border-radius: 50%; place-items: center; }
+  summary:hover span { border-color: var(--color-black); }
+  details[open] summary span { background: var(--color-black); color: var(--color-lime); border-color: var(--color-black); transform: rotate(45deg); }
+  details p { padding-bottom: 1.6rem; max-width: 61ch; }
+  @media (min-width: 840px) { .split { grid-template-columns: .87fr 1.13fr; gap: 6vw; } }
+  @media (prefers-reduced-motion: no-preference) { summary span { transition: transform .2s ease; } }
+</style>

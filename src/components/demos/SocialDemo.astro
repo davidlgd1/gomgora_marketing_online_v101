@@ -1,0 +1,129 @@
+---
+import Icon from '@components/ui/Icon.astro';
+import { month, workshopPhotos } from '@data/demo';
+const days = Array.from({ length: 28 }, (_, i) => i + 1);
+const formats = ['Foto', 'Carrusel', 'Historia'];
+---
+<div class="planner">
+  <div class="calendar">
+    <strong>Febrero <span>2027</span></strong>
+    <div class="week" aria-hidden="true">
+      {['L','M','X','J','V','S','D'].map(name => <span>{name}</span>)}
+    </div>
+    <div class="days" role="radiogroup" aria-label="Calendario de Instagram de febrero de 2027">
+      {days.map(day => {
+        const post = month.find(entry => entry.day === day);
+        return post ?
+          <label data-format={post.format}>
+            <input type="radio" name="calendario" aria-label={`${day} de febrero · ${post.format}`} value={day} checked={day === 1}/>
+            <span>{day}</span>
+          </label> : <span aria-hidden="true">{day}</span>;
+      })}
+    </div>
+    <div class="key" aria-hidden="true">
+      {formats.map(format => <span data-format={format}>{format}</span>)}
+    </div>
+  </div>
+  <div class="preview" aria-live="polite">
+    {month.map(({ day, format, photos, copy, ...post }, index) => (
+      <div class:list={['post', { story: format === 'Historia' }]} hidden={index !== 0}>
+        <div class="byline"><Icon name="instagram" size={18}/>{format}<span>{day} feb.</span></div>
+        <div class="frame">
+          {photos.map((photo, i) => (
+            <img src={`/demos/${photo}.webp`} width="620" height="620" loading="lazy" alt={workshopPhotos[photo]} hidden={i !== 0}/>
+          ))}
+          {photos.length > 1 && <div class="slides">
+            <button type="button" aria-label="Imagen anterior"><Icon name="arrow-left"/></button>
+            <span>1 / {photos.length}</span>
+            <button type="button" aria-label="Imagen siguiente"><Icon name="arrow-right"/></button>
+          </div>}
+          {'options' in post && <div class="poll">
+            <p>{copy}</p>
+            <div role="group" aria-label="Encuesta de ejemplo">
+              {post.options.map(option => <button type="button" aria-pressed="false">{option}</button>)}
+            </div>
+          </div>}
+        </div>
+        {format !== 'Historia' && <p class="caption">{copy}</p>}
+      </div>
+    ))}
+  </div>
+</div>
+<script>
+  for (const planner of document.querySelectorAll<HTMLElement>('.planner')) {
+    const dates = [...planner.querySelectorAll<HTMLInputElement>('[name=calendario]')];
+    const posts = planner.querySelectorAll<HTMLElement>('.post');
+    const sync = () => posts.forEach((post, i) => { post.hidden = !dates[i].checked; });
+    planner.addEventListener('change', sync);
+    sync();
+
+    posts.forEach(post => {
+      const photos = post.querySelectorAll('img');
+      const slides = post.querySelectorAll<HTMLButtonElement>('.slides button');
+      let current = 0;
+      slides.forEach((button, i) => {
+        button.onclick = () => {
+          current = (current + (i ? 1 : -1) + photos.length) % photos.length;
+          photos.forEach((photo, n) => { photo.hidden = n !== current; });
+          post.querySelector('.slides span')!.textContent = (current + 1) + ' / ' + photos.length;
+        };
+      });
+      const votes = post.querySelectorAll<HTMLButtonElement>('.poll button');
+      votes.forEach(option => {
+        option.onclick = () => votes.forEach(button => button.setAttribute('aria-pressed', String(button === option)));
+      });
+    });
+  }
+</script>
+<style>
+  .planner { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 4cqi; align-items: center; }
+  .calendar { font-size: .88rem; padding-left: 4px; }
+  strong { display: block; font-size: 1.25rem; letter-spacing: -.04em; }
+  strong span { color: #716974; font-weight: 500; }
+  .week, .days { display: grid; grid-template-columns: repeat(7, 1fr); justify-items: center; align-items: center; }
+  .week { color: #625e61; font-size: .76rem; font-weight: 700; margin-block: .9rem .25rem; }
+  .days { grid-auto-rows: 45px; color: #716974; }
+  label { position: relative; display: grid; place-items: center; width: 100%; }
+  input { position: absolute; width: max(44px, 100%); height: 44px; opacity: 0; cursor: pointer; }
+  [data-format="Foto"] { --tone: #ffd2cd; }
+  [data-format="Historia"] { --tone: #cce5ff; }
+  [data-format="Carrusel"] { --tone: #ded3ff; }
+  label span { width: min(36px, 9cqi); aspect-ratio: 1; background: var(--tone); color: #23152a; border-radius: 50%; display: grid; place-items: center; font-weight: 700; }
+  input:checked + span { outline: 2px solid #211827; outline-offset: 1px; }
+  input:focus-visible + span { outline: 3px dashed #5938d1; }
+  .key { display: flex; justify-content: space-evenly; gap: .3rem; padding-top: .8rem; margin-top: .6rem; border-top: 1px solid #dedbe2; font-size: .76rem; }
+  .key span, .byline, .slides, .poll div { display: flex; align-items: center; gap: .3rem; }
+  [data-format="Carrusel"] span, .key [data-format="Carrusel"]::before { border-radius: 20%; }
+  [data-format="Historia"] span, .key [data-format="Historia"]::before { border-radius: 45% 45% 45% 10%; }
+  .key span::before { content: ''; width: .68rem; height: .68rem; background: var(--tone); border-radius: 50%; }
+  .preview { border: 1px solid #dedbe2; border-radius: 1rem; overflow: hidden; background: white; box-shadow: 0 .4rem 1rem #36172f10; }
+  .byline { gap: .5rem; padding: .8rem; font-size: .85rem; font-weight: 700; }
+  .byline span { margin-left: auto; font-size: .75rem; color: #665c64; }
+  .frame { position: relative; }
+  img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+  .caption { padding: .8rem; font-size: .87rem; min-height: 5.85rem; }
+  .slides { position: absolute; inset: auto .5rem .5rem; justify-content: space-between; }
+  button { display: grid; place-items: center; min-width: 44px; min-height: 44px; border-radius: 50%; background: white; color: #201721; }
+  .slides span { font-size: .74rem; background: #19161ce6; color: white; padding: .3rem .6rem; border-radius: 2rem; }
+  .story img { aspect-ratio: 3/4; }
+  .poll { position: absolute; inset: auto .65rem .65rem; color: white; background: #241623eb; border-radius: .82rem; padding: .7rem; font-weight: 700; text-align: center; }
+  .poll div { margin-top: .6rem; }
+  .poll button { display: block; flex: 1; border-radius: .5rem; font-size: .84rem; }
+  .poll button[aria-pressed="true"] { background: #ceff58; }
+  .poll button[aria-pressed="true"]::before { content: '✓'; margin-right: .25em; }
+  @container (max-width: 472px) {
+    .planner { grid-template-columns: 1fr; gap: 1rem; }
+    .calendar { width: min(100%, 340px); justify-self: center; }
+    .preview { width: min(100%, 330px); justify-self: center; }
+    .week { margin-block: .55rem 0; }
+    .key { margin-top: .25rem; padding-top: .55rem; }
+    img { aspect-ratio: 1.5; }
+    .story .frame { max-width: 225px; margin-inline: auto; }
+    .story img { border-radius: .8rem .8rem 0 0; }
+    .caption { min-height: 0; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .post:not([hidden]), img:not([hidden]) { animation: show .28s ease-out; }
+    @keyframes show { from { opacity: .6; transform: translateY(3px); } }
+  }
+</style>

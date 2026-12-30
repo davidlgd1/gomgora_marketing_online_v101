@@ -1,0 +1,218 @@
+---
+import Icon from '@components/ui/Icon.astro';
+import WorkshopPreview from '@components/ui/WorkshopPreview.astro';
+import { comparison, pairs } from '@data/comparison';
+import { services } from '@data/services';
+
+const entries = Object.values(services);
+---
+
+<section class="duo" id="comparar-dos" aria-labelledby="duo-title">
+  <div class="container-main">
+    <div class="heading">
+      <h2 id="duo-title">¿Dudas entre <span class="text-serif">dos?</span></h2>
+      <span class="pair-art" aria-hidden="true" hidden></span>
+      <p><span class="instruction" hidden>Elige dos servicios y mira </span><span class="fallback">Mira </span>qué haríamos con cada uno para un mismo taller de cerámica.</p>
+    </div>
+
+    <div class="pickers" hidden>
+      {['Primer servicio', 'Segundo servicio'].map((label, index) => (
+        <label>
+          <span class="sr-only">{label}</span>
+          <select aria-controls="examples advice">
+            {entries.map((service, i) => <option value={service.key} data-color={service.colorHex} selected={i === index}>{comparison[service.key].label}</option>)}
+          </select>
+          <Icon name="chevron-down" size={21} strokeWidth={2.25} />
+        </label>
+      ))}
+    </div>
+
+    <div class="examples" id="examples">
+      {entries.map(service => (
+        <article data-sample={service.key} style={`--accent:${service.colorHex}`}>
+          <div class="preview">
+            <WorkshopPreview service={service.key} />
+            <h3>
+              <a class="example-link" href={service.href}>
+                {service.name}<span class="sr-only">, {service.descriptor}</span><Icon name="arrow-up-right" size={21} />
+              </a>
+            </h3>
+          </div>
+          <p>{comparison[service.key].example}</p>
+          <a class="quote" href={`/contacto/?solucion=${service.key}`}>Pedir presupuesto<span class="sr-only"> de {service.name}</span></a>
+        </article>
+      ))}
+    </div>
+    <div class="advice" id="advice" hidden>
+      <svg viewBox="0 0 70 76" width="70" height="76" stroke="#111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true">
+        <g transform="rotate(-14 34 39)">
+          <path d="M25 51q1-6-5-12C5 21 24 6 36 7c19 0 28 20 15 34q-5 5-5 10Z" fill="#c8ff4d" />
+          <path d="m31 53-4-23 8 8 9-9-5 23" />
+          <path d="M24 50h23v12H24z" fill="#fff" />
+          <path d="m27 62 4 6h9l5-6ZM25 56h21" fill="#111" />
+          <path d="M22 22q3-7 12-8" stroke="white" stroke-width="4" />
+        </g>
+        <path d="M5 10l5 4M2 32h6m43-22 5-7m1 19 9-2m-9 17 7 4" stroke="#c8ff4d"/>
+      </svg>
+      <div aria-live="polite" aria-atomic="true">
+        {pairs.map(pair => (
+          <p data-pair={pair.keys.join(' ')} hidden>
+            <span class="sr-only">{services[pair.keys[0]].shortName} y {services[pair.keys[1]].shortName}. </span>
+            {pair.advice}
+          </p>
+        ))}
+      </div>
+    </div>
+    <p class="note">Ejemplo ficticio · Imágenes creadas con IA</p>
+  </div>
+</section>
+
+<script>
+  const area = document.querySelector<HTMLElement>('#comparar-dos');
+  if (area) {
+    const pickers = area.querySelector<HTMLElement>('.pickers')!;
+    const selects = Array.from(pickers.querySelectorAll('select'));
+    const examples = area.querySelector<HTMLElement>('#examples')!;
+    const samples = Array.from(examples.querySelectorAll<HTMLElement>('[data-sample]'));
+    const advice = area.querySelector<HTMLElement>('#advice')!;
+    const tips = advice.querySelectorAll<HTMLElement>('[data-pair]');
+    const pairArt = area.querySelector<HTMLElement>('.pair-art')!;
+    const headlineArt = document.querySelector<HTMLElement>('#comparativa .binoculars');
+    const binoculars = headlineArt?.querySelector('svg');
+
+    // Los dos huecos conservan su tamaño. Solo hay una ilustración en la página.
+    if (headlineArt && binoculars && 'IntersectionObserver' in window) {
+      pairArt.hidden = false;
+      const observer = new IntersectionObserver(([entry]) => {
+        const destination = entry.boundingClientRect.bottom <= 0 ? pairArt : headlineArt;
+        if (binoculars.parentElement !== destination) destination.append(binoculars);
+      });
+      observer.observe(headlineArt);
+    }
+
+    const updatePair = () => {
+      const keys = selects.map(select => select.value);
+      selects.forEach((select, i) => {
+        pairArt.style.setProperty(i === 0 ? '--left-lens' : '--right-lens', select.selectedOptions[0].dataset.color!);
+        for (const option of select.options) option.disabled = option.value === keys[1 - i];
+      });
+      // Keep reading and keyboard order aligned with the two selectors.
+      for (const key of keys) {
+        const sample = samples.find(item => item.dataset.sample === key);
+        if (sample) examples.append(sample);
+      }
+      for (const sample of samples) sample.hidden = !keys.includes(sample.dataset.sample!);
+      for (const tip of tips) {
+        const pair = tip.dataset.pair!.split(' ');
+        tip.hidden = !keys.every(key => pair.includes(key));
+      }
+    };
+    updatePair();
+    pickers.hidden = false;
+    advice.hidden = false;
+    area.querySelector<HTMLElement>('.instruction')!.hidden = false;
+    area.querySelector<HTMLElement>('.fallback')!.hidden = true;
+    pickers.addEventListener('change', updatePair);
+    window.addEventListener('pageshow', updatePair);
+  }
+</script>
+
+<style>
+  .duo { background: #171618; color: white; scroll-margin-top: 4.5rem; padding-block: clamp(2rem, 3.6vw, 4rem); }
+  [hidden] { display: none; }
+  .heading { display: grid; gap: .85rem; align-items: center; margin-bottom: clamp(1.3rem, 1.85vw, 2rem); }
+  .pair-art { --glints: white; grid-area: 1 / 2; justify-self: end; width: clamp(3.55rem, 18vw, 6.5rem); aspect-ratio: 202 / 118; }
+  .duo:has(.pickers label:first-child:focus-within) { --look-x: -8px; --look-y: 5px; }
+  .duo:has(.pickers label:last-child:focus-within) { --look-x: 8px; --look-y: 5px; }
+  h2 { font-size: clamp(2.26rem, 5vw, 5rem); letter-spacing: -.057em; }
+  h2 span { color: var(--color-lime); font-size: 1.14em; margin-left: .07em; }
+  .heading p { grid-column: 1 / -1; color: #e2e1e4; font-size: clamp(.98rem, 1.37vw, 1.25rem); max-width: 39ch; line-height: 1.46; text-wrap: pretty; }
+  @media (max-width: 480px) {
+    .heading:has(.pair-art:not([hidden])) h2 { font-size: 8.3vw; }
+  }
+  .examples, .pickers:not([hidden]) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(.55rem, 1.6vw, 1.45rem); }
+  .pickers { margin-bottom: .78rem; }
+  label { position: relative; }
+  select {
+    appearance: none;
+    width: 100%;
+    border: 1px solid #838187;
+    background: #272629;
+    font: inherit;
+    color: white;
+    padding: .76rem 2rem .76rem clamp(.62rem, 1.6vw, 1.45rem);
+    line-height: 1.3;
+    font-size: clamp(.86rem, 1.5vw, 1.3rem);
+    font-weight: 700;
+    letter-spacing: -.025em;
+    border-radius: .9rem;
+    cursor: pointer;
+    min-height: 48px;
+  }
+  option { color: #111; background: white; }
+  option:disabled { color: #67666c; }
+  label :global(svg) { position: absolute; right: clamp(.48rem, 1.55vw, 1.4rem); top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--color-lime); }
+  select:hover { border-color: var(--color-lime); }
+  select:focus-visible { outline: 3px solid var(--color-lime); outline-offset: 3px; }
+  article:not([hidden]) {
+    background: color-mix(in srgb, var(--accent) 23%, white);
+    color: #111;
+    padding: .7rem clamp(.78rem, 2.1vw, 2rem) .5rem;
+    border-radius: clamp(1rem, 2vw, 1.75rem);
+    display: flex;
+    flex-direction: column;
+  }
+  .preview { position: relative; margin-inline: -5%; }
+  h3 { font-weight: 700; font-size: clamp(1.1rem, 2.05vw, 2rem); line-height: 1.12; letter-spacing: -.043em; margin: .55rem 0; }
+  .example-link { display: flex; justify-content: space-between; align-items: center; gap: .2em; padding-inline: 4.55%; }
+  .example-link::after { content: ''; position: absolute; inset: 0; }
+  h3 :global(svg) { flex-shrink: 0; }
+  article p { line-height: 1.45; letter-spacing: -.014em; font-size: clamp(.9rem, 1.35vw, 1.18rem); margin-bottom: .85rem; text-wrap: pretty; }
+  .example-link:focus-visible { outline: none; }
+  .example-link:focus-visible::after, .quote:focus-visible { outline: 3px solid #5332c9; outline-offset: 2px; border-radius: .3rem; }
+  .quote {
+    display: inline-flex;
+    width: fit-content;
+    align-items: center;
+    min-height: 44px;
+    margin-top: auto;
+    font-size: clamp(.81rem, 1.15vw, 1rem);
+    font-weight: 700;
+    line-height: 1.32;
+    letter-spacing: -.025em;
+    text-decoration: underline;
+    text-underline-offset: .27em;
+  }
+  .quote:hover { text-decoration-thickness: .16em; }
+  .advice:not([hidden]) { display: flex; align-items: flex-start; gap: clamp(.75rem, 1.65vw, 1.4rem); margin-top: 1.45rem; }
+  .advice svg { width: clamp(2.6rem, 5vw, 4.65rem); flex: none; }
+  .advice p { font-size: clamp(.99rem, 1.54vw, 1.38rem); line-height: 1.45; text-wrap: pretty; letter-spacing: -.016em; }
+  .note { margin-top: 1rem; font-size: .79rem; text-align: center; color: #b7b6ba; }
+  @media (max-width: 359px) {
+    select { font-size: .8rem; padding-inline: .5rem 1.5rem; }
+    label :global(svg) { width: 17px; right: .35rem; }
+    article:not([hidden]) { padding-inline: .58rem; }
+    h3 { font-size: 1.01rem; }
+    h3 :global(svg) { width: 16px; }
+    .quote { font-size: .77rem; }
+  }
+  @media (min-width: 620px) {
+    .duo .container-main { max-width: 1240px; }
+    .preview { margin-inline: 0; }
+    .preview :global(.sample) { max-width: clamp(14rem, 37vh, 22rem); }
+    .example-link { padding-inline: 0; }
+    article:not([hidden]) { padding-block: .9rem; }
+    .advice:not([hidden]) { margin: 1.55rem auto 0; max-width: 91%; align-items: center; }
+    h3 :global(svg) { width: 1.12em; }
+  }
+  @media (min-width: 1024px) { .duo { scroll-margin-top: 5.25rem; } }
+  @media (min-width: 850px) {
+    .heading { display: flex; justify-content: space-between; }
+    .pair-art { width: clamp(4.5rem, 7.65vw, 6.5rem); flex: none; }
+    .heading p { max-width: min(35ch, 35vw); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .preview :global(.sample) { transition: transform .2s ease-out; }
+    .preview:is(:hover, :focus-within) :global(.sample) { transform: translateY(-4px) rotate(2deg); }
+  }
+</style>

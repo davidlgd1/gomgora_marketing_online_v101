@@ -103,23 +103,23 @@ const { items, id = 'faq', compact = false } = Astro.props;
     flex-shrink: 0;
   }
 
-  .faq-icon-plus,
-  .faq-icon-minus {
+  :global(.faq-icon-plus),
+  :global(.faq-icon-minus) {
     transition: opacity 220ms ease, transform 220ms ease;
   }
 
-  .faq-icon-minus {
+  :global(.faq-icon-minus) {
     position: absolute;
     opacity: 0;
     transform: rotate(-90deg);
   }
 
-  .faq-item[open] .faq-icon-plus {
+  .faq-item[open] :global(.faq-icon-plus) {
     opacity: 0;
     transform: rotate(90deg);
   }
 
-  .faq-item[open] .faq-icon-minus {
+  .faq-item[open] :global(.faq-icon-minus) {
     opacity: 1;
     transform: rotate(0);
   }
