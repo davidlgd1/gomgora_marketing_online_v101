@@ -16,7 +16,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chromium
-      - run: npm run qa
+      - name: ESLint, tipos, compilación y pruebas de accesibilidad
+        run: npm run qa
       - uses: actions/upload-artifact@v4
         if: always()
         continue-on-error: true

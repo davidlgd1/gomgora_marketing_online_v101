@@ -9,9 +9,9 @@
     "preview": "astro preview",
     "astro": "astro",
     "check": "astro check",
-    "lint": "eslint . --ext .js,.ts,.astro",
+    "lint": "eslint . --max-warnings=0",
     "qa:a11y": "playwright test",
-    "qa": "npm run check && npm run build && npm run qa:a11y"
+    "qa": "npm run lint && npm run check && npm run build && npm run qa:a11y"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.2.1",
@@ -24,8 +24,13 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.4",
     "@axe-core/playwright": "4.14.1",
+    "@eslint/js": "10.0.1",
     "@playwright/test": "1.66.1",
     "@types/node": "^22.9.0",
-    "typescript": "^5.6.3"
+    "eslint": "10.17.0",
+    "eslint-plugin-astro": "3.2.3",
+    "globals": "17.15.1",
+    "typescript": "^5.6.3",
+    "typescript-eslint": "8.79.0"
   }
 }

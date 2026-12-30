@@ -923,7 +923,7 @@ El agente no debe:
 
 1. Ejecutar la compilación.
 2. Ejecutar comprobaciones de tipos.
-3. Ejecutar linter si existe.
+3. Ejecutar ESLint con `npm run lint`.
 4. Revisar enlaces.
 5. Revisar rutas.
 6. Revisar consola.
@@ -939,20 +939,11 @@ El agente no debe:
 
 El agente debe utilizar los comandos definidos en `package.json`.
 
-Como referencia habitual:
+Revisar `package.json` antes de ejecutar los comandos. Usar `npm ci` para una instalación reproducible y `npm run qa` para el control completo que ejecuta GitHub Actions. Este flujo empieza por ESLint y continúa con tipos, compilación y Playwright con axe.
 
-```bash
-npm install
-npm run dev
-npm run build
-npm run preview
-npm run lint
-npm run check
-```
+Para analizar solo el código, ejecutar `npm run lint`. La configuración de `eslint.config.mjs` cubre JavaScript, TypeScript, plantillas y scripts de Astro, pruebas y configuración del proyecto. Corregir los errores y avisos en su origen. Conservar fuera del análisis los resultados generados y los informes.
 
-No asumir que todos los comandos existen.
-
-Antes de ejecutarlos, revisar `package.json`.
+Usar `npm run dev` durante el desarrollo. Para comprobar los tipos por separado, ejecutar `npm run check`. Para revisar el sitio estático, ejecutar `npm run build` y después `npm run preview`.
 
 La tarea no debe darse por terminada si `npm run build` falla.
 
@@ -1042,7 +1033,7 @@ El agente debe construir una web moderna y memorable, pero nunca a costa de la c
 
 ## Comprobación de servicios y contacto
 
-Ejecutar `npm run qa` para tipos, compilación y Playwright con axe, o `npm run qa:a11y` sobre el build ya generado. Las pruebas bloquean ante infracciones en inicio, menú, preguntas, comparativa, cinco servicios y validación de contacto en Chromium de escritorio y móvil emulado. No se envían formularios. Revisar resultados incompletos en los adjuntos JSON del informe HTML.
+Ejecutar `npm run qa` para el control completo o `npm run qa:a11y` para probar el build ya generado. Las pruebas bloquean ante infracciones en inicio, menú, preguntas, comparativa, cinco servicios y validación de contacto en Chromium de escritorio y móvil emulado. No se envían formularios. Revisar resultados incompletos en los adjuntos JSON del informe HTML.
 
 Las pruebas del taller ficticio cubren el cambio entre servicios, boceto y vistas de tres sectores, zoom, selección de acabados, cantidades, carrito lateral, calendario con carruseles y encuestas, fotos, horarios y acciones simuladas del mapa, además de la reproducción bajo demanda de tres estilos de anuncio y dos variantes de producto en 3D. Los ejemplos no representan un encargo real. Mantener el carrito sin pagos ni envíos y el mapa sin geolocalización.
 
@@ -1081,4 +1072,4 @@ Inicio, el comparador y las cinco fichas usan el menú común `src/components/ui
 ## Comprobaciones de Mesa
 
 Las pruebas de Mesa y de la web corporativa comparten `playwright.config.ts` y `.github/workflows/qa.yml`. Para ejecutar solo las pruebas de Mesa sobre un build vigente, usar `npm run qa:a11y -- --project=mesa`.
-Ejecutar `npm run qa` para tipos, compilación y pruebas de las dos rutas de Mesa. Sobre un build existente, `npm run qa:a11y` comprueba Chromium a 320, 390 y 1440 px, enlaces recíprocos, teclado, metadatos y reglas automáticas WCAG A/AA. Son bloqueantes las infracciones automáticas. Revisar los resultados incompletos de axe en el informe de Playwright y complementar con lector de pantalla. CI conserva los informes cuando la cuota lo permite.
+El control completo de `npm run qa` incluye las dos rutas de Mesa. Sobre un build existente, `npm run qa:a11y` comprueba Chromium a 320, 390 y 1440 px, enlaces recíprocos, teclado, metadatos y reglas automáticas WCAG A/AA. Son bloqueantes las infracciones automáticas. Revisar los resultados incompletos de axe en el informe de Playwright y complementar con lector de pantalla. CI conserva los informes cuando la cuota lo permite.
