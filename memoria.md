@@ -4,7 +4,7 @@
 
 **Ámbito ·** Web corporativa de Gomgora Marketing Online.
 
-**Estado ·** Rediseño [`b13d635`](https://github.com/davidlgd1/gomgora_marketing_online_v101/commit/b13d63527857ca8430cbfa28d1727161bebc1c06) publicado y verificado en [gomgora.com](https://gomgora.com/) el 30 de diciembre de 2026, incluidas las dos páginas de Mesa. La rama de entrega es [main en GitHub](https://github.com/davidlgd1/gomgora_marketing_online_v101/tree/main).
+**Estado ·** Rediseño [`b13d635`](https://github.com/davidlgd1/gomgora_marketing_online_v101/commit/b13d63527857ca8430cbfa28d1727161bebc1c06) publicado y verificado en [gomgora.com](https://gomgora.com/) el 30 de diciembre de 2026, incluidas las dos páginas de Mesa. La rama de entrega es [main en GitHub](https://github.com/davidlgd1/gomgora_marketing_online_v101/tree/main). La configuración de ESLint se sincronizó en [`c45c2c1`](https://github.com/davidlgd1/gomgora_marketing_online_v101/commit/c45c2c1c41d2ea02d78a98c6c992183735bf3544).
 
 ## Para retomar el trabajo
 
@@ -132,7 +132,16 @@ Cada SVG es autónomo y lleva las letras trazadas. Conservar el grupo `composici
 
 ## Pruebas y estado de la última revisión
 
-El flujo [QA de GitHub Actions](.github/workflows/qa.yml) ejecuta `npm run qa` para tipos, compilación y Playwright con axe en [la web corporativa](tests/services.spec.ts) y [Mesa](qa/mesa.spec.js). Para repetir la accesibilidad sobre un build vigente se usa `npm run qa:a11y`. La [configuración](playwright.config.ts) inicia una vista previa de pruebas en el puerto 4551. Las pruebas de envío se interceptan localmente con datos ficticios.
+El flujo [QA de GitHub Actions](.github/workflows/qa.yml) usa el mismo `npm run qa` que el proyecto local. La secuencia incluye ESLint, tipos, compilación y Playwright con axe en [la web corporativa](tests/services.spec.ts) y [Mesa](qa/mesa.spec.js). Para repetir la accesibilidad sobre un build vigente se usa `npm run qa:a11y`. La [configuración](playwright.config.ts) inicia una vista previa de pruebas en el puerto 4551. Las pruebas de envío se interceptan localmente con datos ficticios.
+
+### ESLint en el control de calidad · 30 de diciembre de 2026
+
+- El usuario pidió incorporar ESLint en Gomgora y por defecto en todos los proyectos web siguientes. La preferencia queda guardada también en las instrucciones generales de Codex.
+- `npm run lint` analiza los archivos de código y falla ante cualquier error o aviso. La [configuración](eslint.config.mjs) combina las reglas recomendadas de JavaScript, [TypeScript](https://typescript-eslint.io/getting-started/) y [Astro](https://ota-meshi.github.io/eslint-plugin-astro/user-guide/). Distingue Node.js del navegador y excluye archivos generados e informes.
+- Las herramientas se instalaron como dependencias de desarrollo en [package.json](package.json), con versiones fijadas en [package-lock.json](package-lock.json). Para reproducir la instalación, usar `npm ci` con Node 22.23.4, la versión local verificada. Se mantuvieron las versiones anteriores de las dependencias ya presentes.
+- Se analizaron 74 archivos sin errores ni avisos. Ejemplos con fallos intencionados confirmaron la detección en JavaScript, TypeScript, el bloque inicial de Astro, sus plantillas y sus scripts de navegador. La auditoría completa de npm conservó los 21 avisos previos, incluidas las dependencias de desarrollo.
+- Una instalación limpia con `npm ci` superó `npm run qa`. Astro comprobó 75 archivos y compiló 17 páginas. Pasaron 59 pruebas de Playwright y se omitió el duplicado móvil de anchos intermedios. Los 169 análisis de axe sobre páginas no registraron infracciones automáticas. Los contrastes que axe deja sin resolver se revisan manualmente.
+- Se comprobaron 621 enlaces internos y se compararon los 89 archivos de la salida estática local con los anteriores. Todos se mantuvieron idénticos. En una copia de prueba, un componente con tres errores detuvo `npm run qa` antes de compilar.
 
 ### Integración con Mesa y publicación verificada · 30 de diciembre de 2026
 
@@ -205,7 +214,7 @@ Las ideas nuevas se guardan en [propuestas.md](propuestas.md). La primera es com
 1. **Validación y publicación.** La entrega real del formulario y el canal de respuesta requieren una prueba autorizada con el proveedor. Revisar periódicamente los textos legales, los destinos 301 y el comportamiento de la 404.
 2. **Evaluación del rediseño.** Como propuesta, comprobar si una persona nueva identifica los servicios en cinco segundos. Una vez publicada la revisión, comparar accesos a fichas, consultas recibidas y solicitudes de presupuesto por servicio con periodos equivalentes. No atribuir resultados a los cambios sin medición.
 3. **Material futuro.** Valorar muestras reales una vez autorizadas.
-4. **Mantenimiento técnico.** El 30 de diciembre de 2026, `npm audit --omit=dev` señaló 20 dependencias, dos con gravedad crítica (Astro y Vite). Evaluar las actualizaciones en una rama aparte y repetir las pruebas antes de cambiar de versión mayor. El contenedor final sirve archivos estáticos con Nginx. Mantener el servidor de desarrollo en local. El script de lint sigue sin disponer del ejecutable ESLint.
+4. **Mantenimiento técnico.** El 30 de diciembre de 2026, `npm audit --omit=dev` señaló 20 dependencias, dos con gravedad crítica (Astro y Vite). Evaluar las actualizaciones en una rama aparte y repetir las pruebas antes de cambiar de versión mayor. El contenedor final sirve archivos estáticos con Nginx. Mantener el servidor de desarrollo en local.
 
 ## Historial de continuidad
 
@@ -223,5 +232,7 @@ Las ideas nuevas se guardan en [propuestas.md](propuestas.md). La primera es com
 | 2026-12-30 | El usuario amplió Compartir a Inicio y a Comparar servicios. Se generalizó el componente anterior, se conservó la tarjeta de Inicio y se creó la del comparador con los prismáticos, el mensaje propio y los cinco símbolos. | Implementación local. Capturas y versiones horizontal y cuadrada en `~/.codex/visualizations/2026/12/30/01a2c6d3-b807-70a1-9bf0-f1287b54b4d3/compartir-inicio-comparador/`. Sin despliegue ni mensajes reales. |
 | 2026-12-30 | El usuario pidió guardar las ideas por separado, sincronizar GitHub y desplegar. Se creó [propuestas.md](propuestas.md) con P-01 en espera y se integró el rediseño con Mesa en `main`. | La comprobación de la entrega incluye las páginas públicas de Mesa y la respuesta HTTP de la 404. Consultar [GitHub Actions](https://github.com/davidlgd1/gomgora_marketing_online_v101/actions) para el resultado de cada revisión. |
 | 2026-12-30 | Publicación verificada de [`b13d635`](https://github.com/davidlgd1/gomgora_marketing_online_v101/commit/b13d63527857ca8430cbfa28d1727161bebc1c06). Se registró P-02 al medir el rendimiento móvil de Inicio. | Los controles públicos y el recorrido en móvil y escritorio pasaron. Las dos propuestas siguen pendientes de valoración. |
+| 2026-12-30 | Se resolvió la falta de ESLint registrada en las revisiones anteriores. Se incorporó al inicio de `npm run qa` y se actualizó el flujo de GitHub Actions. | El análisis cubre también las pruebas de la web y de Mesa. Las comprobaciones locales se completaron antes de la sincronización. |
+| 2026-12-30 | El usuario pidió sincronizar y desplegar. La configuración de ESLint se subió a `main` en `c45c2c1`. | [Ejecución de GitHub Actions](https://github.com/davidlgd1/gomgora_marketing_online_v101/actions/runs/52828150699). A las 21:00, hora de Madrid, las 16 páginas, las imágenes, las redirecciones y la 404 pasaban las pruebas públicas. Las páginas todavía indicaban la compilación anterior de las 20:27:52. El contenido idéntico por sí solo no confirma la revisión de Coolify. |
 
 Para próximas entradas, incluir la fecha, la decisión del usuario o la propuesta pendiente, su motivo, los archivos y rutas afectados, las comprobaciones realizadas y el estado de publicación. Si cambia un criterio, corregir el resumen vigente y conservar en el historial qué se sustituyó y por qué.
