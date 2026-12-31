@@ -1,0 +1,44 @@
+---
+import { siteConfig } from '@config/site';
+---
+<div id="analytics-choice" hidden data-measurement={import.meta.env.PUBLIC_GA4_ID || ''}
+  data-whatsapp={siteConfig.whatsapp} data-phones={siteConfig.phones.join(',').replace(/\s/g, '')} data-email={siteConfig.email}>
+  <button type="button" class="settings" aria-controls="analytics-panel" aria-expanded="false">Configurar cookies</button>
+  <section id="analytics-panel" aria-labelledby="analytics-title" hidden>
+    <div>
+      <h2 id="analytics-title">¿Nos ayudas a mejorar la web?</h2>
+      <p>Si aceptas, usamos cookies de Google Analytics para medir visitas, campañas y solicitudes de contacto.
+        Puedes cambiar tu elección en el pie de página. <a href="/politica-cookies/">Política de cookies</a></p>
+      <p class="state"></p>
+    </div>
+    <div class="options">
+      <button type="button" data-choice="no">Rechazar</button>
+      <button type="button" data-choice="yes">Aceptar</button>
+    </div>
+  </section>
+</div>
+<script>
+  import { setupAnalytics } from '../../utils/analytics';
+  const root = document.querySelector<HTMLElement>('#analytics-choice');
+  if (root) setupAnalytics(root);
+</script>
+<style>
+  .settings { min-height: 44px; cursor: pointer; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: .2em; }
+  #analytics-panel {
+    position: fixed; z-index: 100; inset: auto 0 max(12px, env(safe-area-inset-bottom)); margin: auto;
+    width: min(94vw, 55rem); padding: 1.15rem; background: #fffdf6; color: #141414;
+    border: 2px solid; border-radius: 20px; box-shadow: 0 5px 0 #111, 0 10px 40px #1112;
+    max-height: 80dvh; overflow: auto; text-align: left; letter-spacing: normal;
+  }
+  #analytics-panel:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; gap: .85rem 1.2rem; }
+  #analytics-panel > div:first-child { flex: 1 1 27rem; }
+  h2 { font-size: 1.15rem; font-weight: 800; line-height: 1.2; letter-spacing: -.03em; }
+  p { font-size: .92rem; font-weight: 500; line-height: 1.45; margin-top: .35rem; }
+  .state:empty { display: none; }
+  a { color: #4625bc; text-decoration: underline; font-weight: 700; }
+  .options { display: flex; gap: .6rem; flex: 1 1 14rem; }
+  .options button { flex: 1; background: #502de0; color: white; font-size: .96rem; font-weight: 750; cursor: pointer; border-radius: 30px; min-height: 46px; }
+  .options button:hover { background: #321698; }
+  #analytics-panel :focus-visible { outline: 3px solid #111; outline-offset: 3px; }
+  @media print { #analytics-choice, #analytics-panel { display: none; } }
+</style>

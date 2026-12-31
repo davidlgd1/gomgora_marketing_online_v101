@@ -11,6 +11,7 @@ FROM node:${NODE_VERSION} AS build
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
+ARG PUBLIC_GA4_ID=G-CF47VDMDK3
 ENV NODE_ENV=production
 RUN npm run build
 

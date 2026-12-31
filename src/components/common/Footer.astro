@@ -1,4 +1,5 @@
 ---
+import AnalyticsConsent from './AnalyticsConsent.astro';
 import GomgoraLogo from '@components/ui/GomgoraLogo.astro';
 import Icon from '@components/ui/Icon.astro';
 import ServiceArt from '@components/ui/ServiceArt.astro';
@@ -117,6 +118,7 @@ const networks = [
           <a href={item.href} aria-current={currentPath === item.href ? 'page' : undefined}>{item.label}</a>
         ))}
       </nav>
+      <AnalyticsConsent />
       <a class="up" href="#arriba">Volver arriba <span><Icon name="arrow-right" size={21} /></span></a>
     </div>
   </div>

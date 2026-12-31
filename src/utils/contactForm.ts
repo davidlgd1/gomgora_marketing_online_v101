@@ -154,6 +154,7 @@ export function initContactForm(form: HTMLFormElement) {
         return;
       }
 
+      document.dispatchEvent(new CustomEvent('gomgora:lead', { detail: payload.solucion }));
       try {
         localStorage.setItem(RATE_KEY, String(Date.now()));
       } catch {
