@@ -11,6 +11,7 @@
 | `/redes-sociales.php`     | `/soluciones/pulso-redes-sociales/`                   | Confirmada | Activa en `nginx.conf`. |
 | `/tiendas-online.php`     | `/soluciones/escala-tiendas-online/`                  | Confirmada | Activa en `nginx.conf`. |
 | `/diseno-web.php`         | `/soluciones/impulso-lanzamiento-digital/`            | Confirmada | Activa en `nginx.conf`. |
+| `/blog.php`                | `/blog/`                                              | Confirmada | Índice histórico identificado en Search Console. El 31 de diciembre de 2026 aún respondía 404 antes del estreno del blog. |
 | `/servicios/`              | `/soluciones/`                                       | Pendiente | Verificar. |
 | `/posicionamiento-local-google/` | `/soluciones/territorio-seo-local/`              | Pendiente | Verificar. |
 | `/videos-ugc-empresas/`   | `/soluciones/escena-videos-ugc/`                      | Pendiente | Verificar. |
@@ -18,7 +19,7 @@
 
 ## Estado
 
-- Las 5 URLs marcadas como `Confirmada` han sido validadas contra la web anterior y están activas en `nginx.conf`.
+- Las seis direcciones confirmadas se conservan en `nginx.conf`. Las entradas históricas sin contenido equivalente siguen devolviendo 404.
 - Las URLs marcadas como `Pendiente` siguen bloqueadas hasta confirmar las URLs reales de la web anterior. El usuario debe aportar un sitemap, una lista de URLs indexadas o acceso temporal al servidor para verificar cada entrada.
 
 ## Procedimiento de verificación
@@ -39,6 +40,7 @@ location = /contacto.php { return 301 /contacto/; }
 location = /redes-sociales.php { return 301 /soluciones/pulso-redes-sociales/; }
 location = /tiendas-online.php { return 301 /soluciones/escala-tiendas-online/; }
 location = /diseno-web.php { return 301 /soluciones/impulso-lanzamiento-digital/; }
+location = /blog.php { return 301 /blog/; }
 ```
 
 Las URLs `Pendiente` quedan comentadas en `nginx.conf` hasta que se confirmen contra la web anterior.

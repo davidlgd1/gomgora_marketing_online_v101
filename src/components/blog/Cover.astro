@@ -1,0 +1,54 @@
+---
+import GuideArt from '@components/ui/GuideArt.astro';
+import type { Post } from '@data/blog';
+import MapCover from './MapCover.astro';
+import OpeningCover from './OpeningCover.astro';
+import OrderCover from './OrderCover.astro';
+
+interface Props { art: Post['data']['art'] }
+const { art } = Astro.props;
+---
+{art === 'mapa' ? <MapCover /> : art === 'impulso' ? <OpeningCover /> : art === 'escala' ? <OrderCover /> : art === 'consultas' || art === 'canales' || art === 'presupuestos' ? (
+  <svg viewBox="0 0 220 160" width="220" height="160" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    {art === 'consultas' && <>
+      <g transform="rotate(-8 94 78)">
+        <rect x="22" y="34" width="134" height="96" rx="12" fill="#111"/>
+        <rect x="26" y="28" width="134" height="96" rx="12" fill="white"/>
+        <path d="M39 45h63" stroke="#6c4dff" stroke-width="6"/>
+        <path d="m40 101 29-28 20 9 32-35m-16 1 17-2-2 19"/>
+        <path d="m42 109 26-25 23 10 29-28v44Z" fill="#c8ff4d" stroke="none"/>
+      </g>
+      <path d="m146 106 40 38q12 11 19 1t-2-16l-43-36Z" fill="#7355ff"/>
+      <circle cx="133" cy="80" r="41" fill="#b9aaff" />
+      <circle cx="133" cy="80" r="30" fill="#e1fff6"/>
+      <path d="M119 77q0-12 14-14" stroke="white" stroke-width="8"/>
+      <path d="m175 27 9-12m7 37 15-3m-24-13 18-11"/>
+    </>}
+    {art === 'canales' && <>
+      <g transform="rotate(-13 110 75)">
+        <path d="m48 85 10 50q4 13 25 4l-6-52Z" fill="#6c4dff"/>
+        <path d="M36 49h47l79-32v107L84 94H36q-22-23 0-45Z" fill="#111"/>
+        <path d="M39 43h47l79-32v107L86 88H39q-22-23 0-45Z" fill="#ff7369"/>
+        <path d="M82 43v45H39q-22-23 0-45Z" fill="#fff"/>
+        <ellipse cx="161" cy="65" rx="18" ry="54" fill="#ffddb7"/>
+        <ellipse cx="164" cy="65" rx="8" ry="32" fill="#111"/>
+        <path d="M95 52l30-12" stroke="white" />
+        <path d="m192 65 17-3m-19-12 10-7m-9 36 13 7"/>
+      </g>
+      <path d="M34 22q0 14 14 14-14 1-14 15-1-14-15-15 14 0 15-14Z" fill="#c8ff4d"/>
+    </>}
+    {art === 'presupuestos' && <>
+      <g transform="rotate(-9 96 81)">
+        <rect x="42" y="15" width="115" height="133" rx="10" fill="#111"/>
+        <rect x="47" y="10" width="115" height="133" rx="10" fill="#ffbe40"/>
+        <path d="M59 23h90v107H59Z" fill="#fff"/>
+        <rect x="82" y="6" width="44" height="24" rx="7" fill="#ae98ff"/>
+        {[51,79,107].map(y=><path d={`M71 ${y}l5 5 10-13m10 7h37`}/>)}
+      </g>
+      <circle cx="160" cy="108" r="39" fill="#111"/>
+      <circle cx="164" cy="104" r="39" fill="#c8ff4d"/>
+      <path d="M164 81v24l15 9M27 27v18m-9-9h18m137-7 11-12m2 25 15-5"/>
+    </>}
+  </svg>
+) : <GuideArt kind={art} />}
+<style>svg { width: 100%; }</style>

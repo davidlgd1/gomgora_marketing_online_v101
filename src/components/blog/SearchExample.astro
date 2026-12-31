@@ -1,0 +1,94 @@
+---
+import Icon from '@components/ui/Icon.astro';
+import StudioFace from '@components/ui/StudioFace.astro';
+---
+<fieldset class="example">
+  <legend class="sr-only">Compara las búsquedas de un taller ficticio</legend>
+  <div class="top">Dos formas de buscar <span>Ejemplo ficticio</span></div>
+  <div class="options">
+    <label><input type="radio" name="busqueda" value="marca" checked /> Por nombre</label>
+    <label><input type="radio" name="busqueda" value="servicio" /> Por servicio</label>
+  </div>
+  <div class="scene">
+    <svg class="map" viewBox="0 0 620 156" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+      <path fill="#f3eddd" d="M0 0h620v156H0z"/>
+      <path fill="#bce0b7" d="M0 91 132 51 115 156H0zM375 4 558 0 484 84 390 57z"/>
+      <path fill="#ffcbbf" d="m200 80 46-10 14 36-51 8zM422 117l52-9 5 35-48 12z"/>
+      <path d="M74 -40 C178 120 261 -20 346 111S554 54 690 148" stroke="#90c6ff" stroke-width="23" fill="none"/>
+      <g fill="none" stroke="white" stroke-width="10">
+        <path d="M102-80 52 210M171-49 109 197M-6 101 632-25M181-63 249 220M274-68 335 199M351-76 410 200M544-51 441 180M613 -32 537 205M-6 164 564 49 665 84M74 14l95 13M404 0l17 66"/>
+      </g>
+      <g stroke="#111" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round">
+        <g transform="translate(255 109)">
+          <path d="M-59 8Q-84-5-111 10T-159 9" stroke-dasharray="4 9" fill="none"/>
+          <circle cx="-165" cy="8" r="8" fill="#5795ff" stroke="white" stroke-width="4"/>
+          <ellipse rx="25" ry="6" fill="#111"/>
+          <g transform="rotate(-8)">
+            <path d="M3 0Q-34-36-34-57a37 37 0 0 1 74 0Q40-36 3 0Z" fill="#111"/>
+            <path d="M0 0Q-37-37-37-60a37 37 0 0 1 74 0Q37-37 0 0Z" fill="#c8ff4d"/>
+            <g transform="translate(0 -57)"><StudioFace expression="smile"/></g>
+          </g>
+        </g>
+        <g transform="translate(305 63)">
+          <path d="M0 0h69v58H0Z" fill="#fffdf3"/>
+          <path d="M9 29h25v18H9Zm36 0h15v29H45Z" fill="#89baff"/>
+          <path d="M1 0h67l8 17H-7Z" fill="#ff7766"/>
+          <path d="M17 0h12v17H12Zm25 0h12l4 17H42Z" fill="white"/>
+        </g>
+        <g class="alternatives">
+          {[[158,77],[437,122],[530,75]].map(([x,y]) =>
+            <g transform={`translate(${x} ${y})`}>
+              <ellipse rx="12" ry="3" fill="#111"/>
+              <path d="M0 0Q-19-20-19-32a19 19 0 0 1 38 0Q19-20 0 0Z" fill="#aa91ff"/>
+              <circle cy="-32" r="6" fill="white"/>
+            </g>
+          )}
+        </g>
+      </g>
+    </svg>
+    <div class="cases" aria-live="polite" aria-atomic="true">
+      <div class="case brand">
+        <strong><Icon name="map-pin" size={22} /> Cerámica Ondas, Alcalá de Guadaíra</strong>
+        <p>«Vuelvo a recoger mi taza. ¿Dónde estaba el taller? ¿Abre esta tarde?»</p>
+      </div>
+      <div class="case service">
+        <strong><Icon name="map-pin" size={22} /> Clases de cerámica en Alcalá de Guadaíra</strong>
+        <p>«Quiero probar la cerámica. ¿Qué taller tiene clases para principiantes el sábado?»</p>
+      </div>
+    </div>
+  </div>
+  <p class="note">Es una simulación. Los marcadores ilustran las opciones, sin indicar posiciones reales en Google.</p>
+  <a class="sheet" href="/recursos/prueba-google-maps.pdf" download>
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+    <span>Descargar la hoja de prueba <small>PDF rellenable · 1 página</small></span>
+  </a>
+</fieldset>
+
+<style>
+  .example { min-width: 0; padding: clamp(1rem, 3vw, 2rem); margin-block: 0 2rem; background: #d3efde; border-radius: 1.4rem; }
+  .top, .options { display: flex; align-items: center; flex-wrap: wrap; gap: .35rem; }
+  .top { justify-content: space-between; font-weight: 700; font-size: 1.3rem; letter-spacing: -.035em; line-height: 1.25; }
+  .top span { font-size: .82rem; font-weight: 600; letter-spacing: 0; }
+  .options { margin-block: 1.2rem .85rem; }
+  label { position: relative; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: .5rem .85rem; font-size: .94rem; font-weight: 700; border: 1px solid; border-radius: 2rem; cursor: pointer; }
+  label:has(:checked) { color: white; background: #111; border-color: #111; }
+  label:has(:focus-visible) { outline: 3px solid #5133cf; outline-offset: 3px; }
+  input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; }
+  .example:has([value=marca]:checked) .service, .example:has([value=servicio]:checked) .brand { display: none; }
+  .scene { border-radius: 1rem; border: 2px solid #111; overflow: hidden; background: white; }
+  .map { display: block; width: 100%; height: clamp(7rem, 22vw, 10.1rem); border-bottom: 2px solid #111; }
+  .alternatives { opacity: 0; }
+  .example:has([value=servicio]:checked) .alternatives { opacity: 1; }
+  .cases { display: grid; padding: 1rem 1.1rem 1.2rem; gap: 1rem; }
+  .case { line-height: 1.45; }
+  strong { display: flex; align-items: center; gap: .45rem; font-size: 1.06rem; letter-spacing: -.025em; }
+  strong :global(svg) { flex-shrink: 0; fill: #c8ff4d; }
+  .case p { margin-top: .55rem; font-size: 1.045rem; }
+  .note { margin-block: .85rem 1rem; font-size: .91rem; line-height: 1.45; }
+  .sheet { display: inline-flex; align-items: center; gap: .7rem; font-size: 1rem; font-weight: 700; line-height: 1.32; min-height: 48px; }
+  .sheet > svg { flex: 0 0 auto; }
+  .sheet small { display: block; margin-top: .22rem; font-weight: 500; font-size: .88rem; }
+  .sheet:hover span { text-decoration: underline; text-underline-offset: .2rem; }
+  @media (max-width: 480px) { label { flex: 1; padding-inline: .35rem; font-size: .85rem; } .cases { padding: .85rem; } }
+  @media (prefers-reduced-motion: no-preference) { .alternatives { transition: opacity .2s ease-out; } }
+</style>

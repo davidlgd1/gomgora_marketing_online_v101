@@ -1,0 +1,392 @@
+---
+import Icon from '@components/ui/Icon.astro';
+
+const channels = [
+  { id: 'chat', name: 'WhatsApp', icon: 'whatsapp', note: 'Chat sin catálogo' },
+  { id: 'shop', name: 'Tienda online', icon: 'store', note: 'Ficha ya configurada' },
+] as const;
+const deliveries = ['Recogida en el taller', 'Envío a Montequinto'];
+const questions = [
+  { field: 'color', ask: '¿Qué color prefieres?', reply: 'Las dos en azul, por favor.', detail: 'Azul' },
+  { field: 'card', ask: '¿Qué pongo en la tarjeta?', reply: 'Que diga «Para mamá».', detail: '«Para mamá»' },
+  { field: 'delivery', ask: '¿Recogida o envío?' },
+];
+const inputs = [
+  { label: 'Pedidos similares al mes', value: 20 },
+  { label: 'Minutos por pedido en WhatsApp', value: 8 },
+  { label: 'Minutos por pedido en la tienda', value: 4 },
+  { label: 'Minutos extra de catálogo al mes', value: 90 },
+];
+---
+<section class="orders" aria-labelledby="pedido">
+  <header>
+    <h2 id="pedido">Un pedido, dos caminos</h2>
+    <span>Simulación</span>
+  </header>
+  <div class="intro">
+    <img src="/demos/taza-azul.webp" alt="Taza Ondas con esmalte azul" width="112" height="112" loading="lazy" />
+    <p>Hoy atiendes el taller de Dos Hermanas. Te piden <strong>dos tazas Ondas para regalo</strong>. Prepara el mismo encargo por las dos vías.</p>
+  </div>
+
+  <div data-fallback>
+    <p>Prueba con papel y un reloj. Apunta la entrega que debe ver quien prepara el paquete.</p>
+    <details>
+      <summary>Por WhatsApp</summary>
+      <p>«¿Me preparas dos tazas para regalo?». Pregunta por el color, la tarjeta y la entrega. «Azules. Pon “Para mamá”. Paso a recogerlas». Reserva las dos tazas.</p>
+    </details>
+    <details>
+      <summary>Por tienda online</summary>
+      <p>La ficha ya indica dos Ondas azules, tarjeta «Para mamá» y recogida en el taller. Comprueba las existencias y reserva las piezas.</p>
+    </details>
+    <details>
+      <summary>El cambio de última hora</summary>
+      <p>«Al final, enviádmelas a Montequinto». En ambos casos, tacha la recogida y anota el envío. Quedan por confirmar la dirección y el total con portes. Compara los pasos y el tiempo de cada prueba.</p>
+    </details>
+  </div>
+
+  <div data-interactive hidden>
+    <div data-stage="start">
+      <fieldset>
+        <legend tabindex="-1">¿Cómo empieza el pedido?</legend>
+        <div class="pair">
+          {deliveries.map((label, i) => <label class="choice">
+            <input type="radio" name="entrega-inicial" value={i} checked={i === 0} />
+            {label}
+          </label>)}
+        </div>
+      </fieldset>
+      <p class="hint">Elige por dónde empezar. El reloj solo mide tu prueba.</p>
+      <div class="pair">
+        {channels.map(({ id, name, icon, note }) =>
+          <button type="button" class="channel" data-start={id}>
+            <Icon name={icon} size={26} />
+            <span>{name}<small>{note}</small></span>
+            <Icon name="arrow-right" size={20} />
+          </button>)}
+      </div>
+    </div>
+
+    <div data-stage="run" hidden>
+      <div class="status">
+        <h3 tabindex="-1" data-channel></h3>
+        <span><Icon name="clock" size={17} /> <span data-clock role="timer">0 s</span></span>
+      </div>
+      <div class="sheet">
+        <div class="ticket">
+          <strong>2 × Taza Ondas</strong>
+          <dl>
+            <div><dt>Acabado</dt><dd data-color></dd></div>
+            <div><dt>Tarjeta</dt><dd data-card></dd></div>
+            <div><dt>Entrega</dt><dd data-delivery></dd></div>
+          </dl>
+        </div>
+        <div class="dialogue">
+          <div role="status" aria-atomic="true">
+            <strong data-speaker></strong>
+            <p data-message></p>
+            <small data-stock hidden>En el taller quedan dos azules.</small>
+          </div>
+          <div class="buttons" data-questions>
+            {questions.map(({ field, ask, reply, detail }) =>
+              <button type="button" data-ask={field} data-reply={reply} data-detail={detail}>{ask}</button>)}
+          </div>
+          <button type="button" class="primary" data-reserve>Reservar las dos tazas</button>
+          <div class="buttons" data-correction hidden>
+            {deliveries.map((label, i) => <button type="button" data-choose={i}>{label}</button>)}
+          </div>
+          <p role="status" class="warning" data-warning></p>
+          <button type="button" class="primary" data-finish>Guardar la entrega</button>
+        </div>
+      </div>
+    </div>
+
+    <div data-stage="results" hidden>
+      <h3 tabindex="-1" data-heading></h3>
+      <div class="pair">
+        {channels.map(({ id, name, icon, note }) =>
+          <div class="result" data-result={id}>
+            <strong><Icon name={icon} size={21}/>{name}</strong>
+            <b></b>
+            <p></p>
+            <small>{note}</small>
+          </div>)}
+      </div>
+      <p class="receipt"><Icon name="check" size={20} strokeWidth={3} /><span data-receipt></span></p>
+      <button type="button" class="primary" data-next></button>
+      <p data-lesson>La tienda reunió tres respuestas en la ficha. En los dos casos tuviste que corregir la entrega. Cada pulsación durante el pedido cuenta, incluidos los reintentos. Los segundos solo miden esta prueba.</p>
+    </div>
+    <footer>
+      <small>Ejemplo ficticio. Sin mensajes, pagos ni pedidos reales.</small>
+      <button type="button" data-reset hidden>Reiniciar</button>
+    </footer>
+  </div>
+  <details id="cuenta">
+    <summary><span>Haz la cuenta con tus pedidos</span><Icon name="chevron-down" size={20}/></summary>
+    <p>Multiplica los pedidos del mes por los minutos que ahorras en cada uno y resta el tiempo extra de mantener el catálogo. Usa minutos de trabajo reales, no los segundos de la prueba.</p>
+    <div data-calc hidden>
+      <p id="supuestos">Cifras de ejemplo. Sustitúyelas por números enteros.</p>
+      <div class="numbers">
+        {inputs.map(({ label, value }) =>
+          <label>{label}<input type="number" inputmode="numeric" min="0" max="999999" required value={value} aria-describedby="supuestos" /></label>)}
+      </div>
+      <output aria-live="polite" aria-atomic="true"><span></span><small></small></output>
+      <button type="button" data-defaults>Restaurar el ejemplo</button>
+    </div>
+  </details>
+</section>
+
+<script>
+  type Channel = 'chat' | 'shop';
+  const workshop = document.querySelector<HTMLElement>('.orders')!;
+  const find = (selector: string) => workshop.querySelector<HTMLElement>(selector)!;
+  const questions = [...workshop.querySelectorAll<HTMLButtonElement>('[data-ask]')];
+  const choices = [...workshop.querySelectorAll<HTMLButtonElement>('[data-choose]')];
+  const message = find('[data-message]');
+  const stock = find('[data-stock]');
+  const warning = find('[data-warning]');
+  const reserve = find('[data-reserve]');
+  const finish = find('[data-finish]');
+  const outcome = find('[data-delivery]');
+  const next = find('[data-next]');
+  const clock = find('[data-clock]');
+  const done = new Set<Channel>();
+  let channel: Channel;
+  let original: number;
+  let actions: number;
+  let started: number;
+  let timer: number;
+
+  function stage(name: 'start' | 'run' | 'results') {
+    for (const panel of workshop.querySelectorAll<HTMLElement>('[data-stage]')) {
+      panel.hidden = panel.dataset.stage !== name;
+    }
+    find('[data-reset]').hidden = name === 'start';
+    find('[data-stage="' + name + '"] [tabindex]').focus();
+  }
+
+  function tick() {
+    clock.textContent = Math.floor((performance.now() - started) / 1000) + ' s';
+  }
+
+  function start(mode: Channel) {
+    channel = mode;
+    workshop.dataset.mode = mode;
+    original = Number(workshop.querySelector<HTMLInputElement>('input:checked')!.value);
+    const chat = mode === 'chat';
+    actions = 0;
+    for (const button of questions) {
+      button.hidden = !chat;
+      find('[data-' + button.dataset.ask + ']').textContent = chat
+        ? 'Por preguntar' : button.dataset.detail ?? choices[original].textContent;
+    }
+    find('[data-questions]').hidden = !chat;
+    find('[data-correction]').hidden = true;
+    reserve.hidden = chat;
+    stock.hidden = chat;
+    finish.hidden = true;
+    warning.textContent = '';
+    find('[data-channel]').textContent = chat ? 'WhatsApp · Chat' : 'Tienda online · Pedido';
+    find('[data-speaker]').textContent = chat ? 'Clienta' : 'Ficha completa';
+    message.textContent = chat ? '¿Me preparas dos tazas Ondas para regalo?'
+      : 'La clienta ya ha elegido el acabado, la tarjeta y la entrega.';
+    started = performance.now();
+    tick();
+    timer = window.setInterval(tick, 1000);
+    stage('run');
+  }
+
+  for (const mode of ['chat', 'shop'] as const) {
+    find('[data-start="' + mode + '"]').onclick = () => start(mode);
+  }
+  for (const button of questions) {
+    button.onclick = () => {
+      actions++;
+      button.hidden = true;
+      find('[data-' + button.dataset.ask + ']').textContent = button.dataset.detail ?? choices[original].textContent;
+      const reply = button.dataset.reply ?? (original ? 'Envíamelas a Montequinto.' : 'Las recojo en el taller.');
+      const pending = questions.find(q => !q.hidden);
+      message.textContent = reply;
+      stock.hidden = Boolean(pending);
+      find('[data-questions]').hidden = !pending;
+      reserve.hidden = Boolean(pending);
+      (pending ?? reserve).focus();
+    };
+  }
+  reserve.onclick = () => {
+    actions++;
+    reserve.hidden = true;
+    stock.hidden = true;
+    find('[data-speaker]').textContent = 'Cambio de última hora';
+    message.textContent = original
+      ? '«Al final paso a recogerlas». ¿Qué entrega anotas ahora?'
+      : '«Al final, enviádmelas a Montequinto». ¿Qué entrega anotas ahora?';
+    find('[data-correction]').hidden = false;
+    choices[0].focus();
+  };
+  choices.forEach((choice, i) => {
+    choice.onclick = () => {
+      actions++;
+      if (i === original) {
+        warning.textContent = 'Esa era la primera opción. Revisa el último mensaje.';
+        return;
+      }
+      warning.textContent = '';
+      outcome.textContent = choice.textContent;
+      find('[data-correction]').hidden = true;
+      find('[data-speaker]').textContent = 'Revisa la entrega';
+      message.textContent = i ? 'Envío a Montequinto. Falta confirmar la dirección y el total con portes.'
+        : 'Recogida en el taller. Retira los portes y confirma la hora y el nuevo total.';
+      finish.hidden = false;
+      finish.focus();
+    };
+  });
+
+  finish.onclick = () => {
+    window.clearInterval(timer);
+    const elapsed = (performance.now() - started) / 1000;
+    actions++;
+    done.add(channel);
+    const both = done.size === 2;
+    const result = '[data-result="' + channel + '"]';
+    for (const card of workshop.querySelectorAll<HTMLElement>('[data-result]')) {
+      card.hidden = !both && card.dataset.result !== channel;
+    }
+    const duration = elapsed < 1 ? 'menos de 1 s' : Math.floor(elapsed) + ' s';
+    find(result + ' b').textContent = actions + ' acciones · ' + duration;
+    find(result + ' p').textContent = channel === 'chat' ? '3 preguntas por chat' : '3 datos en la ficha';
+    find('[data-heading]').textContent = both ? 'Así ha ido tu prueba' : 'Primer recorrido listo';
+    find('[data-receipt]').textContent = 'Dos Ondas azules · «Para mamá» · ' + outcome.textContent;
+    find('[data-lesson]').hidden = !both;
+    next.hidden = both;
+    next.textContent = channel === 'chat' ? 'Repetir en la tienda' : 'Repetir por WhatsApp';
+    stage('results');
+  };
+  next.onclick = () => start(channel === 'chat' ? 'shop' : 'chat');
+  find('[data-reset]').onclick = () => {
+    window.clearInterval(timer);
+    done.clear();
+    stage('start');
+  };
+
+  const numbers = [...workshop.querySelectorAll<HTMLInputElement>('[data-calc] input')];
+  function calculate() {
+    const output = find('output span');
+    const threshold = find('output small');
+    threshold.textContent = '';
+    if (!numbers.every(input => input.validity.valid)) {
+      output.textContent = 'Completa los cuatro campos con números enteros entre 0 y 999 999.';
+      return;
+    }
+    const [orders, chat, shop, upkeep] = numbers.map(input => input.valueAsNumber);
+    const savedPerOrder = chat - shop;
+    const balance = orders * savedPerOrder - upkeep;
+    const minutes = Math.abs(balance).toLocaleString('es-ES') + (Math.abs(balance) === 1 ? ' minuto' : ' minutos');
+    output.textContent = balance === 0 ? 'Dedicarías el mismo tiempo por las dos vías.'
+      : 'Con la tienda trabajarías ' + minutes + (balance > 0 ? ' menos' : ' más') + ' al mes.';
+    if (savedPerOrder <= 0) {
+      threshold.textContent = 'Con estos tiempos, la tienda no reduce el trabajo por pedido.';
+      return;
+    }
+    const firstSaving = Math.floor(upkeep / savedPerOrder) + 1;
+    threshold.textContent = firstSaving === 1 ? 'Ahorrarías tiempo desde el primer pedido.'
+      : 'Con este mantenimiento, ahorrarías tiempo a partir de ' + firstSaving.toLocaleString('es-ES') + ' pedidos al mes.';
+  }
+  for (const input of numbers) input.oninput = calculate;
+  find('[data-defaults]').onclick = () => {
+    for (const input of numbers) input.value = input.defaultValue;
+    calculate();
+  };
+  calculate();
+  find('[data-fallback]').hidden = true;
+  find('[data-calc]').hidden = false;
+  find('[data-interactive]').hidden = false;
+  const account = workshop.querySelector<HTMLDetailsElement>('#cuenta')!;
+  document.querySelector('a[href="#cuenta"]')?.addEventListener('click', () => { account.open = true; });
+  function revealAccount() {
+    if (location.hash === '#cuenta') account.open = true;
+  }
+  window.addEventListener('hashchange', revealAccount);
+  revealAccount();
+</script>
+
+<style>
+  .orders { container-type: inline-size; background: var(--tint); padding: clamp(.85rem, 3vw, 1.75rem); border-radius: 1.65rem; line-height: 1.45; color: #111; letter-spacing: -.015em; }
+  [hidden] { display: none !important; }
+  header, footer, .intro, .choice, button, summary, .status, .status span, .result strong, .receipt { display: flex; gap: .55rem; align-items: center; }
+  header, footer, summary, .status { justify-content: space-between; }
+  header, footer, .status { flex-wrap: wrap; }
+  h2 { font-size: clamp(1.38rem, 4.65cqi, 1.85rem); line-height: 1.12; letter-spacing: -.045em; font-weight: 800; }
+  h3 { font-size: 1.2rem; letter-spacing: -.035em; }
+  header > span, small { font-size: .83rem; font-weight: 600; }
+  header > span { display: inline-flex; gap: .4rem; align-items: center; }
+  header > span::before { content: ''; width: .66rem; height: .66rem; border-radius: 50%; background: #2452d2; }
+  .intro { margin: 1rem 0 1.2rem; gap: clamp(.65rem, 3cqi, 1.3rem); font-size: clamp(1rem, 2.85cqi, 1.15rem); text-wrap: pretty; }
+  .intro img { width: clamp(4.5rem, 19cqi, 6.7rem); border: 2px solid; border-radius: 1.1rem; transform: rotate(-4deg); }
+  fieldset { min-width: 0; }
+  legend, .hint, .status, [data-heading] { margin-bottom: .6rem; font-weight: 700; }
+  .hint { margin-top: 1rem; font-size: .95rem; }
+  .pair, .numbers, .sheet, .buttons { display: grid; gap: .55rem; }
+  button, .choice, summary { cursor: pointer; min-height: 46px; font-size: .96rem; font-weight: 700; }
+  .choice, button, .result, .sheet { background: white; border: 1.6px solid; border-radius: .9rem; }
+  .choice, button { padding: .6rem .8rem; line-height: 1.32; text-align: left; }
+  .choice { background: #ffffff73; border-color: #1116; }
+  .choice:has(:checked) { background: white; border-color: #111; }
+  .choice input { accent-color: #143fb8; width: 1.12rem; height: 1.12rem; flex-shrink: 0; }
+  .choice:focus-within { outline: 3px solid #163aab; outline-offset: 2px; }
+  .channel, .result { padding: .95rem; box-shadow: 0 3px #111; }
+  .channel { font-size: clamp(1rem, 3cqi, 1.18rem); gap: .7rem; }
+  .channel :global(svg:last-child) { margin-left: auto; }
+  .channel small { display: block; margin-top: .2rem; }
+  .orders :global(svg) { flex-shrink: 0; }
+  [data-start=chat], [data-result=chat] { background: #c8ff6a; }
+  [data-start=shop], [data-result=shop] { background: #1944ba; color: white; border-color: #111; }
+  .status span, .result b { font-variant-numeric: tabular-nums; }
+  .sheet { overflow: clip; gap: 0; box-shadow: 0 3px #111; }
+  .ticket, .dialogue { padding: clamp(.8rem, 3cqi, 1.15rem); }
+  .ticket { border-bottom: 1.7px dashed #737373; }
+  .ticket > strong { display: block; font-size: 1.13rem; margin-bottom: .7rem; }
+  dl { display: grid; gap: .6rem; font-size: .95rem; }
+  dl div { display: flex; justify-content: space-between; gap: .5rem; }
+  dt { color: #494949; }
+  dd { text-align: right; font-weight: 700; }
+  .dialogue { background: #f5f7fe; }
+  .dialogue > div[role=status] { padding: .8rem; border-radius: .9rem .9rem .9rem 0; background: #e0e9ff; margin-bottom: .85rem; }
+  .dialogue strong { color: #163ba0; font-size: .86rem; }
+  [data-stock] { display: block; margin-top: .5rem; border-top: 1px solid #1114; padding-top: .45rem; }
+  [data-mode=chat] .dialogue > div[role=status] { background: #e0fab3; }
+  [data-mode=chat] .dialogue strong { color: #275b1a; }
+  .orders :is(button, input, [tabindex], summary) { scroll-margin-block: 6rem 1rem; }
+  .dialogue button { justify-content: center; text-align: center; font-size: .93rem; }
+  .warning:not(:empty) { margin-top: .65rem; color: #922b07; font-weight: 700; }
+  .primary { width: 100%; justify-content: center; background: #111; color: white; }
+  .result:only-child, .result:has(+ [hidden]), [hidden] + .result { grid-column: 1 / -1; }
+  .result b { display: block; font-size: clamp(1.18rem, 4.1cqi, 1.55rem); margin-block: .4rem .15rem; line-height: 1.25; letter-spacing: -.035em; }
+  .receipt { margin: 1.1rem 0 .9rem; font-weight: 700; }
+  footer { margin-block: .9rem .6rem; }
+  [data-reset], [data-defaults] { background: transparent; padding: 0; text-decoration: underline; text-underline-offset: .2em; border: 0; }
+  details { margin-top: .85rem; border-top: 1px solid #1116; scroll-margin-top: 7rem; }
+  summary { list-style: none; padding-top: .45rem; font-size: 1.05rem; }
+  summary::-webkit-details-marker { display: none; }
+  details[open] summary :global(svg) { transform: rotate(180deg); }
+  details p { margin-block: .6rem; }
+  .numbers { margin-block: 1rem; gap: .85rem; }
+  .numbers label { display: grid; gap: .35rem; font-size: .94rem; font-weight: 700; align-content: end; }
+  .numbers input { min-height: 46px; background: white; padding: .5rem .75rem; border: 1.5px solid; border-radius: .65rem; font-size: 1.05rem; width: 100%; min-width: 0; }
+  output { display: block; background: #111; color: #fff; padding: 1rem; font-weight: 700; border-radius: .85rem; }
+  output small:not(:empty) { display: block; margin-top: .45rem; color: var(--color-lime); font-size: .94rem; }
+  @container (min-width: 31rem) {
+    .pair, .numbers { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+    .sheet { grid-template-columns: 39% 61%; }
+    .ticket { border-bottom: 0; border-right: 1.7px dashed #737373; }
+    dl div { display: block; }
+    dd { text-align: left; }
+  }
+  @container (max-width: 18rem) {
+    .intro { display: block; }
+    .intro img { float: left; margin: .25rem .75rem .4rem 0; }
+    dl div { flex-wrap: wrap; gap: .1rem .5rem; }
+  }
+  @media (hover: hover) {
+    button:hover, summary:hover, .choice:hover { text-decoration: underline; text-underline-offset: .22em; }
+  }
+</style>

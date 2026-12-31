@@ -1,0 +1,48 @@
+---
+import StudioFace from '@components/ui/StudioFace.astro';
+---
+<svg viewBox="0 0 620 400" width="620" height="400" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <ellipse cx="314" cy="359" rx="209" ry="15" fill="#111" opacity=".14" stroke="none"/>
+  <path d="M37 289c-29-43 26-75 61-53 34 21 3 62-25 46s-24-77 54-121m-13-8 21 3-6 21" stroke-dasharray="8 12" stroke-width="4"/>
+  <g transform="rotate(9 335 190)">
+    <rect x="219" y="35" width="239" height="322" rx="33" fill="#111"/>
+    <rect x="211" y="27" width="239" height="322" rx="33" fill="#886cff"/>
+    <rect x="222" y="38" width="217" height="300" rx="23" fill="#fffdf3" stroke-width="3.5"/>
+    <path d="M303 51h55" stroke-width="9"/>
+    <path d="M239 123h183v123H239z" fill="#ffdd97"/>
+    <path d="M254 155h76v72h-76zm92 4h60v87h-60Z" fill="#c6e8ff" stroke-width="4"/>
+    <path d="M267 191l23-23m-10 34 21-21m63 10 16-16m-6 22 17-17" stroke="white" stroke-width="7"/>
+    <path d="M357 205v10M237 246h187"/>
+    <path d="M206 116l26-48h197l26 48Z" fill="#fff8ee"/>
+    {[0, 1, 2, 3, 4, 5, 6].map(i => {
+      const x = 206 + i * 35.6;
+      const top = 232 + i * 28.15;
+      return <>
+        {i % 2 === 0 && <path d={`M${x} 116 ${top} 68h28.15L${x+35.6} 116Z`} fill="#ff7566" stroke-width="4"/>}
+        <path d={`M${x} 116h35.6v8a17.8 17.8 0 0 1-35.6 0Z`} fill={i % 2 ? '#fff8ee' : '#ff7566'} stroke-width="4"/>
+      </>;
+    })}
+    <path d="M206 116l26-48h197l26 48"/>
+    <rect x="246" y="266" width="166" height="45" rx="22.5" fill="#6c4dff"/>
+    <path d="M286 289h64m-10-10 11 10-11 10" stroke="white" stroke-width="5"/>
+  </g>
+  <g transform="rotate(-12 192 273)">
+    <path d="M133 210c-86-52-102 75-23 74l31-5-5-24-24 4c-42 5-35-55 13-27Z" fill="#c8ff4d"/>
+    <path d="M112 199h176l-12 104c-5 45-136 46-146 1Z" fill="#111"/>
+    <path d="M108 195h176l-14 102c-8 43-138 44-146 1Z" fill="#c8ff4d"/>
+    <ellipse cx="196" cy="195" rx="88" ry="22" fill="white"/>
+    <path d="M125 204c25-20 116-21 143 0-35 17-106 17-143 0Z" fill="#7b59ff" stroke-width="3"/>
+    <path d="M126 224l4 26" stroke="white" stroke-width="8"/>
+    <g transform="translate(200 263) scale(2.42)"><StudioFace expression="smile" /></g>
+    <path d="M153 144c-8-13 13-15 5-30m26 39c-12-19 18-21 5-43" stroke-width="5"/>
+  </g>
+  <g transform="rotate(-12 460 291)">
+    <path d="M407 235 523 294l-53 8 20 53-32 10-19-52-36 35Z" fill="#111"/>
+    <path d="M401 226 517 285l-53 8 20 53-32 10-19-52-36 35Z" fill="white"/>
+    <path d="M413 283v-35l37 19" stroke="#b09bff" stroke-width="8"/>
+  </g>
+  <path d="M390 205l-4-20m-16 39-22-9m76-10 12-18m-58 63-17 8" stroke-width="6"/>
+  <path d="M108 47q3 32 32 33-29 3-32 34-3-31-32-34 29-1 32-33Z" fill="#ffbe40"/>
+  <path d="M531 124q4 35 37 39-33 3-37 39-4-36-38-39 34-4 38-39Z" fill="#c8ff4d"/>
+  <path d="M547 230v27m-13-13h26M70 128v22m-11-11h22"/>
+</svg>

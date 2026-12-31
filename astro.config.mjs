@@ -21,7 +21,8 @@ export default defineConfig({
     plugins: [/** @type {any} */ (tailwindcss())],
     build: {
       cssMinify: 'lightningcss',
-      cssCodeSplit: false,
+      // Evita enviar los estilos del blog en cada página de la web y de Mesa.
+      cssCodeSplit: true,
     },
   },
   integrations: [

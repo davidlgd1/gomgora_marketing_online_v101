@@ -25,6 +25,275 @@ test.beforeEach(async ({ page, baseURL }) => {
 
 const missingPath = '/ruta-inexistente/ejemplo/';
 
+const publishedArticles = [
+  { slug: 'visibilidad-google-maps', service: services.territorio, topics: ['SEO', 'Marketing'] },
+  { slug: 'web-para-abrir-un-negocio', service: services.impulso, topics: ['Marketing', 'SEO'] },
+  { slug: 'whatsapp-o-tienda-online', service: services.escala, topics: ['Marketing', 'Aplicaciones'] },
+];
+
+test('Blog · el sitemap y el listado solo incluyen lecturas publicadas', async ({ page, request }) => {
+  const paths = publishedArticles.map(article => '/blog/' + article.slug + '/');
+  const sitemap = await request.get('/sitemap-0.xml');
+  expect(sitemap.status()).toBe(200);
+  const locations = Array.from((await sitemap.text()).matchAll(/<loc>([^<]+)<\/loc>/g), m => m[1]);
+  const blogUrls = ['/blog/', ...paths].map(path => siteConfig.url + path);
+  expect(locations.filter(url => url.startsWith(siteConfig.url + '/blog/')).sort()).toEqual(blogUrls.sort());
+  await page.goto('/blog/');
+  await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(0);
+  const links = await page.locator('#lecturas [data-filter] a').evaluateAll(nodes => nodes.map(n => n.getAttribute('href')));
+  expect(links.sort()).toEqual(paths.sort());
+  for (const path of paths) {
+    expect((await page.goto(path))?.status()).toBe(200);
+    await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(0);
+    const related = await page.locator('.related li a').evaluateAll(nodes => nodes.map(n => n.getAttribute('href')));
+    expect(related.every(link => link && link !== path && paths.includes(link))).toBe(true);
+  }
+});
+
+test('Blog · explorar los servicios con artículos publicados, temas y guías', async ({ page }, info) => {
+  const errors: string[] = [];
+  page.on('pageerror', error => errors.push(error.message));
+  expect((await page.goto('/blog/'))?.status()).toBe(200);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('El taller de Gomgora.');
+  await expect(page.locator('main').getByRole('link', { name: 'Guías prácticas', exact: true })).toHaveAttribute('href', '/recursos/');
+  const filters = page.getByRole('group', { name: 'Filtrar por servicio' }).getByRole('button');
+  const topics = page.getByRole('group', { name: 'Filtrar por tema' });
+  const list = page.locator('#lecturas [data-filter]:visible');
+  const activeServices = Object.values(services).filter(service => publishedArticles.some(a => a.service === service));
+  await expect(filters).toHaveCount(activeServices.length);
+  await expect(list).toHaveCount(publishedArticles.length - 1);
+  await audit(page, info, 'blog-portada');
+  for (const [i, service] of activeServices.entries()) {
+    const filter = filters.nth(i);
+    await expect(filter).toContainText(service.shortName);
+    await filter.press('Enter');
+    await expect(filter).toHaveAttribute('aria-pressed', 'true');
+    await expect(list).toHaveCount(publishedArticles.filter(a => a.service === service).length);
+    for (const item of await list.all()) await expect(item).toHaveAttribute('data-filter', new RegExp('^' + service.key));
+  }
+  const byTopic = (topic: string) => publishedArticles.filter(a => a.topics.includes(topic)).length;
+  await topics.getByRole('button', { name: 'SEO', exact: true }).click();
+  await expect(list).toHaveCount(byTopic('SEO'));
+  await audit(page, info, 'blog-filtro-seo', '.library');
+  await page.reload();
+  await expect(list).toHaveCount(byTopic('SEO'));
+  await topics.getByRole('button', { name: 'Aplicaciones' }).press('Space');
+  await expect(list).toHaveCount(byTopic('Aplicaciones'));
+  await topics.getByRole('button', { name: 'Todos' }).click();
+  await expect(list).toHaveCount(publishedArticles.length - 1);
+  await expect(page.locator('[aria-pressed=true]')).toHaveCount(1);
+  expect(errors).toEqual([]);
+});
+
+test('Blog · leer, comparar búsquedas, compartir y abrir la guía', async ({ page }, info) => {
+  await page.goto('/blog/');
+  await page.locator('.feature').press('Enter');
+  await expect(page).toHaveURL('/blog/visibilidad-google-maps/');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Google Maps');
+  await expect(page.locator('meta[property="og:type"]')).toHaveAttribute('content', 'article');
+  const index = page.getByRole('navigation', { name: 'Índice del artículo' });
+  await index.getByRole('link').first().press('Enter');
+  await expect(page.locator('#ejemplo')).toBeInViewport();
+  await page.getByRole('radio', { name: 'Por nombre' }).press('ArrowRight');
+  await expect(page.getByRole('radio', { name: 'Por servicio' })).toBeChecked();
+  await expect(page.locator('.case.service')).toBeVisible();
+  await expect(page.locator('.case.brand')).toBeHidden();
+  await expect(page.locator('.alternatives')).toHaveCSS('opacity', '1');
+  await audit(page, info, 'blog-lectura');
+  await index.getByRole('link').last().click();
+  await expect(page.locator('.prose h2').last()).toBeInViewport();
+  await expect(page.locator('.sources a[target="_blank"][rel="noopener noreferrer"]')).toHaveCount(4);
+  const share = page.locator('.share-menu');
+  await share.locator('summary').press('Enter');
+  await expect(share.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute('href',
+    'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(siteConfig.url + '/blog/visibilidad-google-maps/'));
+  await audit(page, info, 'blog-compartir', '.share-menu');
+  await page.keyboard.press('Escape');
+  await expect(page.locator('.guide a').last()).toHaveAttribute('href', services.territorio.href);
+  await page.locator('.guide a').first().click();
+  await expect(page).toHaveURL('/recursos/#google');
+  await expect(page.locator('#google h2')).toBeInViewport();
+});
+
+test('Blog · ejemplo de Maps, hoja rellenable y decisiones según el resultado', async ({ page }, info) => {
+  const path = '/blog/visibilidad-google-maps/';
+  await page.goto(path);
+  const socialTitle = '¿Te encuentran en Google Maps sin saber tu nombre?';
+  const image = '/og/blog/visibilidad-google-maps.png';
+  await expect(page.locator('h1')).toHaveText('¿Solo te encuentran por tu nombre en Google Maps?');
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', siteConfig.url + path);
+  await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(0);
+  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', socialTitle);
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', siteConfig.url + image);
+  await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute('content', siteConfig.url + image);
+  await expect(page.locator('.share-menu .preview img')).toHaveAttribute('src', image);
+  await expect(page.locator('.share-menu .preview strong')).toHaveText(socialTitle);
+  await page.getByRole('link', { name: 'Probar las dos búsquedas' }).press('Enter');
+  await expect(page.locator('#ejemplo')).toBeInViewport();
+  await expect(page.locator('.alternatives')).toHaveCSS('opacity', '0');
+  const file = page.getByRole('link', { name: /Descargar la hoja/ });
+  const pending = page.waitForEvent('download');
+  await file.press('Enter');
+  const download = await pending;
+  expect(download.suggestedFilename()).toBe('prueba-google-maps.pdf');
+  expect(await download.failure()).toBeNull();
+  const cases = page.locator('.prose details');
+  await expect(cases).toHaveCount(4);
+  for (const item of await cases.all()) {
+    await item.locator('summary').press('Enter');
+    await expect(item.locator('p')).toBeVisible();
+  }
+  await audit(page, info, 'blog-decisiones', 'article');
+  for (const item of await cases.all()) {
+    await item.locator('summary').press('Space');
+    await expect(item.locator('p')).toBeHidden();
+  }
+});
+
+test('Blog · primera visita al taller y consulta simulada de dos plazas', async ({ page }, info) => {
+  const path = '/blog/web-para-abrir-un-negocio/';
+  const image = '/og/blog/web-para-abrir-un-negocio.png';
+  await page.goto(path);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', siteConfig.url + path);
+  await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(0);
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', siteConfig.url + image);
+  await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute('content', siteConfig.url + image);
+  await expect(page.locator('.share-menu .preview img')).toHaveAttribute('src', image);
+  await expect(page.locator('.share-menu .preview strong')).toHaveText('¿Tu web está lista para la primera visita?');
+  await page.getByRole('link', { name: 'Probar la web del taller' }).press('Enter');
+  const demo = page.getByRole('region', { name: 'La primera visita' });
+  const controls = demo.getByRole('checkbox');
+  const action = demo.locator('summary');
+  await expect(controls).toHaveCount(3);
+  await expect(demo.locator('a, form, button')).toHaveCount(0);
+  await expect(demo.getByText('Dale forma a tu creatividad')).toBeVisible();
+  await audit(page, info, 'blog-apertura');
+  await action.press('Enter');
+  await expect(demo.getByText('Contacta con nosotros')).toBeVisible();
+  await action.press('Space');
+  // Recorrer las ocho combinaciones cambiando solo una mejora en cada paso.
+  for (const mask of [0, 1, 3, 2, 6, 4, 5, 7]) {
+    for (let i = 0; i < 3; i++) {
+      const input = controls.nth(i);
+      if (await input.isChecked() !== Boolean(mask & (1 << i))) await input.press('Space');
+    }
+    await expect(demo.locator('.subject:visible strong')).toHaveText(mask & 1 ? /Pinta tu primera/ : /creatividad/);
+    await expect(demo.locator('.copy .time:visible')).toContainText(mask & 2 ? /11 a 13 h/ : /Te esperamos/);
+    await expect(action.locator('span:visible')).toHaveText(mask & 4 ? 'Consultar dos plazas' : 'Más información');
+    await expect(demo.locator('.lesson > span:visible')).toHaveCount(1);
+  }
+  await expect(demo.locator('.complete')).toBeVisible();
+  await action.press('Enter');
+  await expect(action.locator('span:visible')).toHaveText('Volver a la portada');
+  await expect(demo.getByText('Ejemplo de consulta')).toBeVisible();
+  await expect(demo.getByText(/Es una consulta\. Espera la confirmación/)).toBeVisible();
+  await expect(demo.locator('.answer .improved.request p').first()).toHaveText(/sábado 30 a las 11/);
+  await audit(page, info, 'blog-plazas', 'article');
+  await action.press('Enter');
+  await expect(page).toHaveURL(path + '#ejemplo');
+  await expect(page.locator('.guide a').first()).toHaveAttribute('href', '/recursos/#web');
+  await expect(page.locator('.guide a').last()).toHaveAttribute('href', services.impulso.href);
+  await expect(page.locator('.sources a[target="_blank"][rel="noopener noreferrer"]')).toHaveCount(3);
+});
+
+test('Blog · compara un pedido por WhatsApp y por tienda con cambio de entrega', async ({ page }, info) => {
+  const path = '/blog/whatsapp-o-tienda-online/';
+  const image = '/og/blog/whatsapp-o-tienda-online.png';
+  const errors: string[] = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await page.goto(path);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', siteConfig.url + path);
+  await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(0);
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', siteConfig.url + image);
+  await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute('content', siteConfig.url + image);
+  await expect(page.locator('.share-menu .preview img')).toHaveAttribute('src', image);
+  await page.getByRole('link', { name: 'Simular el mismo pedido' }).press('Enter');
+  const demo = page.getByRole('region', { name: 'Un pedido, dos caminos' });
+  const button = (name: string) => demo.locator('[data-' + name + ']');
+  const press = (name: string) => button(name).press('Enter');
+  await expect(demo.locator('form, a')).toHaveCount(0);
+  await audit(page, info, 'blog-pedido');
+  await press('start=chat');
+  await expect(button('channel')).toBeFocused();
+  await audit(page, info, 'blog-preguntas', 'article');
+  for (const original of [0, 1]) {
+    const initial = original ? 'Envío a Montequinto' : 'Recogida en el taller';
+    const last = original ? 'Recogida en el taller' : 'Envío a Montequinto';
+    if (original) {
+      await demo.getByRole('radio', { name: initial }).press('Space');
+      await press('start=shop');
+    }
+    for (const channel of original ? ['shop', 'chat'] : ['chat', 'shop']) {
+      if (channel === 'chat') {
+        await expect(button('reserve')).toBeHidden();
+        await press('ask=card');
+        await press('ask=delivery');
+        await press('ask=color');
+      } else {
+        await expect(button('questions')).toBeHidden();
+      }
+      await expect(button('card')).toHaveText('«Para mamá»');
+      await expect(button('color')).toHaveText('Azul');
+      await expect(button('delivery')).toHaveText(initial);
+      await press('reserve');
+      if (original) {
+        await press('choose="1"');
+        await expect(button('warning')).toContainText('Revisa el último mensaje');
+        await expect(button('finish')).toBeHidden();
+      }
+      await press('choose="' + (1 - original) + '"');
+      await expect(button('warning')).toBeEmpty();
+      await expect(button('delivery')).toHaveText(last);
+      await expect(button('message')).toContainText(original ? 'Retira los portes' : 'dirección');
+      await press('finish');
+      await expect(button('receipt')).toContainText(last);
+      await expect(demo.locator('[data-result=' + channel + '] b')).toContainText(((channel === 'chat' ? 6 : 3) + original) + ' acciones');
+      if (await button('next').isVisible()) await press('next');
+    }
+    await expect(demo.locator('[data-result]:visible')).toHaveCount(2);
+    await expect(button('next')).toBeHidden();
+    if (!original) await press('reset');
+  }
+  await page.locator('.prose a[href="#cuenta"]').press('Enter');
+  const inputs = demo.getByRole('spinbutton');
+  const result = demo.locator('output');
+  await expect(result).toHaveText(/10 minutos más/);
+  await expect(result).toContainText('23 pedidos al mes');
+  await inputs.first().fill('23');
+  await expect(result).toContainText('2 minutos menos');
+  await inputs.first().fill('40');
+  await expect(result).toHaveText(/70 minutos menos/);
+  await inputs.last().fill('160');
+  await expect(result).toHaveText(/mismo tiempo/);
+  await expect(result).toContainText('41 pedidos al mes');
+  await inputs.nth(2).fill('8');
+  await expect(result).toContainText('no reduce el trabajo');
+  await inputs.nth(2).fill('7');
+  await inputs.last().fill('0');
+  await expect(result).toContainText('desde el primer pedido');
+  for (const invalid of ['', '-1', '1.5']) {
+    await inputs.first().fill(invalid);
+    await expect(result).toHaveText(/números enteros/);
+  }
+  await press('defaults');
+  await expect(result).toHaveText(/10 minutos más/);
+  await audit(page, info, 'blog-comparacion', 'article');
+  await expect(page.locator('.guide a').first()).toHaveAttribute('href', '/recursos/#tienda');
+  await expect(page.locator('.guide a').last()).toHaveAttribute('href', services.escala.href);
+  await expect(page.locator('.sources a[target="_blank"][rel="noopener noreferrer"]')).toHaveCount(3);
+  for (const link of await page.locator('.prose a').all()) {
+    expect((await link.boundingBox())?.height).toBeGreaterThanOrEqual(44);
+  }
+  // axe necesita JavaScript. Auditar el HTML alternativo sin cargar el módulo de pedidos.
+  await page.route('**/OrderExample.*.js', route => route.fulfill({ contentType: 'text/javascript', body: '' }));
+  await page.goto(path);
+  await expect(button('fallback')).toBeVisible();
+  for (const summary of await demo.locator('summary').all()) await summary.press('Enter');
+  await expect(demo.locator('details[open]')).toHaveCount(4);
+  await audit(page, info, 'blog-pedido-alternativo', 'article');
+  expect(errors).toEqual([]);
+});
+
 test('Inicio · cinco accesos, método, guías, preguntas y presupuesto', async ({ page }, info) => {
   const errors: string[] = [];
   page.on('pageerror', error => errors.push(error.message));
@@ -612,6 +881,44 @@ test('Cabecera · cinco fichas, teclado, comparativa y demos', async ({ page }, 
 
 test.describe('Navegación sin JavaScript', () => {
   test.use({ javaScriptEnabled: false });
+  test('Blog · lectura y ejemplo sin JavaScript', async ({ page }) => {
+    await page.goto('/blog/');
+    await expect(page.locator('[data-filters]')).toBeHidden();
+    await expect(page.locator('a[href^="/blog/"]:visible').and(page.locator('main a'))).toHaveCount(publishedArticles.length);
+    await page.locator('.feature').click();
+    await page.getByRole('radio', { name: 'Por servicio' }).check();
+    await expect(page.locator('.case.service')).toBeVisible();
+    await page.locator('.prose summary').nth(1).press('Enter');
+    await expect(page.locator('.prose details[open]')).toContainText('categoría principal');
+    await expect(page.locator('.sheet')).toHaveAttribute('href', '/recursos/prueba-google-maps.pdf');
+    await page.locator('.tools > a').click();
+    await expect(page).toHaveURL('/blog/');
+  });
+  test('Blog · probar la primera visita sin JavaScript', async ({ page }) => {
+    await page.goto('/blog/web-para-abrir-un-negocio/');
+    const demo = page.getByRole('region', { name: 'La primera visita' });
+    for (const label of [/Plazas/, /Visita/, /Clase/]) await demo.getByRole('checkbox', { name: label }).check();
+    await expect(demo.locator('.complete')).toBeVisible();
+    await demo.locator('summary').press('Enter');
+    await expect(demo.getByText('Ejemplo de consulta')).toBeVisible();
+    await demo.getByRole('checkbox', { name: /Visita/ }).uncheck();
+    await expect(demo.locator('.answer .improved.request p').first()).toContainText('este sábado');
+    await expect(demo.locator('.missing-visit')).toBeVisible();
+    await demo.locator('summary').press('Space');
+    await expect(demo.locator('.answer')).toBeHidden();
+  });
+
+  test('Blog · leer las dos vías y corregir el pedido sin JavaScript', async ({ page }) => {
+    await page.goto('/blog/whatsapp-o-tienda-online/');
+    const demo = page.getByRole('region', { name: 'Un pedido, dos caminos' });
+    await expect(demo.getByRole('button')).toHaveCount(0);
+    await expect(demo.locator('input:visible')).toHaveCount(0);
+    for (const summary of await demo.locator('summary').all()) await summary.press('Enter');
+    await expect(demo.locator('details[open]')).toHaveCount(4);
+    await expect(demo.getByText(/tacha la recogida/)).toBeVisible();
+    await expect(demo.getByText(/Multiplica los pedidos/)).toBeVisible();
+  });
+
   test('Compartir · Inicio y comparador sin JavaScript', async ({ page }) => {
     for (const path of ['/', '/soluciones/']) {
       await page.goto(path);
@@ -710,6 +1017,8 @@ test('Mirada del ordenador · foco en los prismáticos y la lupa', async ({ page
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto('/soluciones/');
   await page.locator('.jump').press('Enter');
+  // El foco inmediato puede interrumpir el desplazamiento antes de que se muevan los prismáticos.
+  await expect(page.locator('.pair-art svg')).toBeInViewport();
   const eyes = page.locator('.pair-art .pupil').first();
   const gazeX = () => eyes.evaluate(el => new DOMMatrixReadOnly(getComputedStyle(el).transform).m41);
   const choices = page.locator('.pickers select');

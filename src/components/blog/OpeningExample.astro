@@ -1,0 +1,179 @@
+---
+import Icon from '@components/ui/Icon.astro';
+
+const changes = [
+  { id: 'class', label: 'Clase', caption: 'Explica qué puedes hacer y para quién es.' },
+  { id: 'visit', label: 'Visita', caption: 'Añade la hora y el lugar de la clase.' },
+  { id: 'places', label: 'Plazas', caption: 'Aclara cómo consultar la disponibilidad.' },
+];
+---
+<section class="workshop" aria-labelledby="reto">
+  <header>
+    <h2 id="reto">La primera visita</h2>
+    <span>Ejemplo ficticio</span>
+  </header>
+  <p id="task">Queréis ir dos a vuestra primera clase de cerámica el sábado. ¿A qué hora empieza? ¿Hace falta confirmación?</p>
+  <div class="bench">
+    <fieldset aria-describedby="task">
+      <legend>Activa las tres mejoras</legend>
+      <div class="switches">
+        {changes.map(({ id, label, caption }) => (
+          <label>
+            <input type="checkbox" name={id} />
+            <span class="mark"><Icon name="check" size={16} strokeWidth={3} /></span>
+            <span>{label}<small>{caption}</small></span>
+          </label>
+        ))}
+      </div>
+      <p class="hint">Prueba el botón. No se envía nada.</p>
+    </fieldset>
+    <div class="stage">
+      <div class="phone" role="group" aria-label="Web de ejemplo de Cerámica Ondas">
+        <div class="brand">
+          <svg width="26" height="22" viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="3.7" stroke-linecap="round" aria-hidden="true">
+            <path d="M2 6C11-5 19 16 30 4M2 13C11 2 19 23 30 11M2 20C11 9 19 30 30 18"/>
+          </svg>
+          Cerámica Ondas
+        </div>
+        <div class="preview" aria-live="polite" aria-atomic="true">
+          <img src="/demos/pincel.webp" width="621" height="621" alt="Un pincel dibuja una onda azul en una taza de cerámica." loading="lazy" decoding="async" />
+          <div class="copy">
+            <div class="original subject">
+              <strong>Dale forma a tu creatividad</strong>
+              <p>Un espacio para desconectar y crear con tus manos.</p>
+            </div>
+            <div class="improved subject">
+              <strong>Pinta tu primera taza de cerámica</strong>
+              <p>Clase para principiantes. Material incluido.</p>
+            </div>
+            <div class="original time"><p>Te esperamos en nuestro taller.</p></div>
+            <div class="improved time">
+              <p><Icon name="clock" size={16} /> Sábado 30 de enero · 11 a 13 h</p>
+              <p><Icon name="map-pin" size={16} /> Alcalá de Guadaíra, Sevilla</p>
+            </div>
+          </div>
+        </div>
+        <details>
+          <summary>
+            <span class="original request">Más información</span>
+            <span class="improved request">Consultar dos plazas</span>
+            <span class="back">Volver a la portada</span>
+            <Icon name="arrow-right" size={19} />
+          </summary>
+          <div class="answer" aria-live="polite" aria-atomic="true">
+            <div class="original request">
+              <strong>Contacta con nosotros</strong>
+              <p>Cuéntanos qué te interesa y te daremos más información.</p>
+            </div>
+            <div class="improved request">
+              <strong>Ejemplo de consulta</strong>
+              <p>«Hola, ¿quedan dos plazas para <span class="original subject">el taller</span><span class="improved subject">pintar una taza</span> <span class="original time">este sábado</span><span class="improved time">el sábado 30 a las 11</span>?»</p>
+              <p>Es una consulta. Espera la confirmación del taller antes de ir.</p>
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+  <p class="lesson" role="status">
+    <span class="missing-class">¿Venden tazas o puedes pintar la tuya? Activa «Clase» para salir de dudas.</span>
+    <span class="missing-visit">Ya sabes qué harás. Activa «Visita» para saber dónde y a qué hora.</span>
+    <span class="missing-places">¿Se puede ir directamente? Activa «Plazas» y prueba el botón.</span>
+    <span class="complete"><Icon name="check" size={19} strokeWidth={3} /> Ya podéis pedir las dos plazas. El taller aún tiene que confirmarlas.</span>
+  </p>
+</section>
+<style>
+  .workshop {
+    --blue: #1b39a8;
+    --purple: #5133cf;
+    container-type: inline-size;
+    background: #e6e1ff;
+    border-radius: 1.65rem;
+    padding: clamp(.85rem, 3vw, 1.75rem);
+    margin-bottom: 2rem;
+    color: #141218;
+    letter-spacing: -.015em;
+  }
+  header, .brand, .improved.time p, summary { display: flex; align-items: center; }
+  header { gap: .35rem .7rem; flex-wrap: wrap; justify-content: space-between; }
+  h2 { font-size: clamp(1.35rem, 4.2cqi, 1.8rem); line-height: 1.12; letter-spacing: -.045em; font-weight: 800; }
+  header > span { font-size: .79rem; font-weight: 700; }
+  #task { margin: .65rem 0 1.15rem; line-height: 1.47; font-size: clamp(1rem, 2.8cqi, 1.12rem); text-wrap: pretty; }
+  .bench { display: grid; align-items: center; gap: .9rem; }
+  fieldset { min-width: 0; }
+  legend { font-weight: 780; font-size: 1rem; line-height: 1.25; margin-bottom: .7rem; }
+  .switches { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .35rem; }
+  label {
+    position: relative; display: flex; align-items: center; justify-content: center;
+    gap: .32rem; min-height: 46px; padding: .5rem .1rem;
+    background: #fff; border: 1.5px solid #111; border-radius: 2rem;
+    cursor: pointer; font-size: .9rem; font-weight: 750; line-height: 1.26;
+  }
+  input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; margin: 0; }
+  label:has(:checked) { background: #c8ff4d; }
+  label:has(:focus-visible), summary:focus-visible { outline: 3px solid var(--purple); outline-offset: 3px; }
+  .mark { width: 1.13rem; height: 1.13rem; border: 1.5px solid #111; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0; color: transparent; }
+  input:checked + .mark { background: #111; color: white; }
+  small { display: none; }
+  .hint, .lesson { font-size: .91rem; line-height: 1.53; text-wrap: pretty; }
+  .hint { margin-top: .75rem; }
+  .stage { display: grid; place-items: center; }
+  .phone {
+    width: min(100%,19rem); color: #161c3b; background: #fffaf0;
+    border: 5px solid #141218; border-radius: 1.95rem;
+    box-shadow: .27rem .32rem 0 #957ee5; padding: 0 .85rem .95rem;
+    font-size: .94rem; line-height: 1.4;
+  }
+  .brand { gap: .4rem; justify-content: center; font-weight: 800; letter-spacing: -.045em; font-size: 1.11rem; padding: .65rem 0; color: var(--blue); }
+  .preview img { width: 100%; height: clamp(6.6rem, 32cqi, 8.25rem); object-fit: cover; object-position: 50% 49%; border-radius: .85rem; }
+  .copy { padding: .8rem .1rem 0; }
+  .subject strong { display: block; font-family: var(--font-editorial); font-size: 2.12rem; font-weight: 400; line-height: .99; letter-spacing: -.021em; text-wrap: balance; }
+  .subject p { margin-top: .48rem; }
+  .time:not(span) { border-top: 1px solid #161c3b42; margin-top: .65rem; padding-top: .55rem; min-height: 3.32rem; font-size: .86rem; font-weight: 650; }
+  .improved.time p { gap: .33rem; }
+  .improved.time p + p { margin-top: .22rem; }
+  .improved.time :global(svg), .complete :global(svg) { flex-shrink: 0; }
+  details { margin-top: .68rem; }
+  summary { list-style: none; color: white; background: var(--blue); min-height: 46px; cursor: pointer; padding: .62rem .55rem; font-size: .94rem; font-weight: 700; gap: .48rem; justify-content: center; border-radius: 2rem; }
+  summary::-webkit-details-marker { display: none; }
+  .answer { padding: .95rem .28rem 0; }
+  .answer p { margin-top: .4rem; text-wrap: pretty; }
+  .answer p + p { font-weight: 700; }
+  details[open] :global(summary svg) { transform: rotate(180deg); order: -1; }
+  .phone:has([open]) .preview img { display: none; }
+  .lesson { margin-top: 1.3rem; }
+  .lesson .complete { align-items: center; gap: .5rem; font-weight: 700; }
+  .improved, .back, .lesson > span,
+  .workshop:has([name=class]:checked) .original.subject,
+  .workshop:has([name=visit]:checked) .original.time,
+  .workshop:has([name=places]:checked) .original.request { display: none; }
+  .workshop:has([name=class]:checked) .improved.subject,
+  .workshop:has([name=visit]:checked) .improved.time,
+  .workshop:where(:has([name=places]:checked)) .improved.request,
+  .workshop:has([name=class]:not(:checked)) .missing-class,
+  .workshop:has([name=class]:checked):has([name=visit]:not(:checked)) .missing-visit,
+  .workshop:has([name=class]:checked):has([name=visit]:checked):has([name=places]:not(:checked)) .missing-places,
+  details[open] .back { display: revert; }
+  .phone details[open] summary .request { display: none; }
+  .workshop:not(:has(input:not(:checked))) .complete { display: flex; }
+  @container (max-width: 295px) {
+    label { flex-direction: column; padding: .36rem; font-size: .82rem; border-radius: .9rem; }
+    .phone { padding-inline: .62rem; }
+  }
+  @container (min-width: 532px) {
+    .bench { grid-template-columns: minmax(0, 1fr) minmax(17rem, 1.07fr); gap: 1.5rem; }
+    legend { margin-bottom: 1rem; font-size: 1.22rem; letter-spacing: -.035em; }
+    .switches { grid-template-columns: 1fr; gap: .7rem; }
+    label { padding: .95rem .9rem; border-radius: 1rem; align-items: start; justify-content: flex-start; gap: .72rem; font-size: 1.02rem; }
+    .mark { width: 1.28rem; height: 1.28rem; }
+    small { display: block; margin-top: .3rem; font-size: .9rem; font-weight: 500; line-height: 1.4; }
+    .hint { margin-top: 1rem; }
+  }
+  @media (hover: hover) {
+    label:hover { box-shadow: 0 2px #111; }
+    summary:hover { background: #102578; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    label { transition: background-color .16s, box-shadow .16s; }
+  }
+</style>

@@ -1069,6 +1069,20 @@ Los títulos y las descripciones para compartir Inicio, el comparador y los cinc
 
 Inicio, el comparador y las cinco fichas usan el menú común `src/components/ui/ShareMenu.astro`. Mostrar el mismo título e imagen que en las etiquetas sociales. Usar la URL pública de cada página, sin parámetros ni fragmentos, y dejar que el visitante elija el destinatario. Conservar la copia manual sin JavaScript o si falla el portapapeles. Las pruebas «Compartir» verifican los destinos sin enviar mensajes. El WhatsApp de la cabecera sigue siendo para contactar con Gomgora. Verificar que en escritorio el ordenador de Inicio deja espacio al desplegable y en móvil se mantiene accesible el enlace para comparar dos servicios.
 
+## Vista previa editorial de Gomgora
+
+El blog estático es una excepción autorizada al límite anterior. El 31 de diciembre de 2026 el usuario pidió subir los cambios a GitHub y desplegar. Conservar las guías de `/recursos/`, las cinco líneas editoriales y los temas generales. Mostrar filtros únicamente cuando haya lecturas disponibles.
+
+Los textos se editan en `src/content/blog/` y su esquema está en `src/content.config.ts`. En desarrollo, `npm run dev` permite revisar los borradores locales con `noindex`. La compilación solo genera artículos con `published: true`, incluidos el listado, los artículos relacionados y el sitemap. El valor predeterminado es falso. Antes de publicar, revisar contenido, fuentes, firma, URL, imagen social, redirecciones y enlaces definitivos. El repositorio es público. Revisar los archivos que se añaden a Git para no difundir borradores ni materiales internos. Comprobar la lista prevista en `publishedArticles` de `tests/services.spec.ts`.
+
+Para preparar o revisar un artículo, consultar en el espacio de trabajo editorial la guía `docs/guia-editorial.md`, el plan `docs/editorial-2027/plan.md` y las fichas de G01, G02 y G03. Conservar la URL del borrador si ya responde a esa intención. Registrar evidencia, ejemplos, revisión y estado por pieza. Revisar juntas las dos adaptaciones para LinkedIn sin publicarlas. La respuesta breve y la tarjeta social se configuran con `lead` y `social`. En la plantilla, `workshop: maps` carga la comparación de búsquedas de G01, `workshop: opening` la primera visita de G02 y `workshop: orders` el pedido de G03. El resto de lecturas puede prescindir de la demostración.
+
+Ejecutar `npm run qa` o, con un build vigente, `npm run qa:a11y -- --grep Blog`. Probar los filtros, el retorno a la lista, la lectura sin JavaScript y la comparación de búsquedas del taller ficticio. En G01 comprobar también las cuatro acciones, la hoja de prueba en blanco, su descarga y la tarjeta social propia. Comprobar la guía y el servicio relacionados. Verificar los enlaces para compartir sin enviar mensajes. Revisar los resultados incompletos de axe en el informe de Playwright.
+
+En G02 revisar las ocho combinaciones de Clase, Visita y Plazas, el cambio de la consulta al activar o quitar una mejora y el regreso a la portada del taller. Mantener la interacción con teclado y sin JavaScript, sin reservas, formularios ni envíos reales. Comprobar la imagen al compartir, la guía de preparación y el acceso a Impulso.
+
+En G03 comprobar ambos órdenes de los canales, las dos direcciones del cambio de entrega y el intento de conservar la opción anterior. Revisar la ficha final, el reinicio, el teclado y el ejemplo desplegable sin JavaScript. Los segundos de la prueba nunca alimentan la calculadora mensual. Probar allí saldos positivos, negativos y nulos, datos inválidos y restauración. Mantener todo el ejercicio local, sin datos de clientes, pedidos, pagos ni mensajes reales. Comprobar la tarjeta social y los enlaces a la guía de tienda y a Escala.
+
 ## Comprobaciones de Mesa
 
 Las pruebas de Mesa y de la web corporativa comparten `playwright.config.ts` y `.github/workflows/qa.yml`. Para ejecutar solo las pruebas de Mesa sobre un build vigente, usar `npm run qa:a11y -- --project=mesa`.

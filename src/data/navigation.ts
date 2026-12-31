@@ -6,6 +6,7 @@ export interface NavLink {
 const method = { label: 'Método', href: '/metodo/' };
 const about = { label: 'Nosotros', href: '/gomgora/' };
 const contact = { label: 'Contacto', href: '/contacto/' };
+const blog = { label: 'Blog', href: '/blog/' };
 
 export const navigation = {
   services: {
@@ -13,8 +14,8 @@ export const navigation = {
     compare: { label: 'Comparar servicios', href: '/soluciones/' },
     demos: { label: 'Probar demos', href: '/#servicios' },
   },
-  primary: [method, about, contact],
-  agency: [about, method, { label: 'Recursos', href: '/recursos/' }, contact],
+  primary: [method, about, blog, contact],
+  agency: [about, method, blog, { label: 'Recursos', href: '/recursos/' }, contact],
   legal: [
     { key: 'notice', label: 'Aviso legal', href: '/aviso-legal/' },
     { key: 'privacy', label: 'Política de privacidad', href: '/politica-privacidad/' },

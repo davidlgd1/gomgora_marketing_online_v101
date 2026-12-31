@@ -1,0 +1,46 @@
+---
+import StudioFace from '@components/ui/StudioFace.astro';
+---
+<svg viewBox="0 0 620 400" width="620" height="400" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <ellipse cx="314" cy="359" rx="211" ry="16" stroke="none" fill="#111" opacity=".14"/>
+  <path d="M66 158c-50 47 20 119 50 72s-68-46-29 54q13 32 48 36m354-179q110 0 76 81" stroke-dasharray="7 12" stroke-width="4"/>
+  <g transform="rotate(-5 310 229)">
+    <path d="M174 176l52-67 217 3 19 82-255 17Z" fill="#ed9843"/>
+    <path d="m171 175-40-54 76-50 26 58Z" fill="#ffce73"/>
+    {[0, 1].map(i => (
+      <g transform={i ? 'translate(377 63) rotate(13)' : 'translate(236 74) rotate(-8) scale(-1 1)'}>
+        <path d="M48 30q53-25 51 21-1 35-44 42l-2-20q28-8 26-22-2-15-26 1Z" fill="#fffdf3"/>
+        <path d="M-59 8h118v74q0 38-32 44h-54q-32-6-32-44Z" fill="#fffdf3"/>
+        <ellipse cy="8" rx="59" ry="15" fill="#adc8ff"/>
+        <path d="M-47 10q41-17 94 0" stroke="#254dbd" stroke-width="6"/>
+        {[40,72].map(y => <path d={`M-53 ${y}q13 20 27 3t27 3 27 2 25-2`} stroke="#285ee5" stroke-width="12"/>)}
+        <path d="M-59 9v74m118-74v74"/>
+      </g>
+    ))}
+    <path d="M162 182h256v165H162z" fill="#ffca70"/>
+    <path d="m418 182 55-42v161l-55 46Z" fill="#ef9241"/>
+    <path d="m418 182 55-42 45 45-61 47Z" fill="#ffe2a2"/>
+    <path d="M162 182h256l-26 46H124Z" fill="#ffdd99"/>
+    <path d="M162 228h230l26-46v22l-21 34H162" fill="#111" stroke="none"/>
+    <g transform="translate(280 283) scale(2.35)"><StudioFace expression="smile"/></g>
+    <g transform="translate(381 281) rotate(14)">
+      <rect x="-28" y="-35" width="56" height="70" rx="6" fill="white" stroke-width="4"/>
+      <path d="M-16-20h29m-29 9H1M-15 3v18m9-18v18M1 3v18m8-18v18m7-18v18" stroke-width="3.5"/>
+    </g>
+    <path d="M181 323v-31m-8 9 8-10 8 10m12 22v-31m-8 9 8-10 8 10" stroke-width="4"/>
+  </g>
+  <g transform="translate(109 92) rotate(-13)">
+    <path d="M-51-40h98q21 0 21 21v40q0 21-21 21H28l5 29L-9 42h-42q-21 0-21-21v-40q0-21 21-21Z" fill="#111" transform="translate(4 6)"/>
+    <path d="M-51-40h98q21 0 21 21v40q0 21-21 21H28l5 29L-9 42h-42q-21 0-21-21v-40q0-21 21-21Z" fill="#c8ff4d"/>
+    {[-33,-2,29].map(x => <circle cx={x} r="8" stroke="none" fill="#111"/>)}
+  </g>
+  <g transform="translate(509 279) rotate(10)">
+    <circle cx="4" cy="5" r="63" fill="#111"/>
+    <circle r="63" fill="#fff"/>
+    <path d="M-23-21h64L29 12h-44Z" fill="#4284ff"/>
+    <path d="M-40-33h14l14 57h42"/>
+    <circle cx="-6" cy="35" r="6" fill="#111"/><circle cx="24" cy="35" r="6" fill="#111"/>
+  </g>
+  <path d="M514 33q1 32 34 35-32 3-34 35-4-31-34-35 31-4 34-35Z" fill="#ff7767"/>
+  <path d="M269 46l-6-18m27 13 7-22m12 32 15-12M62 314v26m-13-13h26m505-224v25m-13-12h25"/>
+</svg>

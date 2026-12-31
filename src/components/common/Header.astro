@@ -10,7 +10,7 @@ const path = Astro.url.pathname;
 const { services: menu, primary, cta } = navigation;
 const entries = Object.values(services);
 const activeService = entries.find(service => service.href === path);
-const current = (href: string) => path === href ? 'page' : undefined;
+const current = (href: string) => path === href ? 'page' : href === '/blog/' && path.startsWith(href) ? 'location' : undefined;
 ---
 
 <header class="site-header" id="site-header">
@@ -342,7 +342,7 @@ const current = (href: string) => path === href ? 'page' : undefined;
     nav { order: 0; margin-right: auto; gap: clamp(1rem, 2.25vw, 2.4rem); }
     .site-nav-desktop { display: flex; gap: clamp(1rem, 2.25vw, 2.4rem); }
     .desktop-budget { display: flex; }
-    .page-link { font-size: .99rem; }
+    .page-link { min-width: 44px; justify-content: center; font-size: .99rem; }
     .page-link[aria-current]::after { width: 100%; }
     .desktop-trigger { display: flex; align-items: center; gap: .5rem; }
     .mobile-trigger, .mobile-heading, .mobile-links { display: none; }

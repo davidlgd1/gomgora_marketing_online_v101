@@ -1,0 +1,226 @@
+---
+import { getCollection, render } from 'astro:content';
+import ArticleLink from '@components/blog/ArticleLink.astro';
+import Cover from '@components/blog/Cover.astro';
+import OpeningExample from '@components/blog/OpeningExample.astro';
+import OrderExample from '@components/blog/OrderExample.astro';
+import SearchExample from '@components/blog/SearchExample.astro';
+import Icon from '@components/ui/Icon.astro';
+import ServiceArt from '@components/ui/ServiceArt.astro';
+import ShareMenu from '@components/ui/ShareMenu.astro';
+import { siteConfig } from '@config/site';
+import { availablePost, type Post, postUrl, readingTime, section } from '@data/blog';
+import { guides } from '@data/resources';
+import { services } from '@data/services';
+import regular from '@fontsource/manrope/files/manrope-latin-400-normal.woff2?url';
+import bold from '@fontsource/manrope/files/manrope-latin-700-normal.woff2?url';
+import BaseLayout from '@layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const posts = (await getCollection('blog', availablePost)).sort((a, b) => a.data.order - b.data.order);
+  return posts.map(post => {
+    const related = posts.filter(other => other.id !== post.id &&
+      other.data.topics.some(topic => post.data.topics.includes(topic)));
+    return { params: { slug: post.id }, props: { post, related: related.slice(0, 3) } };
+  });
+}
+interface Props { post: Post; related: Post[] }
+const { post, related }: Props = Astro.props;
+const { title, description, lead, art, sources, social, workshop } = post.data;
+const service = post.data.service && services[post.data.service];
+const guide = service && guides[service.key];
+const examples = {
+  maps: {
+    component: SearchExample,
+    action: 'Probar las dos búsquedas',
+    index: 'Compara las dos búsquedas',
+    guide: 'Comprueba los datos, los horarios y las fotos de tu negocio con una lista de cinco pasos.',
+    service: 'Cómo trabajamos el SEO local',
+  },
+  opening: {
+    component: OpeningExample,
+    action: 'Probar la web del taller',
+    index: 'Prueba la web del taller',
+    guide: 'Revisa la primera frase, las fotos y el contacto con esta lista de cinco pasos para tu apertura.',
+    service: 'Cómo preparamos tu lanzamiento',
+  },
+  orders: {
+    component: OrderExample,
+    action: 'Simular el mismo pedido',
+    index: 'Un pedido, dos caminos',
+    guide: 'Elige una colección pequeña y comprueba las existencias, el envío y la compra desde el móvil.',
+    service: 'Cómo preparamos tu tienda',
+  },
+};
+const example = workshop && examples[workshop];
+const Example = example?.component;
+const { Content, headings } = await render(post);
+const index = headings.filter(heading => heading.depth === 2);
+const url = siteConfig.url + postUrl(post);
+const fallbackImage = service
+  ? { ...siteConfig.defaultOgImage, src: `/og/${service.key}.png`, alt: service.seo.imageAlt }
+  : siteConfig.defaultOgImage;
+const ogImage = social
+  ? { ...siteConfig.defaultOgImage, src: social.image, alt: social.alt }
+  : fallbackImage;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: title,
+  description,
+  mainEntityOfPage: url,
+  image: siteConfig.url + ogImage.src,
+  articleSection: section(post),
+  author: { '@type': 'Organization', name: siteConfig.name, url: siteConfig.url },
+};
+---
+
+<BaseLayout title={title} description={description} social={social} pageType="blog" ogType="article" ogImage={ogImage} jsonLd={jsonLd} noindex={import.meta.env.DEV}>
+  <Fragment slot="head">
+    {[regular, bold].map(href => <link rel="preload" as="font" type="font/woff2" crossorigin="anonymous" href={href} />)}
+  </Fragment>
+  <div class="container-main edition" style={`--accent:${service?.colorHex ?? '#6c4dff'}`}>
+    <div class="tools">
+      <a href="/blog/"><Icon name="arrow-left" size={19} /> Volver al blog</a>
+      <ShareMenu name="El taller de Gomgora" title={social?.title ?? title} url={url} image={ogImage.src} label="Compartir artículo" linkedin />
+    </div>
+    <article>
+      <header class="opening">
+        <div>
+          <div class="meta"><span>{section(post)}</span> <Icon name="clock" size={17} /> {readingTime(post)} min de lectura</div>
+          <h1>{title}</h1>
+          <p>{lead ?? description}</p>
+          <div class="author">
+            <img src={siteConfig.favicon} width="34" height="34" alt="" />
+            Por el equipo de Gomgora
+          </div>
+          {example && <a class="try" href="#ejemplo">{example.action} <Icon name="chevron-down" size={18}/></a>}
+        </div>
+        <div class="cover" data-art={art}><Cover art={art} /></div>
+      </header>
+      <div class="reader">
+        <nav class="index-nav" aria-label="Índice del artículo">
+          <strong>En este artículo</strong>
+          <ol>
+            {example && <li><a href="#ejemplo">{example.index}</a></li>}
+            {index.map(item => <li><a href={`#${item.slug}`}>{item.text}</a></li>)}
+          </ol>
+        </nav>
+        <div class="column">
+          {Example && <div id="ejemplo" tabindex="-1"><Example /></div>}
+          <div class="prose"><Content /></div>
+          {service && guide && (
+            <aside class="guide" aria-label={guide.title}>
+              <span class="icon"><ServiceArt service={service.key} /></span>
+              <div>
+                <h2>{guide.title}</h2>
+                <p>{example?.guide ?? 'Marca lo que ya tienes listo y guarda tu guía en PDF.'}</p>
+              </div>
+              <div class="actions">
+                <a href={`/recursos/#${guide.id}`}>Abrir guía práctica <Icon name="arrow-right" size={20} /></a>
+                <a href={service.href}>{example?.service ?? `Conoce ${service.name}`} <Icon name="arrow-up-right" size={18}/></a>
+              </div>
+            </aside>
+          )}
+          {sources.length > 0 && (
+            <section class="sources" aria-labelledby="fuentes">
+              <h2 id="fuentes">Fuentes consultadas</h2>
+              <ul>
+                {sources.map(source => (
+                  <li><a href={source.url} target="_blank" rel="noopener noreferrer">{source.text}<Icon name="external" size={17} /><span class="sr-only"> (abre otra pestaña)</span></a></li>
+                ))}
+              </ul>
+            </section>
+          )}
+        </div>
+      </div>
+    </article>
+    <section class="related" aria-labelledby="sigue">
+      <div class="end">
+        <h2 id="sigue">Sigue <span class="text-serif">leyendo.</span></h2>
+        <a href="/blog/#articulos">Todos los artículos <Icon name="arrow-right" /></a>
+      </div>
+      <ul>{related.map(other => <li><ArticleLink post={other} /></li>)}</ul>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .edition { --tint: color-mix(in srgb, var(--accent) 23%, white); padding-bottom: clamp(3rem, 6vw, 6rem); }
+  .tools, .end, .meta, .author, .guide, .actions, .tools > a, .end a, .actions a, .sources a { display: flex; align-items: center; }
+  .tools, .end { justify-content: space-between; gap: .5rem; }
+  .tools { min-height: 4.65rem; }
+  .tools > a, .end a, .actions a { gap: .55rem; min-height: 44px; font-size: .96rem; font-weight: 700; }
+  .tools > a:hover, .end a:hover, .actions a:hover { text-decoration: underline; text-underline-offset: .23em; }
+  .opening { display: grid; align-items: center; gap: 1.65rem; padding-block: 1rem 2rem; }
+  .meta, .author { gap: .48rem; font-size: .9rem; line-height: 1.3; font-weight: 600; }
+  .meta span { padding: .48rem .85rem; background: var(--tint); font-weight: 700; border-radius: 2rem; margin-right: .4rem; }
+  h1 { font-size: clamp(2.2rem, 9.3vw, 4.3rem); letter-spacing: -.06em; line-height: 1.05; margin-block: 1.25rem; text-wrap: balance; }
+  .opening p { font-size: clamp(1.09rem, 1.6vw, 1.4rem); line-height: 1.48; letter-spacing: -.022em; text-wrap: pretty; max-width: 46ch; }
+  .author { margin-top: 1.4rem; gap: .68rem; }
+  .try { display: inline-flex; gap: .6rem; align-items: center; justify-content: center; margin-top: 1.45rem; background: #111; color: white; font-size: .97rem; font-weight: 700; border-radius: 2rem; min-height: 46px; padding: .68rem 1.1rem; }
+  .try :global(svg) { color: var(--color-lime); }
+  .try:hover { background: #5133cf; }
+  .cover { display: grid; place-items: center; aspect-ratio: 1.47; background: radial-gradient(#1112 1px, transparent 1.25px) 0 0/14px 14px, var(--tint); border-radius: clamp(1.25rem, 2.2vw, 2.25rem); }
+  .cover :global(svg) { width: 72%; }
+  .cover[data-art=mapa] { background-color: #d7ceff; }
+  .cover[data-art=mapa] :global(svg) { width: 95%; }
+  .cover:is([data-art=impulso], [data-art=escala]) :global(svg) { width: 96%; }
+  .reader { display: grid; align-items: start; gap: 1.8rem; border-top: 1px solid #1113; padding-block: clamp(2rem,4vw,4rem); }
+  .index-nav { font-size: 1rem; letter-spacing: -.018em; }
+  .index-nav strong { display: block; margin-bottom: .65rem; font-size: 1.3rem; letter-spacing: -.045em; }
+  .index-nav ol { list-style: decimal-leading-zero; padding-left: 1.65rem; }
+  .index-nav li { padding-left: .35rem; }
+  .index-nav li::marker { color: #5531dc; font-weight: 700; font-size: .92em; }
+  .index-nav a { display: block; line-height: 1.4; padding-block: .72rem; min-height: 44px; font-weight: 600; }
+  .index-nav a:hover, .sources a:hover { color: #5531dc; text-decoration: underline; text-underline-offset: .2em; }
+  .column { min-width: 0; }
+  #ejemplo, .prose :global(h2) { scroll-margin-top: 6.8rem; }
+  #ejemplo :global(fieldset) { margin-top: 0; }
+  .prose { font-size: clamp(1.09rem,1.42vw,1.25rem); letter-spacing: -.013em; line-height: 1.75; overflow-wrap: anywhere; }
+  .prose :global(p + p), .prose :global(ul), .prose :global(ol), .prose :global(li + li), .prose :global(ul + p), .prose :global(ol + p) { margin-top: 1em; }
+  .prose :global(h2), .guide h2 { font-size: clamp(1.7rem,2.7vw,2.45rem); letter-spacing: -.05em; line-height: 1.13; }
+  .prose :global(h2) { margin-block: 1.7em .65em; text-wrap: pretty; }
+  .prose :global(ul), .sources ul { list-style: disc; padding-left: 1.35rem; }
+  .prose :global(ol) { list-style: decimal; padding-left: 1.55rem; }
+  .prose :global(li) { padding-left: .35em; }
+  .prose :global(li::marker), .sources li::marker { color: #5531dc; font-weight: 700; }
+  .prose :global(a) { color: #5531dc; text-decoration: underline; }
+  .prose :global(p > a:only-child) { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; line-height: 1.4; text-underline-offset: .2em; }
+  .prose :global(details) { border-bottom: 1px solid #1114; }
+  .prose :global(details:first-of-type) { border-top: 1px solid #1114; margin-top: 1.3rem; }
+  .prose :global(summary) { display: flex; align-items: center; justify-content: space-between; gap: .85rem; min-height: 52px; padding: 1rem 0; cursor: pointer; font-weight: 700; line-height: 1.4; list-style: none; }
+  .prose :global(summary::-webkit-details-marker) { display: none; }
+  .prose :global(summary)::after { content: ''; flex: 0 0 2rem; height: 2rem; border-radius: 50%; background: linear-gradient(#111 0 0) center / 14px 2px no-repeat, linear-gradient(#111 0 0) center / 2px 14px no-repeat, var(--tint); }
+  .prose :global(details[open] summary)::after { background: linear-gradient(white 0 0) center / 14px 2px no-repeat, #111; }
+  .prose :global(details[open] summary), .prose :global(summary:hover) { color: #5133cf; }
+  .prose :global(details p) { padding: .1rem .1rem .1rem 1rem; border-left: 3px solid var(--accent); margin: 0 0 1.2rem; }
+  .guide { margin-top: 2.5rem; border-radius: 1.5rem; background: var(--tint); padding: clamp(1.2rem, 2.4vw, 2.5rem); flex-wrap: wrap; gap: 1.2rem; }
+  .icon { width: 5.5rem; }
+  .guide > div:not(.actions) { flex: 1 1 17rem; }
+  .guide p { margin-top: .5rem; font-size: 1.03rem; line-height: 1.5; }
+  .actions { flex-wrap: wrap; gap: .4rem 1.5rem; }
+  .actions a:first-child { padding: .65rem 1.1rem; border-radius: 2rem; background: #111; color: white; }
+  .sources { margin-top: 2.5rem; }
+  .sources h2 { font-size: 1.35rem; margin-bottom: .6rem; }
+  .sources a { font-size: 1rem; min-height: 44px; width: fit-content; gap: .5rem; line-height: 1.45; padding-block: .6rem; text-decoration: underline; text-underline-offset: .18em; }
+  .sources a :global(svg) { flex-shrink: 0; }
+  .related { border-top: 1px solid #1113; padding-top: 2.5rem; }
+  .end { flex-wrap: wrap; margin-bottom: 1.5rem; }
+  .end h2 { letter-spacing: -.06em; font-weight: 700; font-size: clamp(2.35rem,4.35vw,4.2rem); }
+  .text-serif { color: #5a37de; font-size: 1.12em; }
+  .related ul { display: grid; gap: 1.65rem; }
+  @media (min-width: 620px) {
+    .related ul { grid-template-columns: repeat(auto-fit,minmax(min(100%,16rem), 1fr)); max-width: 100%; }
+    .related li { max-width: 26rem; }
+    .cover { max-width: 31rem; width: 100%; margin-inline: auto; }
+  }
+  @media (min-width: 850px) {
+    .opening { grid-template-columns: 1fr 43%; gap: 4.5%; padding-block: 1.35rem 3.4rem; }
+    .cover { max-width: none; }
+    h1 { font-size: min(4.5vw,4.1rem); }
+    .reader { grid-template-columns: 24% minmax(0, 44rem); gap: 7%; }
+    .index-nav { position: sticky; top: 7rem; }
+  }
+  @media (max-height: 540px) { .index-nav { position: static; } }
+</style>

@@ -1,0 +1,50 @@
+---
+import GuideArt from '@components/ui/GuideArt.astro';
+import Icon from '@components/ui/Icon.astro';
+import { type Post, postUrl, readingTime, section } from '@data/blog';
+import { services } from '@data/services';
+import Cover from './Cover.astro';
+
+interface Props { post: Post }
+const { post } = Astro.props;
+const { title, art, service } = post.data;
+const color = service ? services[service].colorHex : 'var(--color-primary)';
+---
+<a class="story" href={postUrl(post)} style={`--accent:${color}`}>
+  <span class="picture" data-art={art}>
+    <span class="drawing">
+      {art === 'mapa' ? <GuideArt kind="territorio" /> : <Cover art={art} />}
+    </span>
+    <span class="open"><Icon name="arrow-up-right" strokeWidth={2.25} size={22} /></span>
+  </span>
+  <span class="caption">
+    <span class="line">{section(post)} <span>{readingTime(post)} min</span></span>
+    <span class="story-title">{title}</span>
+  </span>
+</a>
+<style>
+  .story { display: grid; grid-template-columns: 31% 1fr; gap: .85rem; align-items: center; }
+  .picture { aspect-ratio: 1; position: relative; display: grid; place-items: center; border: 1.6px solid; border-radius: 1rem; background: color-mix(in srgb,var(--accent) 35%,white); }
+  [data-art=canales] { --accent: #ff9165; }
+  [data-art=presupuestos] { --accent: #e6ff5e; }
+  .drawing { width: 83%; }
+  .open { display: none; }
+  .line { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .55rem; font-size: .79rem; line-height: 1.4; font-weight: 700; }
+  .line span { color: #51514f; font-weight: 500; }
+  .line span::before { content: '·'; margin-right: .55rem; }
+  .story-title { display: block; margin-top: .32rem; font-size: clamp(1.05rem, 4.65vw, 1.3rem); font-weight: 700; letter-spacing: -.04em; line-height: 1.18; text-wrap: pretty; }
+  .story:is(:hover, :focus-visible) .story-title { text-decoration: underline; text-underline-offset: .15em; text-decoration-thickness: 1.5px; }
+  .story:is(:hover, :focus-visible) .open { color: var(--color-lime); background: #111; border-color: #111; }
+  @media (min-width: 620px) {
+    .story { grid-template-columns: 1fr; align-items: start; gap: 1rem; }
+    .picture { aspect-ratio: 1.55; border-radius: 1.35rem; }
+    .open { position: absolute; right: .75rem; top: .75rem; width: 2rem; height: 2rem; display: grid; place-items: center; border: 1.5px solid; border-radius: 50%; background: #fff; }
+    .drawing { width: 67%; }
+    .story-title { font-size: clamp(1.3rem, 1.74vw, 1.62rem); }
+    .line { font-size: .88rem; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .drawing { transition: transform .24s ease; }
+    .story:is(:hover, :focus-visible) .drawing { transform: scale(1.045) rotate(-3deg); }
+  }
+</style>

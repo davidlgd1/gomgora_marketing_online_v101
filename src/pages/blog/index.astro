@@ -1,0 +1,217 @@
+---
+import { getCollection } from 'astro:content';
+import ArticleLink from '@components/blog/ArticleLink.astro';
+import Cover from '@components/blog/Cover.astro';
+import Breadcrumbs from '@components/common/Breadcrumbs.astro';
+import GuideArt from '@components/ui/GuideArt.astro';
+import Icon from '@components/ui/Icon.astro';
+import ServiceArt from '@components/ui/ServiceArt.astro';
+import { siteConfig } from '@config/site';
+import { availablePost, postUrl, readingTime, section, sections, topics } from '@data/blog';
+import { serviceList } from '@data/services';
+import BaseLayout from '@layouts/BaseLayout.astro';
+
+const posts = (await getCollection('blog', availablePost)).sort((a, b) => a.data.order - b.data.order);
+const featured = posts.find(post => post.data.featured) ?? posts[0];
+const activeServices = serviceList.filter(service => posts.some(post => post.data.service === service.key));
+const activeTopics = topics.filter(topic => posts.some(post => post.data.topics.includes(topic)));
+const title = 'El taller de Gomgora · Blog de marketing y tecnología para pymes';
+const description = 'Guías y ejemplos interactivos para pequeños negocios. Prueba cómo te encuentran en Google Maps, prepara tu primera web y compara formas de gestionar pedidos.';
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Blog',
+  name: title,
+  description,
+  url: siteConfig.url + '/blog/',
+  blogPost: posts.map(post => ({ '@type': 'BlogPosting', headline: post.data.title, url: siteConfig.url + postUrl(post) })),
+};
+---
+<BaseLayout title={title} description={description} pageType="blog" jsonLd={jsonLd} noindex={import.meta.env.DEV}>
+  <div class="container-main journal">
+    <div class="trail">
+      <Breadcrumbs items={[{ label: 'Inicio', href: '/' }, { label: 'Blog' }]} />
+      <a class="guides-link" href="/recursos/">Guías prácticas <Icon name="arrow-up-right" size={18}/></a>
+      <a class="explore-link" href="#articulos">Ver artículos <Icon name="chevron-down" size={18}/></a>
+    </div>
+    <header class="masthead">
+      <h1>El taller de <span class="text-serif">Gomgora.</span></h1>
+      <p>Ideas de marketing y tecnología para pequeños negocios.</p>
+    </header>
+    <article aria-labelledby="destacado">
+      <a class="feature" href={postUrl(featured)}>
+        <div class="story-intro">
+          <div class="meta">
+            <span class="flag"><Icon name="sparkles" size={18} strokeWidth={2.2} /> Destacado</span>
+            <span>{section(featured)}</span><span class="time"><Icon name="clock" size={16}/> {readingTime(featured)} min</span>
+          </div>
+          <h2 id="destacado">{featured.data.title}</h2>
+          <span class="read">Leer artículo <Icon name="arrow-right" size={22} /></span>
+        </div>
+        <div class="illustration"><Cover art={featured.data.art} /></div>
+      </a>
+    </article>
+    <section class="library" id="articulos" aria-labelledby="explore">
+      <div class="section-top">
+        <h2 id="explore">Explora el <span class="text-serif">taller.</span></h2>
+        <p role="status" aria-atomic="true"></p>
+      </div>
+      <div data-filters hidden>
+        <div class="choices" role="group" aria-label="Filtrar por servicio">
+          {activeServices.map(service => (
+            <button type="button" value={service.key} aria-pressed="false" aria-controls="lecturas" style={`--accent:${service.colorHex}`}>
+              <span class="symbol"><ServiceArt service={service.key} /></span>
+              <span>{sections[service.key]}<small>{service.shortName}</small></span>
+              <span class="tick"><Icon name="check" size={16} strokeWidth={3} /></span>
+            </button>
+          ))}
+          <a class="guide-shortcut" href="/recursos/">
+            <span class="symbol"><GuideArt kind="pencil" /></span>
+            <span>Guías prácticas <Icon name="arrow-up-right" size={17} /></span>
+          </a>
+        </div>
+        <div class="subjects" role="group" aria-label="Filtrar por tema">
+          <button type="button" value="" aria-pressed="true" aria-controls="lecturas">Todos</button>
+          {activeTopics.map(topic => (
+            <button type="button" value={topic} aria-pressed="false" aria-controls="lecturas">{topic}</button>
+          ))}
+        </div>
+      </div>
+      <ul class="stories" id="lecturas">
+        {posts.map(post => (
+          <li data-filter={[post.data.service, ...post.data.topics].join('|')} data-lead={post === featured ? 'true' : undefined} hidden={post === featured}>
+            <ArticleLink post={post} />
+          </li>
+        ))}
+        <li class="more-guides">
+          <a href="/recursos/">
+            <span class="pencil"><GuideArt kind="pencil" /></span>
+            <strong>¿Pasamos a la práctica?</strong>
+            <span>Ver las cinco guías <Icon name="arrow-up-right" size={22} /></span>
+          </a>
+        </li>
+      </ul>
+    </section>
+  </div>
+</BaseLayout>
+
+<script>
+  const filters = document.querySelector<HTMLElement>('[data-filters]')!;
+  const buttons = Array.from(filters.querySelectorAll('button'));
+  const stories = Array.from(document.querySelectorAll<HTMLElement>('[data-filter]'));
+  const status = document.querySelector<HTMLElement>('.library [role="status"]')!;
+  const extra = document.querySelector<HTMLElement>('.more-guides')!;
+
+  function selectFilter(value: string) {
+    let count = 0;
+    for (const button of buttons) button.setAttribute('aria-pressed', String(button.value === value));
+    for (const story of stories) {
+      story.hidden = value ? !story.dataset.filter!.split('|').includes(value) : !!story.dataset.lead;
+      if (!story.hidden) count++;
+    }
+    extra.hidden = !!value;
+    status.textContent = value ? `${count} ${count === 1 ? 'artículo' : 'artículos'}` : '';
+  }
+
+  function restore() {
+    const current = buttons.find(button => '#filtro-' + encodeURIComponent(button.value) === location.hash);
+    selectFilter(current?.value ?? '');
+  }
+
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      const value = button.getAttribute('aria-pressed') === 'true' ? '' : button.value;
+      selectFilter(value);
+      history.replaceState(history.state, '', value ? '#filtro-' + encodeURIComponent(value) : location.pathname + location.search);
+      const library = filters.closest('section')!;
+      if (library.getBoundingClientRect().top > innerHeight * .28) library.scrollIntoView({ block: 'start' });
+    });
+  }
+  restore();
+  filters.hidden = false;
+  window.addEventListener('pageshow', restore);
+  window.addEventListener('hashchange', restore);
+</script>
+
+<style>
+  .journal { padding-bottom: clamp(3rem, 7vw, 7rem); }
+  .trail, .section-top { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
+  .trail { min-height: 3.5rem; }
+  .trail a, .trail :global(.breadcrumbs-link) { display: inline-flex; min-height: 44px; align-items: center; min-width: 44px; gap: .25rem; }
+  .trail :global(.breadcrumbs-link) { color: #51514f; }
+  .trail > a { font-size: .87rem; font-weight: 700; }
+  .trail .guides-link { display: none; }
+  .trail > a:hover { text-decoration: underline; }
+  .masthead { display: grid; gap: .9rem; padding: .6rem 0 1.55rem; align-items: center; }
+  h1, .section-top h2 { font-weight: 700; letter-spacing: -.063em; }
+  h1 { font-size: clamp(2rem, 9.55vw, 6.55rem); line-height: 1.03; }
+  .text-serif { color: #5a37de; font-size: 1.12em; }
+  .masthead p { line-height: 1.4; text-wrap: pretty; font-size: clamp(1rem, 1.48vw, 1.3rem); letter-spacing: -.025em; }
+  .feature { isolation: isolate; display: grid; position: relative; border-radius: clamp(1.35rem, 2.4vw, 2.3rem); background: #d7ceff; padding: clamp(1.15rem, 4vw, 3.8rem); overflow: hidden; }
+  .feature::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(#6249b74d 1px, transparent 1.3px); background-size: 12px 12px; mask-image: linear-gradient(0deg,#000 3%,transparent 55%); z-index: -1; }
+  .story-intro { display: grid; justify-items: start; gap: clamp(.85rem, 1.55vw, 1.5rem); align-content: center; }
+  .meta, .flag, .time, .read { display: inline-flex; align-items: center; }
+  .meta { gap: clamp(.5rem, 1.15vw, 1rem); line-height: 1.3; font-size: clamp(.76rem, 1.05vw, .95rem); font-weight: 700; }
+  .flag { gap: .4rem; border-radius: 2rem; padding: .43rem .75rem; background: var(--color-lime); }
+  .time { gap: .28rem; font-weight: 600; }
+  .feature h2 { font-size: clamp(1.9rem, 8.15vw, 3rem); letter-spacing: -.056em; line-height: 1.07; text-wrap: balance; }
+  .read { gap: .9rem; color: white; background: #111; padding: .72rem 1.25rem; font-weight: 700; font-size: clamp(.93rem,1.22vw,1.05rem); line-height: 1.55; border-radius: 2rem; min-height: 46px; }
+  .read :global(svg) { color: var(--color-lime); }
+  .illustration { width: 100%; max-width: 26rem; margin: .7rem auto -.48rem; align-self: center; }
+  .library { margin-top: clamp(1.7rem, 2.45vw, 2.5rem); scroll-margin-top: 6.4rem; }
+  .section-top { margin-bottom: 1.4rem; }
+  .section-top h2 { font-size: clamp(2rem, 3.8vw, 3.6rem); letter-spacing: -.055em; }
+  .section-top p { font-size: .9rem; font-weight: 600; }
+  .choices { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .64rem; }
+  button { line-height: 1.25; min-height: 44px; font-weight: 700; }
+  .choices button { position: relative; display: flex; align-items: center; gap: .55rem; padding: .75rem .52rem; background: color-mix(in srgb,var(--accent) 21%,white); border-radius: .95rem; box-shadow: inset 0 -3px color-mix(in srgb,var(--accent) 65%,white); text-align: left; letter-spacing: -.03em; font-size: clamp(.9rem,3.8vw,1rem); }
+  .guide-shortcut { display: flex; align-items: center; gap: .55rem; background: white; border: 1.5px solid; border-radius: .95rem; padding: .6rem .5rem; font-size: clamp(.9rem,3.8vw,1rem); line-height: 1.25; font-weight: 700; letter-spacing: -.03em; }
+  .guide-shortcut span:last-child :global(svg) { display: inline; vertical-align: middle; }
+  .symbol { flex: 0 0 29%; max-width: 3.75rem; }
+  .choices small { display: block; font-size: .84em; font-weight: 500; margin-top: .15rem; }
+  .tick { display: none; position: absolute; right: -.2rem; top: -.35rem; background: #111; color: white; border-radius: 50%; padding: .25rem; }
+  .choices button[aria-pressed=true] .tick { display: block; }
+  .choices button:is([aria-pressed=true],:hover) { box-shadow: inset 0 0 0 2px #111; }
+  .subjects { display: flex; gap: .45rem; flex-wrap: wrap; margin-block: 1.3rem 1.9rem; }
+  .subjects button { border-radius: 3rem; padding: .45rem .95rem; font-size: .92rem; box-shadow: inset 0 0 0 1px #b5b5b1; }
+  .subjects button:hover { box-shadow: inset 0 0 0 1.6px #111; }
+  .subjects button[aria-pressed=true] { background: #111; color: white; box-shadow: none; }
+  .stories { display: grid; gap: 1.35rem; list-style: none; }
+  .stories li:not([hidden]) + li { border-top: 1px solid #1112; padding-top: 1.2rem; }
+  .more-guides a { display: flex; align-items: center; flex-wrap: wrap; gap: .3rem .8rem; }
+  .more-guides strong { font-size: 1.6rem; letter-spacing: -.045em; line-height: 1.15; }
+  .more-guides a > span:last-child { display: flex; align-items: center; gap: .45rem; font-size: 1rem; font-weight: 700; text-decoration: underline; text-underline-offset: .25em; }
+  .pencil { width: 4.7rem; }
+  @media (min-width: 620px) {
+    .stories { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 2.5rem 1.5rem; }
+    .stories li:not([hidden]) + li { border: none; padding: 0; }
+    .more-guides a { background: #e1dcff; height: 100%; padding: 1.5rem; flex-flow: column; justify-content: center; align-items: flex-start; gap: 1rem; border-radius: 1.35rem; }
+    .more-guides strong { font-size: clamp(1.6rem,2.4vw,2.25rem); }
+    .pencil { width: 6rem; }
+  }
+  @media (min-width: 760px) {
+    .trail .guides-link { display: inline-flex; }
+    .trail .explore-link, .guide-shortcut { display: none; }
+    .masthead { grid-template-columns: auto minmax(13rem, 29%); justify-content: space-between; padding-block: .15rem 1.65rem; }
+    h1 { font-size: min(7.05vw,6.35rem); }
+    .feature { grid-template-columns: 52% 48%; padding: clamp(1.8rem, 2.85vw, 2.7rem) 4%; }
+    .feature::before { mask-image: linear-gradient(90deg, transparent 42%,#000); }
+    .feature h2 { font-size: clamp(2.05rem,3.92vw,3.65rem); letter-spacing: -.048em; }
+    .illustration { width: 104%; max-width: none; margin: -5% -2%; }
+    .choices { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: minmax(0,1fr); gap: clamp(.5rem,1.1vw,1rem); }
+    .choices button { flex-direction: column; justify-content: center; grid-column: auto; padding: .7rem .4rem .8rem; text-align: center; }
+    .symbol { flex-basis: auto; width: 3.2rem; }
+    .subjects { margin-block: 1.7rem 2.25rem; gap: .65rem; }
+    .subjects button { padding-inline: 1.25rem; font-size: 1rem; }
+  }
+  @media (min-width: 1080px) {
+    .stories { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 3rem 1.5rem; }
+    .stories:has(li:nth-child(5)) { grid-template-columns: repeat(4,minmax(0,1fr)); }
+    .choices button { flex-direction: row; justify-content: flex-start; gap: .8rem; padding: 1rem; text-align: left; font-size: min(1.35vw,1.25rem); }
+    .symbol { width: 26%; flex-shrink: 0; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .read :global(svg), .symbol { transition: transform .22s ease-out; }
+    .feature:is(:hover,:focus-visible) .read :global(svg) { transform: translateX(4px); }
+    .choices button:is(:hover,:focus-visible) .symbol { transform: translateY(-3px) rotate(-4deg); }
+  }
+</style>

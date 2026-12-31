@@ -7,6 +7,7 @@ interface Props {
   url: string;
   image: string;
   label?: string;
+  linkedin?: boolean;
 }
 
 const { name, title, url, image, label = `Compartir ${name}` } = Astro.props;
@@ -30,6 +31,13 @@ const email = `mailto:?subject=${encodeURIComponent(title)}&body=${encodeURIComp
       </div>
     </div>
     <div class="channels">
+      {Astro.props.linkedin && (
+        <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`} target="_blank" rel="noopener noreferrer">
+          <span class="symbol linkedin"><Icon name="linkedin" /></span>
+          LinkedIn
+          <Icon name="arrow-up-right" size={18} />
+        </a>
+      )}
       <a href={whatsapp} target="_blank" rel="noopener noreferrer">
         <span class="symbol whatsapp">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -180,6 +188,7 @@ const email = `mailto:?subject=${encodeURIComponent(title)}&body=${encodeURIComp
   .channels a > :global(svg) { margin-left: auto; }
   .symbol { flex: none; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; }
   .whatsapp { background: #a4efbb; }
+  .linkedin { background: #c4d6ff; }
   .email { background: #cde3ff; }
   .copy { background: var(--tint); }
   .copy :global(svg:last-child), .copied .copy :global(svg:first-child) { display: none; }

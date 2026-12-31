@@ -1,8 +1,10 @@
 # Memoria de gomgora.com
 
-**Última revisión · 30 de diciembre de 2026**
+**Última revisión · 31 de diciembre de 2026**
 
 **Ámbito ·** Web corporativa de Gomgora Marketing Online.
+
+**El taller de Gomgora ·** Versión de lanzamiento con el [índice del blog](src/pages/blog/index.astro) y tres lecturas interactivas. Solo se generan las entradas con `published: true`. `npm run dev` permite revisar borradores en local. Antes de actualizar GitHub, revisar la selección de archivos porque el repositorio es público.
 
 **Estado ·** Rediseño [`b13d635`](https://github.com/davidlgd1/gomgora_marketing_online_v101/commit/b13d63527857ca8430cbfa28d1727161bebc1c06) publicado y verificado en [gomgora.com](https://gomgora.com/) el 30 de diciembre de 2026, incluidas las dos páginas de Mesa. La rama de entrega es [main en GitHub](https://github.com/davidlgd1/gomgora_marketing_online_v101/tree/main). Coolify confirmó el despliegue de la revisión con [ESLint](https://github.com/davidlgd1/gomgora_marketing_online_v101/commit/c45c2c1c41d2ea02d78a98c6c992183735bf3544) y su documentación.
 
@@ -234,5 +236,6 @@ Las ideas nuevas se guardan en [propuestas.md](propuestas.md). La primera es com
 | 2026-12-30 | Publicación verificada de [`b13d635`](https://github.com/davidlgd1/gomgora_marketing_online_v101/commit/b13d63527857ca8430cbfa28d1727161bebc1c06). Se registró P-02 al medir el rendimiento móvil de Inicio. | Los controles públicos y el recorrido en móvil y escritorio pasaron. Las dos propuestas siguen pendientes de valoración. |
 | 2026-12-30 | Se resolvió la falta de ESLint registrada en las revisiones anteriores. Se incorporó al inicio de `npm run qa` y se actualizó el flujo de GitHub Actions. | El análisis cubre también las pruebas de la web y de Mesa. Las comprobaciones locales se completaron antes de la sincronización. |
 | 2026-12-30 | El usuario pidió sincronizar y desplegar. Coolify confirmó `c45c2c1` y `e369326` en producción, con el nuevo contenedor sano y la sustitución completada. | Verificadas las 16 páginas, ocho imágenes sociales, cinco redirecciones y la 404. Se recorrieron diez páginas a 375 y 1440 px sin errores de carga ni JavaScript. Al conservarse los archivos estáticos idénticos, `Last-Modified` mantuvo su fecha anterior. Para comprobar la versión, consultar el commit y el estado del contenedor en Coolify. Revisar por separado el [resultado de las pruebas en GitHub Actions](https://github.com/davidlgd1/gomgora_marketing_online_v101/actions/runs/52828150699). |
+| 2026-12-31 | A petición del usuario se preparó la entrega de El taller de Gomgora. Incluye la [comparación de búsquedas](src/content/blog/visibilidad-google-maps.md), la [primera visita a una web](src/content/blog/web-para-abrir-un-negocio.md) y el [simulador de pedidos](src/content/blog/whatsapp-o-tienda-online.md). El índice antiguo `/blog.php` pasa a `/blog/` con un 301. | La instalación limpia y el build de la selección para Git generaron las mismas 21 páginas que el proyecto local. Se comprobaron los 848 enlaces internos, las cuatro rutas del blog en el sitemap y 48 combinaciones de ruta y ancho de pantalla. La salida pública se verifica por separado. |
 
 Para próximas entradas, incluir la fecha, la decisión del usuario o la propuesta pendiente, su motivo, los archivos y rutas afectados, las comprobaciones realizadas y el estado de publicación. Si cambia un criterio, corregir el resumen vigente y conservar en el historial qué se sustituyó y por qué.

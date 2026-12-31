@@ -1,0 +1,73 @@
+---
+import StudioFace from '@components/ui/StudioFace.astro';
+---
+<svg viewBox="0 0 620 400" width="620" height="400" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <defs>
+    <clipPath id="paper-outline">
+      <path d="M92 137 245 161 397 104 506 137 582 314 422 282 248 362 30 314Z" />
+    </clipPath>
+  </defs>
+  <g transform="rotate(-5 310 210)">
+    <path d="M91 141 245 164 397 113 508 143 586 328 425 295 247 377 22 325Z" fill="#111"/>
+    <path d="M92 137 245 161 397 104 506 137 582 314 422 282 248 362 30 314Z" fill="#fffdf3"/>
+    <g clip-path="url(#paper-outline)">
+      <path d="m60 176 104 24-17 52-125-30Zm-11 84 80 19-16 70-110-33Z" fill="#93dda8" stroke="none"/>
+      <path d="m147 338 11-51 88 20-3 54Z" fill="#ffcf60" stroke="none"/>
+      <path d="M245 161 397 104 422 282 248 362Z" fill="#dad5fe" stroke="none"/>
+      <path d="M411 120 531 145 571 266 485 243Z" fill="#95deac" stroke="none"/>
+      <path d="M424 256 497 273 508 321 432 319Z" fill="#ffb5a2" stroke="none"/>
+      <path d="M342 69C322 187 477 123 371 268S426 330 421 386" stroke="#529cff" stroke-width="33"/>
+      <path d="M333 80C313 198 469 121 363 267S419 333 413 389" stroke="#fff" stroke-width="2.8"/>
+      <g stroke-width="16" stroke="white">
+        <path d="M28 202 246 247 405 189 565 222M82 124 258 165M23 269 247 319 420 237 581 269"/>
+        <path d="m156 112-66 260m125-240-37 240m103-252 30 249m130-284 76 251"/>
+      </g>
+      <path d="M245 161 248 362M397 104 422 283" stroke-width="3.5"/>
+      <path d="M245 161 248 362 277 369 268 153Z" fill="#111" opacity=".09" stroke="none"/>
+    </g>
+    <path d="M92 137 245 161 397 104 506 137 582 314 422 282 248 362 30 314Z"/>
+    <path d="M123 288C83 238 150 228 179 267S270 324 310 283 317 216 409 226" stroke-dasharray="8 12"/>
+    <circle cx="123" cy="289" r="13" fill="#ff655a"/><circle cx="123" cy="289" r="4" fill="white" stroke="none"/>
+    <ellipse cx="227" cy="223" rx="56" ry="15" fill="#111"/>
+    <ellipse cx="227" cy="218" rx="46" ry="11" fill="white" stroke-width="3.5"/>
+  </g>
+  <g transform="translate(332 118) rotate(7)">
+    <path d="m25 33 133 1-3 102-135 4z" fill="#111"/>
+    <path d="M26 32H160V128H26Z" fill="#fffdf4"/>
+    <path d="M42 66h53v44H42Zm71 1h32v61h-32Z" fill="#8bc0ff" stroke-width="4"/>
+    <path d="m52 87 10-10m-3 22 22-22m42 1 11-10" stroke="white" stroke-width="4"/>
+    <circle cx="121" cy="98" r="2" fill="#111"/>
+    <path d="M26 7h134l11 30H15Z" fill="#ff685b"/>
+    <path d="M53 7h27l-3 30H46Zm53 0h27l7 30h-31Z" fill="#fff"/>
+    {[0,1,2,3,4].map(i => <path d={`M${15+i*31.2} 37h31.2v4a15.6 15.6 0 0 1-31.2 0Z`} stroke-width="4" fill={i%2?'white':'#ff685b'} />)}
+    <path d="M22 37h143"/>
+    <path d="M34 19h8" stroke="white" stroke-width="3.6"/>
+  </g>
+  <g class="locator">
+    <g transform="translate(220 222) rotate(-12)">
+      <path d="M-5 7C-25-18-98-82-98-121a91 91 0 0 1 182 0C84-77 13-9-5 7Z" fill="#111"/>
+      <path d="M0 0C-22-23-90-86-90-128a90 90 0 0 1 180 0C90-86 23-22 0 0Z" fill="#c8ff4d"/>
+      <path d="M-75-131q1-38 39-62m11-5 6-2" stroke="white" stroke-width="8"/>
+      <path d="M65-101Q58-82 36-59" stroke-width="4"/>
+      <g transform="translate(-1 -123) scale(2.42)" style="--blush:#ff6257"><StudioFace expression="smile"/></g>
+    </g>
+  </g>
+  <g transform="translate(418 69) rotate(-8)">
+    <rect x="-63" y="-25" width="148" height="53" rx="26.5" fill="#111"/>
+    <rect x="-59" y="-31" width="148" height="53" rx="26.5" fill="#fff"/>
+    <circle cx="-31" cy="-7" r="10" stroke-width="4" fill="#c8ff4d"/>
+    <path d="m-23 1 9 9M6-4h56" stroke-width="5"/>
+  </g>
+  <path d="m85 83-24-11m42-10L87 41m31 1-3-18m396 100 19-18m-6 34 29-8" stroke-width="5"/>
+  <path d="M320 49q0 26 26 27-26 1-26 28-1-26-26-28 25-2 26-27Z" fill="#ffd04c" stroke-width="4"/>
+  <path d="M486 304q2 25 26 26-25 1-26 27-1-25-25-27 24-2 25-26Z" fill="#c8ff4d" stroke-width="4"/>
+  <path d="M43 149v28m-14-14h28m497 142v28m-14-14h28M311 35h1m36 265h1" stroke-width="5"/>
+</svg>
+
+<style>
+  svg { display: block; width: 100%; }
+  @media (prefers-reduced-motion: no-preference) {
+    .locator { transform-origin: 220px 222px; transition: transform .32s ease; }
+    :global(a:is(:hover, :focus-visible)) .locator { transform: rotate(6deg) translateY(-4px); }
+  }
+</style>
