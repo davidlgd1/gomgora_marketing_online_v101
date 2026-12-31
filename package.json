@@ -11,6 +11,7 @@
     "check": "astro check",
     "lint": "eslint . --max-warnings=0",
     "qa:a11y": "playwright test",
+    "qa:editorial": "GOMGORA_EDITORIAL=1 playwright test --grep 'Blog · (Pulso|Escena)'",
     "qa": "npm run lint && npm run check && npm run build && npm run qa:a11y"
   },
   "dependencies": {

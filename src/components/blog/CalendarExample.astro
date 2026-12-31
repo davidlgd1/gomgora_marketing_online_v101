@@ -1,0 +1,172 @@
+---
+import Icon from '@components/ui/Icon.astro';
+import { workshopPhotos } from '@data/demo';
+import './workshops.css';
+
+const ideas = [
+  {
+    week: 1, day: 'Martes', question: '¿Y si nunca he pintado?', format: 'Vídeo',
+    text: '¿Tu primera taza? Empezamos con una sola onda. Practicamos el trazo contigo antes de pasar a la pieza.',
+    action: 'Mira las fechas para principiantes.',
+    why: 'Ver el primer trazo ayuda a imaginarse con el pincel en la mano.',
+  },
+  {
+    week: 2, day: 'Miércoles', question: '¿Qué tengo que llevar?', format: 'Foto', photos: ['interior'],
+    text: 'La taza, los pinceles y los colores te esperan en el taller. Ven con ropa que puedas manchar.',
+    action: 'Guarda esta lista para el día de la clase.',
+    why: 'La foto sitúa los materiales. El texto resuelve qué tiene que traer cada persona.',
+  },
+  {
+    week: 3, day: 'Lunes', question: '¿Cómo es la primera clase?', format: 'Carrusel', photos: ['fachada', 'interior', 'pincel'],
+    text: 'Cruza la puerta azul, elige un color y prueba tu primer trazo. Así empieza una mañana en el taller.',
+    action: 'Pasa las fotos para recorrer los tres pasos.',
+    why: 'Una imagen por paso permite detenerse justo donde surge la duda.',
+  },
+  {
+    week: 3, day: 'Jueves', question: '¿Podemos ir en pareja?', format: 'Foto', photos: ['coleccion'],
+    text: 'Podéis pintar en la misma mesa. Elegid una fecha y pedid dos plazas juntas. Os confirmaremos si quedan dos sitios.',
+    action: 'Consulta las próximas fechas.',
+    why: 'La instrucción de pedir dos plazas en la misma consulta evita dos reservas por separado.',
+  },
+  {
+    week: 4, day: 'Viernes', question: '¿Cuándo recojo mi taza?', format: 'Carrusel', photos: ['pincel', 'artesana'],
+    text: 'Tu taza se queda aquí para pasar por el horno. Te avisamos cuando puedas volver a por ella.',
+    action: 'Si es para un regalo, consúltanos la fecha antes de reservar.',
+    why: 'Enseñamos dos momentos distintos y explicamos cómo confirmar una fecha sin prometer un plazo.',
+  },
+] as const;
+---
+<section class="workshop-demo calendar" aria-labelledby="mes">
+  <header>
+    <span class="kicker">Taller ficticio · Redes sociales</span>
+    <h2 id="mes">Cinco preguntas, cuatro semanas</h2>
+    <p>Elige una pregunta para ver cómo la contestaría Cerámica Ondas en Instagram.</p>
+  </header>
+  <fieldset class="plan">
+    <legend class="sr-only">Preguntas de los alumnos por semana</legend>
+    {ideas.map((idea, i) => (
+      <>
+        <label class="choice">
+          <input type="radio" name="pregunta" checked={i === 0} aria-controls={`idea-${i}`} />
+          <span class="date">Semana {idea.week} · {idea.day}</span>
+          <strong>{idea.question}</strong>
+          <span class="format">{idea.format}</span>
+          <span class="tick" aria-hidden="true"><Icon name="check" size={16}/></span>
+        </label>
+        <div class="preview" id={`idea-${i}`}>
+          <div class="phone">
+            <div class="account">
+              <img src="/demos/azul.webp" alt="" width="720" height="576" loading="lazy" />
+              <b>Cerámica Ondas</b>
+              <Icon name="instagram" size={21} />
+            </div>
+            {'photos' in idea ? (
+              <div class="slides">
+                {idea.photos.map((photo, j) => (
+                  <div class="slide">
+                    {idea.photos.length > 1 && <label>
+                      <input type="radio" name={`fotos-${i}`} checked={j === 0} aria-label={`Foto ${j+1} de ${idea.photos.length} · ${workshopPhotos[photo]}`} />
+                      <span>{j + 1}</span>
+                    </label>}
+                    <img src={`/demos/${photo}.webp`} alt={workshopPhotos[photo]} width="621" height="621" loading="lazy" />
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <video controls muted playsinline preload="none" width="540" height="674" poster="/demos/ondas/pincel.webp" aria-label="Un pincel dibuja una onda azul en una taza. Se lee «La primera onda». Animación sin sonido.">
+                <source src="/demos/ondas/clase.webm" type="video/webm"/>
+                <source src="/demos/ondas/clase.mp4" type="video/mp4"/>
+              </video>
+            )}
+            <p>{idea.text} <b>{idea.action}</b></p>
+          </div>
+          <p class="reason">{idea.why}</p>
+        </div>
+      </>
+    ))}
+  </fieldset>
+  <p class="footnote">Simulación con imágenes del taller creadas con IA y una animación de Gomgora.</p>
+  <details id="mi-idea">
+    <summary>Prueba con una pregunta de tu negocio</summary>
+    <div class="draft">
+      <p>Escribe sin nombres ni datos de contacto. Lo que escribas se queda aquí y se borra al recargar la página.</p>
+      <label>¿Qué te preguntan?<input type="text" maxlength="110" placeholder="¿Hay que pedir cita?" autocomplete="off"/></label>
+      <label>¿Qué contestarías?<textarea maxlength="280" rows="3" placeholder="Puedes venir por la mañana sin cita." autocomplete="off"></textarea></label>
+      <label>¿Cuál es el siguiente paso?<input type="text" maxlength="120" placeholder="Consulta el horario de esta semana." autocomplete="off"/></label>
+      <div hidden data-copy>
+        <b>Tu borrador para copiar</b>
+        <p data-preview></p>
+        <button type="button" class="demo-action">Borrar mi borrador</button>
+      </div>
+    </div>
+  </details>
+  <a class="download" href="/recursos/calendario-cuatro-semanas.pdf" download>
+    <Icon name="chevron-down" size={20} /> Descargar calendario (PDF rellenable, 1 página)
+  </a>
+</section>
+<script>
+  const calendar = document.querySelector<HTMLElement>('.calendar');
+  if (calendar) {
+    calendar.querySelector('.plan')?.addEventListener('change', () => calendar.querySelector('video')?.pause());
+    const inputs = Array.from(calendar.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('.draft input, .draft textarea'));
+    const output = calendar.querySelector<HTMLElement>('[data-copy]')!;
+    const update = () => {
+      const draft = inputs.map(el => el.value.trim()).filter(Boolean).join('\n\n');
+      output.hidden = !draft;
+      output.querySelector('p')!.textContent = draft;
+    };
+    for (const input of inputs) input.addEventListener('input', update);
+    output.querySelector('button')!.addEventListener('click', () => {
+      for (const input of inputs) input.value = '';
+      update();
+      inputs[0].focus();
+    });
+  }
+</script>
+<style>
+  .plan { display: grid; gap: .55rem; min-width: 0; border: 0; padding: 0; }
+  .choice, .account { display: grid; position: relative; }
+  .choice { background: #fffaf7; border-radius: 1rem; padding: .8rem 2.45rem .8rem .85rem; border: 2px solid transparent; align-content: center; cursor: pointer; }
+  .choice:has(:checked) { border-color: #111; background: white; box-shadow: 0 3px #111; }
+  .choice input, .slide input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+  .choice:has(:focus-visible), .slide label:has(:focus-visible) { outline: 3px solid #4022ad; outline-offset: 3px; }
+  .choice strong { line-height: 1.21; font-size: 1.04rem; letter-spacing: -.03em; }
+  .tick { display: none; position: absolute; top: .7rem; right: .6rem; width: 1.46rem; height: 1.46rem; background: #c8ff4d; border: 1.5px solid; border-radius: 50%; place-items: center; }
+  .choice:has(:checked) .tick { display: grid; }
+  .format, .date { font-size: .79rem; font-weight: 700; }
+  .date { color: #92311e; margin-bottom: .23rem; }
+  .format { color: #504341; margin-top: .13rem; }
+  .preview { display: none; grid-row: 6; min-width: 0; align-self: center; }
+  .choice:has(:checked) + .preview { display: block; }
+  .phone { background: white; border-radius: 1.65rem; border: 4px solid; box-shadow: 3px 4px #111; overflow: hidden; max-width: 19rem; margin-inline: auto; }
+  .account { grid-template-columns: auto 1fr auto; align-items: center; padding: .54rem .75rem; gap: .45rem; font-size: .89rem; }
+  .account img { width: 34px; height: 34px; object-fit: cover; background: #e8ddff; border-radius: 50%; }
+  .phone p { font-size: .93rem; line-height: 1.43; padding: .85rem; }
+  .phone video { width: 100%; height: auto; aspect-ratio: 540/674; background: #231b23; }
+  .slides { display: flex; justify-content: center; gap: .45rem; flex-wrap: wrap; }
+  .slide { display: contents; }
+  .slide img { display: none; width: 100%; aspect-ratio: 1.14; object-fit: cover; order: -1; }
+  .slide:not(:has(input)) img, .slide:has(:checked) img { display: block; }
+  .slide label { position: relative; display: grid; place-items: center; width: 44px; height: 44px; font-size: .9rem; font-weight: bold; border-radius: 50%; background: #f2ede7; }
+  .slide label:has(:checked) { background: #111; color: white; }
+  .reason { margin: 1rem auto 0; max-width: 19rem; font-size: .94rem; line-height: 1.4; }
+  .draft, .draft label { display: grid; gap: .85rem; }
+  .draft label { font-weight: 700; gap: .3rem; }
+  .draft :is(input,textarea) { font-size: 1rem; font-weight: 400; line-height: 1.45; background: #fff; padding: .7rem; min-width: 0; width: 100%; border: 1.5px solid; border-radius: .7rem; }
+  .draft :is(input,textarea)::placeholder { color: #636161; }
+  [data-copy] { background: #fff; padding: 1rem; border-radius: 1rem; overflow-wrap: anywhere; }
+  [data-preview] { white-space: pre-wrap; margin-block: .7rem; user-select: all; }
+  .download { display: flex; gap: .65rem; align-items: center; padding-top: 1rem; min-height: 48px; font-size: .94rem; font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }
+  .download :global(svg) { flex-shrink: 0; }
+  @container (min-width: 32rem) {
+    .plan { grid-template-columns: 1fr 1.09fr; column-gap: 1.35rem; }
+    .preview { grid-column: 2; grid-row: 1 / 6; }
+  }
+  @container (max-width: 31.999rem) {
+    .choice { padding: .55rem 2.5rem .55rem .65rem; grid-template-columns: 1fr auto; align-items: center; column-gap: .3rem; }
+    .choice strong { grid-column: 1 / -1; font-size: .96rem; }
+    .format { grid-row: 1; grid-column: 2; margin: 0 0 .23rem; }
+    .preview { margin-top: .8rem; }
+    .format, .date { font-size: .73rem; }
+  }
+</style>

@@ -1,10 +1,12 @@
 ---
 import { getCollection, render } from 'astro:content';
 import ArticleLink from '@components/blog/ArticleLink.astro';
+import CalendarExample from '@components/blog/CalendarExample.astro';
 import Cover from '@components/blog/Cover.astro';
 import OpeningExample from '@components/blog/OpeningExample.astro';
 import OrderExample from '@components/blog/OrderExample.astro';
 import SearchExample from '@components/blog/SearchExample.astro';
+import VideoExample from '@components/blog/VideoExample.astro';
 import Icon from '@components/ui/Icon.astro';
 import ServiceArt from '@components/ui/ServiceArt.astro';
 import ShareMenu from '@components/ui/ShareMenu.astro';
@@ -50,6 +52,20 @@ const examples = {
     index: 'Un pedido, dos caminos',
     guide: 'Elige una colección pequeña y comprueba las existencias, el envío y la compra desde el móvil.',
     service: 'Cómo preparamos tu tienda',
+  },
+  calendar: {
+    component: CalendarExample,
+    action: 'Probar el calendario',
+    index: 'Cinco preguntas, cuatro semanas',
+    guide: 'Reúne las fotos, anota las fechas y decide quién revisará cada publicación antes de compartirla.',
+    service: 'Cómo planificamos tus redes',
+  },
+  video: {
+    component: VideoExample,
+    action: 'Comparar los dos vídeos',
+    index: 'Una taza, dos comienzos',
+    guide: 'Prepara el mensaje, las tomas y el cierre de tu próximo vídeo con esta lista de cinco pasos.',
+    service: 'Cómo creamos tus vídeos',
   },
 };
 const example = workshop && examples[workshop];
@@ -165,7 +181,7 @@ const jsonLd = {
   .cover :global(svg) { width: 72%; }
   .cover[data-art=mapa] { background-color: #d7ceff; }
   .cover[data-art=mapa] :global(svg) { width: 95%; }
-  .cover:is([data-art=impulso], [data-art=escala]) :global(svg) { width: 96%; }
+  .cover:is([data-art=impulso], [data-art=escala], [data-art=pulso], [data-art=escena]) :global(svg) { width: 96%; }
   .reader { display: grid; align-items: start; gap: 1.8rem; border-top: 1px solid #1113; padding-block: clamp(2rem,4vw,4rem); }
   .index-nav { font-size: 1rem; letter-spacing: -.018em; }
   .index-nav strong { display: block; margin-bottom: .65rem; font-size: 1.3rem; letter-spacing: -.045em; }

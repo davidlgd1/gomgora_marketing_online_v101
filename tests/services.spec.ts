@@ -29,7 +29,155 @@ const publishedArticles = [
   { slug: 'visibilidad-google-maps', service: services.territorio, topics: ['SEO', 'Marketing'] },
   { slug: 'web-para-abrir-un-negocio', service: services.impulso, topics: ['Marketing', 'SEO'] },
   { slug: 'whatsapp-o-tienda-online', service: services.escala, topics: ['Marketing', 'Aplicaciones'] },
+  { slug: 'preguntas-clientes-calendario-redes', service: services.pulso, topics: ['Contenidos', 'Marketing'] },
+  { slug: 'primeros-segundos-video-producto', service: services.escena, topics: ['Publicidad', 'Contenidos'] },
 ];
+
+const editorial = process.env.GOMGORA_EDITORIAL === '1';
+const workshops = [
+  { title: 'Pulso', slug: 'preguntas-clientes-calendario-redes', guide: 'redes', key: 'pulso' },
+  { title: 'Escena', slug: 'primeros-segundos-video-producto', guide: 'video', key: 'escena' },
+] as const;
+
+for (const { title, slug, guide, key } of workshops) {
+  const path = '/blog/' + slug + '/';
+  const published = publishedArticles.some(item => item.slug === slug);
+  if (!editorial && !published) {
+    test('Blog · ' + title + ' queda fuera de producción mientras sea borrador', async ({ request }) => {
+      expect((await request.get(path)).status()).toBe(404);
+    });
+    continue;
+  }
+
+  test('Blog · ' + title + ' con teclado, recursos y metadatos', async ({ page }, info) => {
+    const errors: string[] = [];
+    page.on('pageerror', error => errors.push(error.message));
+    page.on('response', response => {
+      if (response.status() >= 400) errors.push(response.url());
+    });
+    expect((await page.goto(path))?.status()).toBe(200);
+    const image = '/og/blog/' + slug + '.png';
+    await expect(page.locator('h1')).toHaveCount(1);
+    await expect(page.locator('meta[name=robots][content*=noindex]')).toHaveCount(editorial ? 1 : 0);
+    await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', siteConfig.url + path);
+    for (const selector of ['meta[property="og:image"]', 'meta[name="twitter:image"]']) {
+      await expect(page.locator(selector)).toHaveAttribute('content', siteConfig.url + image);
+    }
+    await expect(page.locator('.share-menu .preview img')).toHaveAttribute('src', image);
+    await expect(page.locator('.sources a[target="_blank"][rel="noopener noreferrer"]')).toHaveCount(2);
+    await expect(page.locator('.guide a').first()).toHaveAttribute('href', '/recursos/#' + guide);
+    await expect(page.locator('.guide a').last()).toHaveAttribute('href', services[key].href);
+    await page.locator('.try').press('Enter');
+    const demo = page.locator('#ejemplo');
+    await expect(demo).toBeInViewport();
+    await expect(demo.locator('video[autoplay]')).toHaveCount(0);
+    await audit(page, info, 'blog-' + key, 'main');
+    if (key === 'pulso') {
+      const questions = demo.locator('[name=pregunta]');
+      await expect(questions).toHaveCount(5);
+      const video = demo.locator('video');
+      await video.evaluate(element => (element as HTMLVideoElement).play());
+      for (let i = 0; i < 5; i++) {
+        if (i) await questions.nth(i - 1).press('ArrowDown');
+        await expect(questions.nth(i)).toBeChecked();
+        await expect(demo.locator('.preview:visible')).toHaveId('idea-' + i);
+        const pictures = demo.locator('#idea-' + i + ' .slide input');
+        if (i === 2 || i === 4) {
+          await expect(pictures).toHaveCount(i === 2 ? 3 : 2);
+          for (const picture of await pictures.all()) {
+            await picture.press('Space');
+            await expect(picture).toBeChecked();
+            await expect(demo.locator('.slide img:visible')).toHaveCount(1);
+          }
+        }
+      }
+      await expect(video).toHaveJSProperty('paused', true);
+      await demo.locator('summary').press('Enter');
+      await demo.getByLabel('¿Qué te preguntan?').fill('¿Puedo ir el <sábado>?');
+      await demo.getByLabel('¿Qué contestarías?').fill('Sí, por la mañana.');
+      await demo.getByLabel('¿Cuál es el siguiente paso?').fill('Consulta el horario.');
+      await expect(demo.locator('[data-preview]')).toHaveText('¿Puedo ir el <sábado>? Sí, por la mañana. Consulta el horario.');
+      await audit(page, info, 'blog-calendario-borrador', '#ejemplo');
+      await demo.getByRole('button', { name: 'Borrar mi borrador' }).press('Enter');
+      await expect(demo.locator('[data-copy]')).toBeHidden();
+      await expect(demo.getByLabel('¿Qué te preguntan?')).toBeFocused();
+      const pending = page.waitForEvent('download');
+      await demo.locator('a[download]').press('Enter');
+      const file = await pending;
+      expect(file.suggestedFilename()).toBe('calendario-cuatro-semanas.pdf');
+      expect(await file.failure()).toBeNull();
+    } else {
+      const videos = demo.locator('video');
+      await expect(videos).toHaveCount(2);
+      for (const video of await videos.all()) {
+        await expect(video).toHaveAttribute('preload', 'none');
+        await expect(video).toHaveJSProperty('paused', true);
+        await video.evaluate(element => (element as HTMLVideoElement).play());
+        expect(await video.evaluate(element => (element as HTMLVideoElement).duration)).toBeCloseTo(6, 1);
+      }
+      await expect(videos.first()).toHaveJSProperty('paused', true);
+      if (info.project.name === '1440') {
+        const pair = demo.locator('[data-both]');
+        await pair.press('Enter');
+        for (const video of await videos.all()) await expect(video).toHaveJSProperty('paused', false);
+        await pair.press('Enter');
+        await demo.locator('[data-rewind]').press('Enter');
+        for (const video of await videos.all()) await expect(video).toHaveJSProperty('currentTime', 0);
+      }
+      for (const text of await demo.locator('summary').all()) await text.press('Enter');
+      await expect(demo.locator('details[open]')).toHaveCount(2);
+      await demo.getByLabel('El desayuno').press('Space');
+      await expect(demo.locator('#meta-0')).toBeVisible();
+      await demo.getByLabel('El desayuno').press('ArrowRight');
+      await expect(demo.locator('#meta-1')).toBeVisible();
+      await expect(demo.locator('#meta-0')).toBeHidden();
+      await audit(page, info, 'blog-dos-guiones', '#ejemplo');
+    }
+    expect(errors).toEqual([]);
+  });
+
+  test.describe('Sin scripts · ' + title, () => {
+    test.use({ javaScriptEnabled: false });
+    test('Blog · ' + title + ' mantiene el ejemplo sin JavaScript', async ({ page }) => {
+      expect((await page.goto(path))?.status()).toBe(200);
+      const demo = page.locator('#ejemplo');
+      if (key === 'pulso') {
+        await demo.getByRole('radio', { name: /primera clase/ }).press('Space');
+        await demo.getByRole('radio', { name: /Foto 2 de 3/ }).press('Space');
+        await expect(demo.locator('.slide img:visible')).toHaveAttribute('src', '/demos/interior.webp');
+        await expect(demo.locator('a[download]')).toBeVisible();
+      } else {
+        await expect(demo.locator('video[controls]')).toHaveCount(2);
+        await demo.locator('summary').last().press('Enter');
+        await expect(demo.locator('#guion-pincel')).toBeVisible();
+        await demo.getByLabel('El dibujo').press('Space');
+        await expect(demo.locator('#meta-1')).toBeVisible();
+      }
+    });
+  });
+}
+
+test('Blog · el RSS solo anuncia lecturas publicadas con enlaces canónicos', async ({ page, request }) => {
+  await page.goto('/blog/');
+  await expect(page.locator('link[type="application/rss+xml"]')).toHaveAttribute('href', siteConfig.url + '/feed.xml');
+  const feed = await request.get('/feed.xml');
+  expect(feed.status()).toBe(200);
+  const items = await page.evaluate(source => {
+    const xml = new DOMParser().parseFromString(source, 'application/xml');
+    return Array.from(xml.querySelectorAll('rss > channel > item'), item => ({
+      title: item.querySelector('title')?.textContent,
+      href: item.querySelector('link')?.textContent,
+      id: item.querySelector('guid')?.textContent,
+    }));
+  }, await feed.text());
+  expect(items.map(item => item.href).sort()).toEqual(
+    publishedArticles.map(article => siteConfig.url + '/blog/' + article.slug + '/').sort(),
+  );
+  for (const item of items) {
+    expect(item.id).toBe(item.href);
+    expect(item.title).toBeTruthy();
+  }
+});
 
 test('Blog · el sitemap y el listado solo incluyen lecturas publicadas', async ({ page, request }) => {
   const paths = publishedArticles.map(article => '/blog/' + article.slug + '/');

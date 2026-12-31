@@ -10,7 +10,7 @@ const blog = defineCollection({
     published: z.boolean().default(false),
     description: z.string().min(1),
     lead: z.string().min(1).optional(),
-    workshop: z.enum(['maps', 'opening', 'orders']).optional(),
+    workshop: z.enum(['maps', 'opening', 'orders', 'calendar', 'video']).optional(),
     social: z.object({
       title: z.string().min(1),
       description: z.string().min(1),

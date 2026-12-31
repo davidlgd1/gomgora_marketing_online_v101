@@ -1,6 +1,6 @@
 ---
-import GuideArt from '@components/ui/GuideArt.astro';
 import type { Post } from '@data/blog';
+import CreativeCover from './CreativeCover.astro';
 import MapCover from './MapCover.astro';
 import OpeningCover from './OpeningCover.astro';
 import OrderCover from './OrderCover.astro';
@@ -50,5 +50,5 @@ const { art } = Astro.props;
       <path d="M164 81v24l15 9M27 27v18m-9-9h18m137-7 11-12m2 25 15-5"/>
     </>}
   </svg>
-) : <GuideArt kind={art} />}
+) : <CreativeCover art={art} />}
 <style>svg { width: 100%; }</style>

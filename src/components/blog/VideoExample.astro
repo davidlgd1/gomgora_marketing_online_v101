@@ -1,0 +1,139 @@
+---
+import './workshops.css';
+
+const cuts = [
+  { id: 'cafe', letter: 'A', title: 'El primer café',
+    transcript: 'Una cafetera vierte café en una taza de ondas azules. Sale vapor y se lee «El primer café».' },
+  { id: 'pincel', letter: 'B', title: 'La primera onda',
+    transcript: 'Un pincel recorre la taza de izquierda a derecha y deja una onda azul. Se lee «La primera onda».' },
+];
+const goals = [
+  { label: 'El desayuno', answer: 'Probaría A. Ves el café caer y el vapor. Para hablar de capacidad, faltaría enseñar una cantidad medida en una taza real.' },
+  { label: 'El dibujo', answer: 'Probaría B. La punta del pincel guía la mirada hacia la onda. Para demostrar cómo trabaja un taller, grabaría al artesano pintándola.' },
+];
+---
+<section class="workshop-demo cinema" aria-labelledby="cortes">
+  <header>
+    <span class="kicker">Taller ficticio · Vídeo de producto</span>
+    <h2 id="cortes">Una taza, dos comienzos</h2>
+    <p>Reproduce las dos versiones. Fíjate en lo que recuerdas de cada una antes de elegir.</p>
+  </header>
+  <div class="reels">
+    {cuts.map(cut => (
+      <figure>
+        <figcaption><b>{cut.letter}</b> {cut.title}</figcaption>
+        <video controls playsinline muted preload="none" width="540" height="674"
+          aria-label={`Versión ${cut.letter} · ${cut.title}, seis segundos sin sonido`} aria-describedby={`guion-${cut.id}`}
+          poster={`/demos/ondas/${cut.id}.webp`}>
+          <source src={`/demos/ondas/${cut.id}.webm`} type="video/webm"/>
+          <source src={`/demos/ondas/${cut.id}.mp4`} type="video/mp4"/>
+          <a href={`/demos/ondas/${cut.id}.mp4`}>Abrir vídeo {cut.letter} en MP4</a>
+        </video>
+        <details>
+          <summary>Leer la versión {cut.letter}</summary>
+          <p id={`guion-${cut.id}`}>{cut.transcript} La cámara se aleja de la taza. Aparecen «Cerámica Ondas», «Taller ficticio · Alcalá de Guadaíra» y «Descubre la colección».</p>
+        </details>
+      </figure>
+    ))}
+  </div>
+  <div class="timeline" role="group" aria-label="Montaje de las dos versiones">
+    <span>0–3 s · Inicio distinto</span>
+    <span>3–6 s · Mismo cierre</span>
+  </div>
+  <div class="transport" hidden>
+    <button class="demo-action" type="button" data-both>Ver los dos a la vez</button>
+    <button type="button" data-rewind>Volver al inicio</button>
+    <p role="status"></p>
+  </div>
+  <fieldset>
+    <legend>¿Qué quieres que recuerden?</legend>
+    {goals.map((goal, i) => (
+      <label>
+        <input type="radio" name="recuerdo" aria-controls={`meta-${i}`} />
+        <span>{goal.label}</span>
+      </label>
+    ))}
+    <div aria-live="polite">
+      {goals.map((goal, i) => <p id={`meta-${i}`}>{goal.answer}</p>)}
+    </div>
+  </fieldset>
+  <p class="footnote">Animaciones originales sin sonido. La elección es una pauta de guion y se queda en tu pantalla.</p>
+</section>
+<script>
+  const cinema = document.querySelector<HTMLElement>('.cinema');
+  if (cinema) {
+    const videos = Array.from(cinema.querySelectorAll('video'));
+    const controls = cinema.querySelector<HTMLElement>('.transport')!;
+    const together = controls.querySelector<HTMLButtonElement>('[data-both]')!;
+    const message = controls.querySelector('p')!;
+    let paired = false;
+    function stopPair() {
+      paired = false;
+      videos.forEach(video => video.pause());
+      together.textContent = 'Ver los dos a la vez';
+    }
+    function rewind() {
+      stopPair();
+      for (const video of videos) if (video.readyState) video.currentTime = 0;
+      message.textContent = '';
+    }
+    for (const current of videos) {
+      current.addEventListener('play', () => {
+        if (!paired) videos.filter(other => other !== current).forEach(other => other.pause());
+      });
+      current.addEventListener('pause', () => {
+        if (paired && current.paused && !current.ended) stopPair();
+      });
+      current.addEventListener('ended', () => {
+        if (videos.every(video => video.ended)) stopPair();
+      });
+    }
+    controls.hidden = false;
+    controls.querySelector('[data-rewind]')!.addEventListener('click', rewind);
+    together.addEventListener('click', async () => {
+      if (paired) return stopPair();
+      rewind();
+      paired = true;
+      together.textContent = 'Pausar los dos';
+      try {
+        await Promise.all(videos.map(video => video.play()));
+      } catch {
+        if (!paired) return;
+        stopPair();
+        message.textContent = 'Prueba a reproducir cada versión con su propio control.';
+      }
+    });
+  }
+</script>
+<style>
+  .reels { display: grid; align-items: start; gap: .9rem; }
+  figure { color: white; background: #19171c; border-radius: 1.2rem; overflow: hidden; min-width: 0; }
+  figcaption, .transport:not([hidden]), .timeline { display: flex; align-items: center; gap: .6rem; }
+  figcaption { padding: .7rem .85rem; font-size: 1.05rem; font-weight: 700; letter-spacing: -.025em; }
+  figcaption b { background: #c8ff4d; display: grid; place-items: center; color: #111; width: 1.8rem; height: 1.8rem; border-radius: 50%; }
+  figure:last-child b { background: #ded3ff; }
+  video { display: block; width: 100%; aspect-ratio: 540/674; object-fit: cover; }
+  video:focus-visible, summary:focus-visible { outline-color: #c8ff4d; outline-offset: -4px; }
+  .cinema details { margin: 0; border: 0; font-size: .93rem; }
+  .cinema summary { padding: .8rem 1rem; }
+  details p { padding: 0 1rem; }
+  .timeline { margin: 1.2rem 0; font-size: .88rem; font-weight: 700; }
+  .timeline span { flex: 1; text-align: center; border-top: 7px solid #111; padding-top: .4rem; }
+  .timeline span:first-child { border-color: #6032ce; }
+  .transport { justify-content: center; flex-wrap: wrap; margin-bottom: 1rem; }
+  .transport p:empty { display: none; }
+  [data-rewind] { text-decoration: underline; text-underline-offset: .2em; font-weight: 700; min-height: 44px; cursor: pointer; padding: .5rem; }
+  fieldset { display: flex; gap: .6rem; flex-wrap: wrap; background: #fffcf2; border-radius: 1.05rem; padding: 1rem; border: none; min-width: 0; }
+  legend { float: left; width: 100%; font-size: 1.16rem; font-weight: 700; letter-spacing: -.035em; }
+  label { position: relative; flex: 1 1 8rem; }
+  label input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+  label span { min-height: 46px; justify-content: center; display: flex; align-items: center; border: 1.5px solid; font-weight: 700; border-radius: 2rem; }
+  label input:checked + span { background: #c8ff4d; box-shadow: 0 3px #111; }
+  label input:checked + span::before { content: '✓'; margin-right: .4rem; }
+  label input:focus-visible + span { outline: 3px solid #4121c0; outline-offset: 3px; }
+  fieldset div { width: 100%; }
+  fieldset p { display: none; margin-top: .45rem; }
+  fieldset:has([aria-controls=meta-0]:checked) #meta-0, fieldset:has([aria-controls=meta-1]:checked) #meta-1 { display: block; }
+  @container (min-width: 28rem) { .reels { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @container (max-width: 27.999rem) { .cinema .transport { display: none; } }
+</style>
