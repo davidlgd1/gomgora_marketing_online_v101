@@ -39,6 +39,12 @@ test('GA4 · consentimiento, privacidad, campañas, demos y retirada', async ({ 
   await expect(panel).toBeVisible();
   expect(external).toEqual([]);
   expect(await calls(page)).toEqual([]);
+  const policy = panel.getByRole('link', { name: 'Política de cookies' });
+  await expect(policy).toBeVisible();
+  expect(await policy.evaluate(link => {
+    const rect = link.getBoundingClientRect();
+    return rect.width >= 44 && rect.height >= 44 && rect.left >= 0 && rect.right <= innerWidth;
+  })).toBe(true);
   const audit = await new AxeBuilder({ page }).include('#analytics-panel').withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze();
   expect(audit.violations.map(v => v.id)).toEqual([]);
   await info.attach('consentimiento', { body: await panel.screenshot(), contentType: 'image/png' });

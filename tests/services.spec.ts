@@ -1375,7 +1375,10 @@ test('Fichas · entregas, ejemplos por fase, servicios relacionados y enlaces de
       await expect(scene.locator('h3')).toHaveText(phase.title);
       await expect(scene.locator('figcaption p')).toHaveText(phase.example);
       await expect(scene.locator('img')).toHaveAttribute('src', '/demos/' + phase.photo + '.webp');
-      await scene.locator('img').evaluate(img => (img as HTMLImageElement).decode());
+      const photo = scene.locator('img');
+      await photo.scrollIntoViewIfNeeded();
+      await expect.poll(() => photo.evaluate(img => (img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+      await photo.evaluate(img => (img as HTMLImageElement).decode());
       const current = await steps.first().evaluate(input => input.getBoundingClientRect().top + scrollY);
       expect(Math.abs(current - start)).toBeLessThan(1);
     }
@@ -1537,7 +1540,7 @@ test('Anchos intermedios y enlaces', async ({ page }, info) => {
         expect.soft(new Set(positions).size, 'Posición del botón a ' + width + ' px').toBe(1);
       }
       if (path === '/') {
-        const smallLinks = await page.locator('#pie a').evaluateAll(links => links.filter(link => {
+        const smallLinks = await page.locator('#pie a:visible').evaluateAll(links => links.filter(link => {
           const box = link.getBoundingClientRect();
           return box.height < 44 || box.width < 44 || box.left < 0 || box.right > innerWidth;
         }).map(link => link.textContent?.trim()));
