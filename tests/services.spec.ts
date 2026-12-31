@@ -1804,6 +1804,9 @@ test('Contacto · selección, borradores y respuesta por un solo canal', async (
   await form.evaluate(el => el.setAttribute('action', '/__test__/contacto'));
   await expect(form.locator('.art svg')).toHaveCount(5);
   await expect(page.locator('.channels a[href^="tel:"]')).toHaveCount(2);
+  const whatsappContact = page.locator('.channels a[href^="https://wa.me/"]');
+  await expect(whatsappContact).toHaveAttribute('href', 'https://wa.me/34646753270');
+  await expect(whatsappContact).toContainText('646 753 270');
   if (info.project.name === '375') {
     await page.getByRole('link', { name: 'Contacto directo', exact: true }).click();
     await expect(page.locator('#direct')).toBeInViewport();

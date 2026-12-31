@@ -19,8 +19,8 @@ export const siteConfig = {
     addressRegion: province,
   },
   phones: ['650 45 32 28', '646 753 270'],
-  whatsapp: '34650453228',
-  whatsappDisplay: '650 45 32 28',
+  whatsapp: '34646753270',
+  whatsappDisplay: '646 753 270',
   workingArea: 'Sevilla y provincia',
   social: {
     instagram: 'https://www.instagram.com/gomgora/',
